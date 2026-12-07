@@ -28,12 +28,8 @@ def main():
     feed = json.load(open('feed.json', encoding='utf-8'))
     stations = [s['n'] for s in json.load(open('mrt.json', encoding='utf-8'))]
     stations.sort(key=len, reverse=True)
-    rows = [{str(k).strip().upper(): v for k, v in r.items()} for r in fetch() if isinstance(r, dict)]
+    rows = [{re.split(r'[（(]', str(k))[0].strip().upper(): v for k, v in r.items()} for r in fetch() if isinstance(r, dict)]
     print('rows downloaded:', len(rows))
-    if rows: print('SAMPLE', json.dumps(rows[0], ensure_ascii=False)[:1500])
-    from collections import Counter
-    print('CITY', Counter(str(r.get('CITYNAME', ''))[:3] for r in rows).most_common(8))
-    print('SAL', Counter(str(r.get('SALARYCD', '')) for r in rows).most_common(5))
     out = []
     for r in rows:
         g = lambda k: str(r.get(k) or '').strip()
