@@ -567,7 +567,7 @@ if(S.confirmedAt)show('results');else show('setup');
 const LIVE='https://job-radar.brick-ainotbi.workers.dev';
 const ZIPS=['100','103','104','105','106','108','110','111','112','114','115','116','207','208','220','221','222','223','224','226','227','228','231','232','233','234','235','236','237','238','239','241','242','243','244','247','248','249','251','252','253','300','302','303','304','305','306','307','308','310','311','312','313','314','315'];
 function setJobs(jobs,at){F.jobs=jobs;F.updatedAt=at;loaded=true;renderList();if(view==='map')drawMarks()}
-function dedupe(a){const m=new Map();for(const j of a){if(!j||!j.company||!j.title)continue;const k=keyOf(j);if(!m.has(k))m.set(k,j)}return [...m.values()].sort((x,y)=>String(y.seen||'').localeCompare(String(x.seen||'')))}
+function dedupe(a){const m=new Map(),u=new Set();for(const j of a){if(!j||!j.company||!j.title)continue;const k=keyOf(j),l=String(j.url||'').split('?jobsource')[0];if(m.has(k)||(l&&u.has(l)))continue;m.set(k,j);if(l)u.add(l)}return [...m.values()].sort((x,y)=>String(y.seen||'').localeCompare(String(x.seen||'')))}
 const getJ=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 let snap=[],others=[];
 Promise.allSettled([getJ('feed.json'),getJ('extra.json')]).then(([f,e])=>{
@@ -583,10 +583,14 @@ function goLive(){
   const tick=()=>{note.textContent=`即時更新中… ${done}/${ZIPS.length}`};tick();
   const q=ZIPS.slice();
   const worker=async()=>{while(q.length){const z=q.shift();try{const d=await getJ(LIVE+'/ws?zip='+z);if(Array.isArray(d.jobs)){live.push(...d.jobs);ok++}}catch(e){}done++;tick()}};
-  Promise.all(Array.from({length:8},worker)).then(()=>{
-    if(ok<ZIPS.length*0.6||live.length<20){note.textContent=snap.length?'即時更新暫時失敗，先顯示前次資料':'職缺資料暫時讀不到，請稍後重新整理。';if(!loaded){loaded=true;renderList()}return}
-    note.textContent=ok<ZIPS.length?`已即時更新（${ZIPS.length-ok} 個郵遞區號暫時讀不到）`:'';
-    setJobs(dedupe([...live,...others]),new Date().toISOString());
+  let bank=[];const bankP=getJ(LIVE+'/banks').then(d=>{bank=Array.isArray(d.jobs)?d.jobs:[]}).catch(()=>{});
+  Promise.all([...Array.from({length:8},worker),bankP]).then(()=>{
+    const liveOk=!(ok<ZIPS.length*0.6||live.length<20);
+    const msg=[];if(!liveOk)msg.push('就業通即時更新暫時失敗，先顯示前次資料');else if(ok<ZIPS.length)msg.push(`就業通有 ${ZIPS.length-ok} 個郵遞區號暫時讀不到`);
+    if(!bank.length)msg.push('其他人力銀行暫時沒更新，先顯示前次資料');
+    note.textContent=msg.join('；');
+    const base=liveOk?live:snap.filter(j=>j.source==='就業通');
+    setJobs(dedupe([...base,...bank,...others]),liveOk||bank.length?new Date().toISOString():F.updatedAt);
   });
 }
 }

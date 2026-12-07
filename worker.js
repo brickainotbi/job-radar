@@ -47,10 +47,98 @@ function pick(r) {
   return { title, company, area: m ? m[0] : area, min: lo, max: hi && hi >= lo ? hi : null, source: '就業通', seen, note, url, st };
 }
 
+// ---- 其他人力銀行：透過 Tavily 搜尋（免費額度），不直接連線人力銀行網站 ----
+const SITES = [
+  { src: '104', dom: 'www.104.com.tw', q: '104人力銀行', ok: /104\.com\.tw\/job\/\w+/ },
+  { src: '1111', dom: 'www.1111.com.tw', q: '1111人力銀行', ok: /1111\.com\.tw\/job\/\d+/ },
+  { src: '518', dom: 'www.518.com.tw', q: '518熊班', ok: /518\.com\.tw\/job-(?!index)\w+\.html/ },
+  { src: 'yes123', dom: 'www.yes123.com.tw', q: 'yes123', ok: /yes123\.com\.tw\/wk_index\/job\.asp/i },
+];
+const REGIONS = ['台北市', '新北市', '新竹'];
+const BANK_TTL = 12 * 3600;
+
+function money(t) {
+  if (/時薪|日薪/.test(t) && !/月薪/.test(t)) return null;
+  const n = x => parseInt(String(x).replace(/[,，\s]/g, ''), 10);
+  let m = t.match(/月薪\s*([\d,，]{5,7})\s*元?\s*(?:~|～|至|-|－|到)\s*([\d,，]{5,7})/);
+  if (m) return [n(m[1]), n(m[2])];
+  m = t.match(/月薪\s*([\d,，]{5,7})\s*元?\s*(?:以上|起)?/);
+  if (m) return [n(m[1]), null];
+  m = t.match(/(\d{2})[kK]\s*(?:~|-|至)\s*(\d{2})[kK]/);
+  if (m) return [n(m[1]) * 1000, n(m[2]) * 1000];
+  return null;
+}
+function placeOf(t) {
+  const m = t.replace(/臺/g, '台').match(/(台北市|新北市|新竹市|新竹縣)\s*[-－]?\s*([一-鿿]{1,3}?[區市鎮鄉])?/);
+  if (!m) return null;
+  return m[1] + (m[2] && m[2] !== m[1] ? m[2] : '');
+}
+function dateOf(t) {
+  const m = t.match(/(20\d\d)\s*[-\/.年]\s*(\d{1,2})\s*[-\/.月]\s*(\d{1,2})/);
+  return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : null;
+}
+function bankJob(site, r) {
+  if (!site.ok.test(r.url)) return null;
+  const title0 = String(r.title || ''), body = String(r.content || '').replace(/\*\*/g, '');
+  const own = body.split(/同性質職缺|適合你大展身手|其他人也看了|相關職缺|看過此職缺/)[0];
+  const all = title0 + ' ' + own;
+  let title = title0, company = '';
+  if (site.src === '104') { const p = title0.split(/[｜|]/); title = p[0]; company = p[1] || ''; if (/人力銀行|^(台北市|新北市|新竹)/.test(company)) { const q = p[0].split(/\s*[-－]\s+/); title = q[0]; company = q[1] || ''; } }
+  else if (site.src === 'yes123') { const p = title0.split(/[｜|]/); title = p[0]; company = p[1] || ''; }
+  else if (site.src === '518') { const p = title0.replace(/^\(已徵到\)\s*/, '').split(/\s*-\s+/); if (/已徵到/.test(title0)) return null; title = p[0]; company = p[1] || ''; }
+  else if (site.src === '1111') { const m = body.match(/工作職缺\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/); if (m) { title = m[1]; company = m[2]; } }
+  title = title.replace(/\s+/g, ' ').trim(); company = company.replace(/－.*$/, '').trim();
+  if (!title || !company || company.length > 40) return null;
+  if (!KW.some(k => title.includes(k)) || EXCLUDE.some(k => title.includes(k))) return null;
+  if (/兼職|工讀|部分工時/.test(title)) return null;
+  const sal = money(all); if (!sal) return null;
+  let [lo, hi] = sal; if (hi && hi < lo) hi = null;
+  if (!lo || lo < 20000 || (hi || lo) < MIN_TOP) return null;
+  const area = placeOf(own) || placeOf(title0); if (!area) return null;
+  const dp = body.match(/datePosted"?\s*:\s*"([^"]+)"/), up = body.match(/(?:更新日期|職缺更新|更新日)[：:\s]*([^\s｜|，。]{6,14})/);
+  const seen = (dp && dateOf(dp[1])) || (up && dateOf(up[1])) || dateOf(own.slice(0, 160)) || (r.published_date && dateOf(r.published_date)) || '日期未標示';
+  const bits = [];
+  const sh = all.match(/日班\s*[\d:：]{4,5}\s*[~～\-－至]\s*[\d:：]{4,5}/); if (sh) bits.push(sh[0].replace(/\s+/g, ' '));
+  if (/週休二日|周休二日|固定休六日/.test(all)) bits.push('週休二日');
+  const ex = all.match(/工作經[歷驗][:：]\s*([^\s-]{1,6})/); if (ex) bits.push('經歷' + ex[1]);
+  const st = [...new Set([...all.matchAll(/捷運([一-鿿\/0-9A-Za-z]{1,8})站/g)].map(x => x[1]))].slice(0, 4);
+  return { title, company, area, min: lo, max: hi, source: site.src, seen, note: bits.join('；').slice(0, 40), url: r.url.split('?jobsource')[0], st };
+}
+async function tavily(key, query, dom) {
+  const r = await fetch('https://api.tavily.com/search', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+    body: JSON.stringify({ query, search_depth: 'basic', max_results: 20, include_domains: [dom] }),
+  });
+  if (!r.ok) throw new Error('tavily ' + r.status);
+  return (await r.json()).results || [];
+}
+async function banks(env, ctx, u) {
+  const dbg = u.searchParams.get('debug');
+  if (dbg) { const site = SITES.find(x => x.src === dbg); if (!site) return new Response('[]', { headers: CORS }); const rs = await tavily(env.TAVILY_KEY, `${site.q} ${u.searchParams.get('g') || '台北市'} 行政助理 行政人員 月薪`, site.dom); return new Response(JSON.stringify(rs.map(r => ({ url: r.url, title: r.title, pd: r.published_date, c: String(r.content || '').slice(0, 700), job: bankJob(site, r) }))), { headers: CORS }); }
+  const cache = caches.default, key = new Request('https://cache.job-radar/banks-v2');
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  if (!env.TAVILY_KEY) return new Response('{"error":"no key"}', { status: 500, headers: CORS });
+  const ym = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 7).replace('-', '年') + '月';
+  const tasks = [];
+  for (const s of SITES) for (const g of REGIONS) tasks.push([s, `${s.q} ${g} 行政助理 行政人員 月薪 ${ym}`]);
+  const out = new Map(); let ok = 0, fail = 0;
+  await Promise.all(tasks.map(async ([s, q]) => {
+    try { for (const r of await tavily(env.TAVILY_KEY, q, s.dom)) { const j = bankJob(s, r); if (j && !out.has(j.url)) out.set(j.url, j); } ok++; }
+    catch (e) { fail++; }
+  }));
+  if (!ok) return new Response('{"error":"search failed"}', { status: 502, headers: CORS });
+  const res = new Response(JSON.stringify({ at: new Date().toISOString(), queries: ok, failed: fail, jobs: [...out.values()] }), { headers: { ...CORS, 'Cache-Control': 'public, max-age=' + BANK_TTL } });
+  ctx.waitUntil(cache.put(key, res.clone()));
+  return res;
+}
+
 export default {
   async fetch(req, env, ctx) {
     const u = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
+    if (u.pathname === '/banks') return banks(env, ctx, u);
     const zip = u.searchParams.get('zip');
     if (u.pathname !== '/ws' || !ZIPS.has(zip)) return new Response('{"error":"bad request"}', { status: 400, headers: CORS });
     const cache = caches.default, key = new Request('https://cache.job-radar/ws/' + zip);
