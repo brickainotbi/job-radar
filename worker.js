@@ -86,7 +86,7 @@ function bankJob(site, r) {
   if (site.src === '104') { const p = title0.split(/[｜|]/); title = p[0]; company = p[1] || ''; if (/人力銀行|^(台北市|新北市|新竹)/.test(company)) { const q = p[0].split(/\s*[-－]\s+/); title = q[0]; company = q[1] || ''; } }
   else if (site.src === 'yes123') { const p = title0.split(/[｜|]/); title = p[0]; company = p[1] || ''; }
   else if (site.src === '518') { const p = title0.replace(/^\(已徵到\)\s*/, '').split(/\s*-\s+/); if (/已徵到/.test(title0)) return null; title = p[0]; company = p[1] || ''; }
-  else if (site.src === '1111') { const m = body.match(/工作職缺\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/); if (m) { title = m[1]; company = m[2]; } }
+  else if (site.src === '1111') { const p = title0.split(/\s*[|｜]\s*/); if (p.length >= 3 && /人力銀行/.test(title0)) { title = p[0]; company = p[1]; } else { const m = body.match(/工作職缺\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/); if (m) { title = m[1]; company = m[2]; } } }
   title = title.replace(/\s+/g, ' ').trim(); company = company.replace(/－.*$/, '').trim();
   if (!title || !company || company.length > 40) return null;
   if (!KW.some(k => title.includes(k)) || EXCLUDE.some(k => title.includes(k))) return null;
@@ -96,7 +96,7 @@ function bankJob(site, r) {
   if (!lo || lo < 20000 || (hi || lo) < MIN_TOP) return null;
   const area = placeOf(own) || placeOf(title0); if (!area) return null;
   const dp = body.match(/datePosted"?\s*:\s*"([^"]+)"/), up = body.match(/(?:更新日期|職缺更新|更新日)[：:\s]*([^\s｜|，。]{6,14})/);
-  const seen = (dp && dateOf(dp[1])) || (up && dateOf(up[1])) || dateOf(own.slice(0, 160)) || (r.published_date && dateOf(r.published_date)) || '日期未標示';
+  const seen = (dp && dateOf(dp[1])) || (up && dateOf(up[1])) || dateOf(title0) || dateOf(own.slice(0, 160)) || (r.published_date && dateOf(r.published_date)) || '日期未標示';
   const bits = [];
   const sh = all.match(/日班\s*[\d:：]{4,5}\s*[~～\-－至]\s*[\d:：]{4,5}/); if (sh) bits.push(sh[0].replace(/\s+/g, ' '));
   if (/週休二日|周休二日|固定休六日/.test(all)) bits.push('週休二日');
@@ -114,9 +114,7 @@ async function tavily(key, query, dom) {
   return (await r.json()).results || [];
 }
 async function banks(env, ctx, u) {
-  const dbg = u.searchParams.get('debug');
-  if (dbg) { const site = SITES.find(x => x.src === dbg); if (!site) return new Response('[]', { headers: CORS }); const rs = await tavily(env.TAVILY_KEY, `${site.q} ${u.searchParams.get('g') || '台北市'} 行政助理 行政人員 月薪`, site.dom); return new Response(JSON.stringify(rs.map(r => ({ url: r.url, title: r.title, pd: r.published_date, c: String(r.content || '').slice(0, 700), job: bankJob(site, r) }))), { headers: CORS }); }
-  const cache = caches.default, key = new Request('https://cache.job-radar/banks-v2');
+  const cache = caches.default, key = new Request('https://cache.job-radar/banks-v3');
   const hit = await cache.match(key);
   if (hit) return hit;
   if (!env.TAVILY_KEY) return new Response('{"error":"no key"}', { status: 500, headers: CORS });
