@@ -1,13 +1,8 @@
 name: 更新職缺
+# 定時更新已關閉：網頁打開時會透過 Cloudflare 轉接即時抓資料。
+# feed.json 只當備援快照，需要時可在 Actions 頁面手動執行。
 on:
-  schedule:
-    - cron: '49 23,4,10 * * *'
   workflow_dispatch:
-  push:
-    paths:
-      - extra.json
-      - update.py
-      - .github/workflows/update.yml
 concurrency:
   group: update-feed
   cancel-in-progress: false
