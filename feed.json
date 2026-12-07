@@ -1,5 +1,5 @@
 {
-"updatedAt": "2026-12-07T23:15+08:00",
+"updatedAt": "2026-12-07T23:21+08:00",
 "sources": [
 {
 "name": "台灣就業通 開放資料",
@@ -487,8 +487,9 @@
 "max": 34000,
 "source": "104",
 "seen": "2026-12-07",
-"note": "經歷不拘；日班 08:00–17:30；週休二日；檔案資料庫管理、庶務行政",
+"note": "經歷不拘；日班 08:00–17:30；週休二日",
 "url": "https://www.104.com.tw/job/53nzz",
+"mrt": "中山國中",
 "isNew": false
 },
 {
@@ -2319,6 +2320,19 @@
 "isNew": false
 },
 {
+"title": "人力仲介行政人員",
+"company": "智邦人力資源管理顧問",
+"area": "台北市大同區",
+"min": 34000,
+"max": null,
+"source": "104",
+"seen": "2026-12-02",
+"note": "經歷不拘；日班 8:30–18:00；固定休六日",
+"url": "https://www.104.com.tw/job/8b940",
+"mrt": "北門",
+"isNew": true
+},
+{
 "title": "工友(人力派駐臺灣士林地方檢察署)",
 "company": "泰源豐工程有限公司",
 "area": "台北市士林區",
@@ -3878,7 +3892,7 @@
 "seen": "2026-11-26",
 "note": "日班、夜班、中班；經歷不拘",
 "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=44561&HIRE_ID=13965205",
-"isNew": true
+"isNew": false
 },
 {
 "title": "人資行政專員",
@@ -4587,6 +4601,18 @@
 "note": "日班；經歷不拘",
 "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2727055&HIRE_ID=14832877",
 "isNew": false
+},
+{
+"title": "行政助理",
+"company": "南港輪胎股份有限公司",
+"area": "台北市南港區",
+"min": 30000,
+"max": 35000,
+"source": "104",
+"seen": "2026-11-25",
+"note": "經歷不拘；日班 8:30–17:30；文書、歸檔、會議記錄",
+"url": "https://www.104.com.tw/job/8nc6n",
+"isNew": true
 },
 {
 "title": "貴賓接待",
@@ -7372,7 +7398,7 @@
 "seen": "2026-11-17",
 "note": "日班；經歷不拘",
 "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=149813&HIRE_ID=14817841",
-"isNew": true
+"isNew": false
 },
 {
 "title": "行政專員",
@@ -7384,7 +7410,7 @@
 "seen": "2026-11-17",
 "note": "日班；經歷2年以上",
 "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2452469&HIRE_ID=14820593",
-"isNew": true
+"isNew": false
 },
 {
 "title": "外場服務人員",
@@ -7396,7 +7422,7 @@
 "seen": "2026-11-17",
 "note": "輪班三班制；經歷不拘",
 "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2631513&HIRE_ID=14818931",
-"isNew": true
+"isNew": false
 },
 {
 "title": "總機行政人員",
@@ -9244,7 +9270,7 @@
 "seen": "2026-11-06",
 "note": "日班；經歷不拘",
 "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=1004383&HIRE_ID=14796669",
-"isNew": true
+"isNew": false
 },
 {
 "title": "翰林茶館【新竹地區】門市內場正職人員",
@@ -9268,7 +9294,7 @@
 "seen": "2026-11-06",
 "note": "日班；經歷不拘",
 "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=1004383&HIRE_ID=14796821",
-"isNew": true
+"isNew": false
 },
 {
 "title": "行政助理（工程）",
@@ -10627,7 +10653,7 @@
 "seen": "2026-11-03",
 "note": "日班；經歷不拘",
 "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2311647&HIRE_ID=14747537",
-"isNew": true
+"isNew": false
 },
 {
 "title": "行政助理",
@@ -14315,6 +14341,19 @@
 "isNew": false
 },
 {
+"title": "行政人員-具人力仲介經驗優先",
+"company": "台亞國際人力資源",
+"area": "台北市中正區",
+"min": 35000,
+"max": null,
+"source": "104",
+"seen": "2026-10-14",
+"note": "經歷不拘；日班；掃描歸檔、建檔",
+"url": "https://www.104.com.tw/job/8myng",
+"mrt": "善導寺",
+"isNew": true
+},
+{
 "title": "★ 來炸雞大獅，大口吃雞 ★ 西門桂林店．正職夥伴",
 "company": "揚秦國際企業股份有限公司",
 "area": "台北市萬華區",
@@ -14769,7 +14808,7 @@
 "seen": "2026-10-08",
 "note": "日班、中班；經歷不拘",
 "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=525494&HIRE_ID=14730133",
-"isNew": true
+"isNew": false
 },
 {
 "title": "護理部 照護型助理員",
@@ -16545,7 +16584,7 @@
 "seen": "2026-09-07",
 "note": "日班、夜班、輪班四班二輪制；經歷不拘",
 "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2424251&HIRE_ID=14655959",
-"isNew": true
+"isNew": false
 },
 {
 "title": "行政人員",
@@ -16771,8 +16810,9 @@
 "max": 35000,
 "source": "104",
 "seen": "2026-08-28",
-"note": "1年以上；日班 9:00–18:00；週休二日",
+"note": "經歷1年以上；日班 9:00–18:00；週休二日",
 "url": "https://www.104.com.tw/job/85x1o",
+"mrt": "台北101/世貿",
 "isNew": false
 },
 {
@@ -16954,7 +16994,7 @@
 "seen": "2026-08-18",
 "note": "日班；經歷1年內",
 "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2384889&HIRE_ID=14605413",
-"isNew": true
+"isNew": false
 },
 {
 "title": "行政助理",
@@ -17147,6 +17187,19 @@
 "note": "日班；經歷不拘",
 "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=660907&HIRE_ID=14560673",
 "isNew": false
+},
+{
+"title": "行政專員/助理",
+"company": "日昇金互聯網股份有限公司",
+"area": "台北市大安區",
+"min": 30000,
+"max": 60000,
+"source": "104",
+"seen": "2026-07-28",
+"note": "經歷不拘；日班 09:00–18:00；週休二日",
+"url": "https://www.104.com.tw/job/4oypv",
+"mrt": "大安",
+"isNew": true
 },
 {
 "title": "【晚班】客服專員",
@@ -17858,6 +17911,19 @@
 "isNew": false
 },
 {
+"title": "辦公室英文行政助理",
+"company": "美商新浪股份有限公司",
+"area": "台北市大安區",
+"min": 36000,
+"max": null,
+"source": "104",
+"seen": "2026-05-27",
+"note": "經歷不拘；日班；固定休六日；英文文書",
+"url": "https://www.104.com.tw/job/8uiuw",
+"mrt": "信義安和",
+"isNew": true
+},
+{
 "title": "(外銷部)國貿行政助理",
 "company": "利舜企業有限公司",
 "area": "台北市中山區",
@@ -17880,6 +17946,18 @@
 "note": "日班、夜班、輪班三班制、中班；經歷不拘",
 "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2429315&HIRE_ID=13923245",
 "isNew": false
+},
+{
+"title": "三峽社會住宅行政助理",
+"company": "中工保全",
+"area": "新北市三峽區",
+"min": 36000,
+"max": 36000,
+"source": "yes123",
+"seen": "2026-05-24",
+"note": "白天班；排班制；社宅駐點",
+"url": "https://www.yes123.com.tw/wk_index/job.asp?p_id=5164562_84923099&job_id=20251111163101_8374358",
+"isNew": true
 },
 {
 "title": "總務行政",
@@ -18158,6 +18236,18 @@
 "note": "日班；經歷不拘",
 "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=1126835&HIRE_ID=14321099",
 "isNew": false
+},
+{
+"title": "行政人員",
+"company": "卓鋭空調工程行",
+"area": "新北市板橋區",
+"min": 32000,
+"max": null,
+"source": "1111",
+"seen": "2026-04-27",
+"note": "日班；週休二日",
+"url": "https://www.1111.com.tw/job/132199680",
+"isNew": true
 },
 {
 "title": "P002 專員 (節目部-編輯中心)",
@@ -18479,7 +18569,7 @@
 "max": null,
 "source": "1111",
 "seen": "2026-03-17",
-"note": "日班 08:00–17:00；文書歸檔",
+"note": "日班 08:00–17:00；週休二日；經驗不拘",
 "url": "https://www.1111.com.tw/job/54371633/",
 "isNew": false
 },
@@ -18532,6 +18622,18 @@
 "isNew": false
 },
 {
+"title": "行政助理",
+"company": "有限責任新北市資料處理勞動合作社",
+"area": "新北市土城區",
+"min": 32451,
+"max": 32451,
+"source": "yes123",
+"seen": "2026-03-06",
+"note": "08:30–17:30；週休二日；法院文書",
+"url": "https://www.yes123.com.tw/wk_index/job.asp?p_id=20190617115532_26587907&job_id=20260306171634_24954864",
+"isNew": true
+},
+{
 "title": "採購助理",
 "company": "祥昌電子股份有限公司",
 "area": "台北市中正區",
@@ -18551,7 +18653,7 @@
 "max": 35000,
 "source": "1111",
 "seen": "2026-03-02",
-"note": "週休二日",
+"note": "日班；週休二日；經驗不拘",
 "url": "https://www.1111.com.tw/job/91419397",
 "isNew": false
 },
@@ -18602,6 +18704,18 @@
 "note": "日班；經歷1年以上",
 "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=584210&HIRE_ID=14155571",
 "isNew": false
+},
+{
+"title": "行政客服人員【正職】",
+"company": "輔仁人力資源股份有限公司",
+"area": "新北市新莊區",
+"min": 32000,
+"max": 40000,
+"source": "1111",
+"seen": "2026-02-26",
+"note": "急徵",
+"url": "https://www.1111.com.tw/job/130184915",
+"isNew": true
 },
 {
 "title": "一般行政會計助理",
@@ -18834,6 +18948,18 @@
 "isNew": false
 },
 {
+"title": "行政業務助理",
+"company": "益揚有限公司",
+"area": "新北市蘆洲區",
+"min": 30000,
+"max": 32000,
+"source": "yes123",
+"seen": "2026-01-26",
+"note": "08:00–17:00；週休二日；經驗不拘",
+"url": "https://www.yes123.com.tw/wk_index/job.asp?p_id=20221207114813_90193865&job_id=20221215125109_20902124",
+"isNew": true
+},
+{
 "title": "會計行政人員",
 "company": "元荷國際貿易有限公司附設新北市私立元荷居家長照機構",
 "area": "新北市板橋區",
@@ -18952,7 +19078,7 @@
 "seen": "2026-01-09",
 "note": "日班、夜班、輪班四班二輪制；經歷不拘",
 "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=569&HIRE_ID=14043771",
-"isNew": true
+"isNew": false
 },
 {
 "title": "櫃檯禮賓接待",
