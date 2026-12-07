@@ -306,6 +306,9 @@ const wan=n=>(Math.round(n/1000)/10)+'萬';
 const CITIES=['台北市','新北市','新竹市','新竹縣'];
 const ORDER={'台北市':'大安 內湖 士林 文山 北投 中山 信義 松山 中正 萬華 大同 南港'.split(' ').map(x=>x+'區'),'新北市':'板橋 三重 中和 永和 新莊 新店 土城 蘆洲 汐止 樹林 淡水 三峽 林口 鶯歌 五股 泰山 瑞芳 八里 深坑 三芝 萬里 金山 貢寮 石門 雙溪 石碇 坪林 烏來 平溪'.split(' ').map(x=>x+'區'),'新竹市':['東區','北區','香山區'],'新竹縣':['竹北市','竹東鎮','湖口鄉','新豐鄉','新埔鎮','關西鎮','芎林鄉','寶山鄉','橫山鄉','北埔鄉','峨眉鄉','尖石鄉','五峰鄉']};
 const CATS=[['admin','行政人員／行政助理','行政',['行政']],['data','資料輸入／建檔','資料、Key in、建檔',['資料','輸入','建檔','KEY','Key','key','登打']],['doc','文書／檔案管理','文書、文件、檔案',['文書','檔案','文件','公文']],['ga','總務／庶務','總務、庶務、事務',['總務','庶務','事務']],['front','櫃台／總機／接待','櫃檯、總機、接待',['櫃台','櫃檯','總機','接待']],['sec','秘書／主管特助','秘書、特助、執行助理',['秘書','祕書','特助','執行助理','主管助理']],['sales','業務助理／內勤','業助、內勤、客服行政',['業務助理','業助','內勤','客服行政']],['acc','會計／財務助理','會計、出納、財務',['會計','出納','財務','帳務']],['hr','人事／人資助理','人資、人事',['人資','人事','招募']],['buy','採購助理','採購、進出貨',['採購']],['legal','法務助理','法務、律師事務所',['法務','律師']],['cs','客服人員','客服、電話客服',['客服']],['wh','倉管／物流助理','倉管、物流、出貨',['倉管','倉儲','物流']],['qc','品管／品保助理','品管、品保、檢驗',['品管','品保','檢驗']],['station','駐點／派駐／公部門','約用、駐點、機關',['駐點','派駐','約用','機關','法院','公所']]];
+const CATS104=[["j_any", "不拘（全部職類）", "所有職務類別", []], ["j_mgmt", "經營／人資類", "經理、主管、店長、人資", ["經理", "主管", "店長", "儲備幹部", "幹部", "人資", "人力資源", "招募", "HR", "管理師"]], ["j_admin", "行政／總務／法務類", "行政、總務、法務、秘書", ["行政", "總務", "法務", "秘書", "祕書", "文書", "櫃台", "櫃檯", "總機", "助理", "庶務", "事務員"]], ["j_fin", "財會／金融專業類", "會計、出納、財務、金融", ["會計", "出納", "財務", "稽核", "金融", "理專", "保險", "銀行", "帳務", "證券", "記帳"]], ["j_mkt", "行銷／企劃／專案管理類", "行銷、企劃、專案、PM", ["行銷", "企劃", "專案", "PM", "品牌", "社群", "廣告", "公關", "活動"]], ["j_sales", "客服／門市／業務／貿易類", "客服、門市、業務、國貿", ["客服", "門市", "業務", "銷售", "店員", "國貿", "貿易", "電銷", "櫃員", "收銀"]], ["j_food", "餐飲／旅遊／美容美髮類", "餐飲、旅遊、飯店、美容", ["餐", "廚", "咖啡", "吧檯", "服務員", "外場", "內場", "烘焙", "麵包", "旅遊", "導遊", "領隊", "旅行", "飯店", "旅館", "房務", "美容", "美髮", "美甲", "按摩", "芳療"]], ["j_it", "資訊軟體系統類", "工程師、軟體、網管、MIS", ["軟體", "程式", "資訊", "網管", "系統", "前端", "後端", "MIS", "IT", "資料庫", "韌體", "網路工程"]], ["j_rd", "研發相關類", "研發、研究、實驗", ["研發", "研究", "R&D", "實驗"]], ["j_mfg", "生產製造／品管／環衛類", "作業員、品管、環安、清潔", ["生產", "製造", "作業員", "品管", "品保", "環安", "工安", "清潔", "技術員", "包裝", "製程"]], ["j_op", "操作／技術／維修類", "維修、技師、水電、機電", ["維修", "技師", "技工", "水電", "機電", "保養", "操作員", "冷氣", "電工", "焊"]], ["j_log", "資材／物流／運輸類", "物流、倉管、司機、採購", ["物流", "倉管", "倉儲", "司機", "駕駛", "送貨", "運輸", "理貨", "揀貨", "採購", "配送", "快遞"]], ["j_build", "營建／製圖類", "工地、監工、土木、製圖", ["營建", "工地", "監工", "土木", "建築", "製圖", "繪圖", "CAD", "營造", "室內設計"]], ["j_art", "傳播藝術／設計類", "設計、美編、攝影、剪輯", ["設計", "美編", "攝影", "剪輯", "動畫", "視覺", "UI", "美術"]], ["j_media", "文字／傳媒工作類", "編輯、記者、文案、翻譯", ["編輯", "記者", "文案", "撰稿", "翻譯", "主播", "出版", "口譯"]], ["j_med", "醫療／保健服務類", "護理、藥師、照服、診所", ["護理", "護士", "醫師", "藥師", "藥局", "醫院", "診所", "照服", "照顧服務", "復健", "長照", "牙助", "醫檢", "放射"]], ["j_edu", "學術／教育／輔導類", "老師、講師、教保、課輔", ["教師", "老師", "講師", "助教", "教保", "補習", "輔導", "課輔", "幼兒園", "教育"]], ["j_guard", "軍警消／保全類", "保全、警衛、物業、總幹事", ["保全", "警衛", "管理員", "總幹事", "消防", "物業"]], ["j_other", "其他職類", "不屬於以上類別的職缺", []]];
+const J_KW=CATS104.flatMap(x=>x[3]);
+CATS.push(...CATS104);
 const PRESET=[];const BASIC=['admin','doc','ga','station'];const SRCS=['就業通','104','1111','518','yes123','Indeed','官網'];
 const DEF={v:3,cats:['admin','doc','ga','station'],src:SRCS.slice(),days:365,strictShift:false,strictExp:false,keywords:[],regions:{'台北市':['*'],'新北市':['*']},salMin:33000,salMax:35000,tolerance:2000,jobType:'全職',shift:'日班',holiday:'週休二日',expYears:2,manage:'不需負擔',travel:'無需出差',start:'一個月內',exclude:['工讀','兼職','時薪','美編'],months:12};
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -355,8 +358,9 @@ function pd(s){const m=String(s||'').match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?/);
 const text=j=>[j.title,j.company,j.note,(j.tags||[]).join(' ')].join(' ');
 function match(j){const t=text(j),p=parseArea(j.area),r=S.regions[p.c];
   if(!r)return false;if(p.d&&!r.includes('*')&&!r.includes(p.d))return false;
-  const kws=[...S.cats.flatMap(c=>(CATS.find(x=>x[0]===c)||[0,0,0,[]])[3]),...S.keywords];
-  if(kws.length&&!kws.some(k=>t.includes(k)))return false;
+  if(!S.cats.includes('j_any')){const kws=[...S.cats.flatMap(c=>(CATS.find(x=>x[0]===c)||[0,0,0,[]])[3]),...S.keywords];
+    const other=S.cats.includes('j_other')&&!J_KW.some(k=>j.title&&String(j.title).includes(k));
+    if((kws.length||S.cats.includes('j_other'))&&!other&&!kws.some(k=>t.includes(k)))return false}
   if(S.src.length&&S.src.length<SRCS.length&&!S.src.includes(String(j.source)))return false;
   if(S.strictShift&&!/日班/.test(t))return false;
   if(S.strictExp){const e=t.match(/(\d+)\s*年以上/);if(e&&+e[1]>S.expYears)return false}
@@ -432,7 +436,7 @@ function renderList(){renderHead();if($('#results').hidden)return;
 function drawSetup(){
   const cb=([id,n,h])=>`<button type="button" class="cat" data-cat="${id}" aria-pressed="${S.cats.includes(id)}"><b>${n}</b><small>${h}</small></button>`;
   $('#cats').innerHTML=BASIC.map(id=>CATS.find(x=>x[0]===id)).map(cb).join('');
-  $('#cats2').innerHTML=CATS.filter(x=>!BASIC.includes(x[0])).map(cb).join('');
+  $('#cats2').innerHTML='<p class="h" style="grid-column:1/-1;margin:4px 0 0"><b>行政相關細項</b></p>'+CATS.filter(x=>!BASIC.includes(x[0])&&!x[0].startsWith('j_')).map(cb).join('')+'<p class="h" style="grid-column:1/-1;margin:14px 0 0"><b>所有職務大類</b>（分類參考 104 人力銀行）</p>'+CATS104.map(cb).join('');
   const na=S.cats.filter(c=>!BASIC.includes(c)).length;$('#moreSum').textContent='更多職務類別'+(na?`（已選 ${na} 項）`:'');
   $('#kw').innerHTML=S.keywords.map((k,i)=>`<span class="chip" aria-pressed="false">${esc(k)}<button type="button" class="x" data-kwx="${i}" aria-label="刪除 ${esc(k)}">✕</button></span>`).join('')||'<span class="q" style="font-size:13px">（無）</span>';
   $('#srcSel').innerHTML=SRCS.map(x=>`<button type="button" class="chip" data-src="${x}" aria-pressed="${S.src.includes(x)}">${x}</button>`).join('');
@@ -476,7 +480,7 @@ $('#okReg').addEventListener('click',()=>{S.regions=Object.keys(draft).length?dr
 function show(id){for(const s of ['setup','searching','results'])$('#'+s).hidden=s!==id;window.scrollTo(0,0)}
 $('#edit').addEventListener('click',()=>{drawSetup();show('setup')});
 $('#goBtn').addEventListener('click',async()=>{
-  S.confirmedAt=new Date().toISOString();show('searching');
+  S.confirmedAt=new Date().toISOString();show('searching');if(liveAll!==null&&wantAll()!==liveAll)setTimeout(goLive,0);
   const steps=['確認求職條件','儲存在這台裝置','篩選最新職缺'];let i=0;
   const tick=()=>{$('#steps').innerHTML=steps.map((s,k)=>`<li class="${k<i?'done':''}">${s}</li>`).join('')};tick();
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -591,14 +595,17 @@ Promise.allSettled([getJ('feed.json'),getJ('extra.json')]).then(([f,e])=>{
   others=dedupe([...ex,...snap.filter(j=>j.source!=='就業通')]);
   setJobs(dedupe([...snap,...ex]),d.updatedAt||null);goLive();
 });
+const wantAll=()=>S.cats.some(c=>c.startsWith('j_')&&c!=='j_admin');let liveAll=null,liveRun=0;
 function goLive(){
   if(!/^https:/.test(LIVE)){return}
+  const all=wantAll(),run=++liveRun;liveAll=all;
   let done=0,ok=0;const live=[];const note=$('#dbnote');
-  const tick=()=>{note.textContent=`即時更新中… ${done}/${ZIPS.length}`};tick();
+  const tick=()=>{if(run===liveRun)note.textContent=`即時更新中… ${done}/${ZIPS.length}`+(all?'（含所有職類）':'')};tick();
   const q=ZIPS.slice();
-  const worker=async()=>{while(q.length){const z=q.shift();try{const d=await getJ(LIVE+'/ws?zip='+z);if(Array.isArray(d.jobs)){live.push(...d.jobs);ok++}}catch(e){}done++;tick()}};
+  const worker=async()=>{while(q.length){const z=q.shift();try{const d=await getJ(LIVE+'/ws?zip='+z+(all?'&all=1':''));if(Array.isArray(d.jobs)){live.push(...d.jobs);ok++}}catch(e){}done++;tick()}};
   let bank=[];const bankP=getJ(LIVE+'/banks').then(d=>{bank=Array.isArray(d.jobs)?d.jobs:[]}).catch(()=>{});
   Promise.all([...Array.from({length:8},worker),bankP]).then(()=>{
+    if(run!==liveRun)return;
     const liveOk=!(ok<ZIPS.length*0.6||live.length<20);
     const msg=[];if(!liveOk)msg.push('就業通即時更新暫時失敗，先顯示前次資料');else if(ok<ZIPS.length)msg.push(`就業通有 ${ZIPS.length-ok} 個郵遞區號暫時讀不到`);
     if(!bank.length)msg.push('其他人力銀行暫時沒更新，先顯示前次資料');

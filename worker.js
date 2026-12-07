@@ -23,7 +23,7 @@ function parse(xml) {
   return rows;
 }
 
-function pick(r) {
+function pick(r, all) {
   const g = k => String(r[k] || '').trim();
   const title = g('OCCU_DESC'), company = g('COMPNAME');
   let area = g('CITYNAME').replace(/臺/g, '台').replace(/\//g, '');
@@ -33,7 +33,8 @@ function pick(r) {
   if (g('SALARYCD') !== '月薪') return null;
   if (/兼職|部分工時/.test(g('WK_TYPE'))) return null;
   const text = title + ' ' + g('CJOB_NAME2');
-  if (!KW.some(k => text.includes(k)) || EXCLUDE.some(k => title.includes(k))) return null;
+  if (!all && (!KW.some(k => text.includes(k)) || EXCLUDE.some(k => title.includes(k)))) return null;
+  if (/工讀|時薪/.test(title)) return null;
   const lo = num(g('NT_L')), hi = num(g('NT_U'));
   if (!lo || (hi || lo) < MIN_TOP) return null;
   const url = g('URL_QUERY');
@@ -165,9 +166,9 @@ export default {
     const u = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
     if (u.pathname === '/banks') return banks(env, ctx);
-    const zip = u.searchParams.get('zip');
+    const zip = u.searchParams.get('zip'), all = u.searchParams.get('all') === '1';
     if (u.pathname !== '/ws' || !ZIPS.has(zip)) return new Response('{"error":"bad request"}', { status: 400, headers: CORS });
-    const cache = caches.default, key = new Request('https://cache.job-radar/ws/' + zip);
+    const cache = caches.default, key = new Request('https://cache.job-radar/ws' + (all ? '-all/' : '/') + zip);
     const hit = await cache.match(key);
     if (hit) return hit;
     let xml = '';
@@ -178,7 +179,7 @@ export default {
       } catch (e) {}
     }
     if (!xml) return new Response('{"error":"upstream"}', { status: 502, headers: CORS });
-    const jobs = parse(xml).map(pick).filter(Boolean);
+    const jobs = parse(xml).map(r => pick(r, all)).filter(Boolean);
     const res = new Response(JSON.stringify({ zip, at: new Date().toISOString(), jobs }), { headers: { ...CORS, 'Cache-Control': 'public, max-age=1200' } });
     ctx.waitUntil(cache.put(key, res.clone()));
     return res;
