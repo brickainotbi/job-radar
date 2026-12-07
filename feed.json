@@ -32,6 +32,14 @@
 {
 "name": "104 薪資情報",
 "url": "https://guide.104.com.tw/salary/job/2002001003?analyze=area&salary=monthly"
+},
+{
+"name": "518熊班 新竹行政助理",
+"url": "https://www.518.com.tw/job-index.html?aa=3001025&ab=2043001003"
+},
+{
+"name": "yes123 新竹縣行政助理",
+"url": "https://www.yes123.com.tw/wk_index/joblist.asp?bb1=find&find_work_mode1=2_1001_0001_0011&s_find_work_mode1=%E8%A1%8C%E6%94%BF%E5%8A%A9%E7%90%86&find_zone_mode1=1_1001_0005_0000&s_find_zone_mode1=%E6%96%B0%E7%AB%B9%E7%B8%A3"
 }
 ],
 "benchmarks": [
@@ -1818,6 +1826,186 @@
 "seen": "2024-10-11",
 "note": "日班、夜班；經歷不拘",
 "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=566254&HIRE_ID=13082993",
+"isNew": true
+},
+{
+"title": "商務暨電商行政專員",
+"company": "HOGOKING好購王-3C專賣(宏泰林有限公司)",
+"area": "新竹市東區",
+"min": 32000,
+"max": null,
+"source": "518",
+"seen": "2026-10",
+"note": "經歷不拘；績效獎金",
+"url": "https://www.518.com.tw/job-index.html?aa=3001025&ab=2043001003",
+"isNew": true
+},
+{
+"title": "【新竹民權店】社宅行政助理",
+"company": "大管家房屋管理顧問有限公司",
+"area": "新竹市東區",
+"min": 33000,
+"max": 35000,
+"source": "518",
+"seen": "2026-10",
+"note": "經歷不拘；社宅駐點",
+"url": "https://www.518.com.tw/job-index.html?aa=3001025&ab=2043001003",
+"isNew": true
+},
+{
+"title": "業務行政",
+"company": "HOGOKING好購王-3C專賣(宏泰林有限公司)",
+"area": "新竹市東區",
+"min": 32000,
+"max": null,
+"source": "518",
+"seen": "2026-10",
+"note": "經歷1年；報價、訂單建檔",
+"url": "https://www.518.com.tw/job-index.html?aa=3001025&ab=2043001003",
+"isNew": true
+},
+{
+"title": "行政助理",
+"company": "長霖物業管理顧問有限公司",
+"area": "新竹市北區",
+"min": 32000,
+"max": 35000,
+"source": "518",
+"seen": "2026-10",
+"note": "經歷1年；文書、報表、庶務",
+"url": "https://www.518.com.tw/job-index.html?aa=3001025&ab=2043001003",
+"isNew": true
+},
+{
+"title": "行政助理",
+"company": "睿騰工程有限公司",
+"area": "新竹縣竹北市",
+"min": 35000,
+"max": null,
+"source": "518",
+"seen": "2026-10",
+"note": "",
+"url": "https://www.518.com.tw/job-index.html?aa=3001025&ab=2043001003",
+"isNew": true
+},
+{
+"title": "業務助理",
+"company": "統煜企業有限公司",
+"area": "新竹縣湖口鄉",
+"min": 38000,
+"max": 45000,
+"source": "518",
+"seen": "2026-10",
+"note": "",
+"url": "https://www.518.com.tw/job-index.html?aa=3001025&ab=2043001003",
+"isNew": true
+},
+{
+"title": "行政人員-中班 (竹東)",
+"company": "東昇輪胎企業有限公司",
+"area": "新竹縣竹東鎮",
+"min": 50000,
+"max": null,
+"source": "518",
+"seen": "2026-10",
+"note": "中班",
+"url": "https://www.518.com.tw/job-index.html?aa=3001025&ab=2043001003",
+"isNew": true
+},
+{
+"title": "行政/會計 助理",
+"company": "精遠科技有限公司",
+"area": "新竹縣竹北市",
+"min": 30000,
+"max": 35000,
+"source": "518",
+"seen": "2026-10",
+"note": "",
+"url": "https://www.518.com.tw/job-index.html?aa=3001025&ab=2043001003",
+"isNew": true
+},
+{
+"title": "行政助理人員",
+"company": "允升紙器股份有限公司",
+"area": "新竹縣竹東鎮",
+"min": 29500,
+"max": 33000,
+"source": "就業通",
+"seen": "2026-06-05",
+"note": "日班 08:00–17:00；週休二日；經歷2年以上",
+"url": "https://job.taiwanjobs.gov.tw/internet/index/JobDetail.aspx?EMPLOYER_ID=795811&HIRE_ID=14428197",
+"isNew": true
+},
+{
+"title": "行政助理調度人員",
+"company": "京鴻小客車租賃有限公司",
+"area": "新竹縣竹北市",
+"min": 30000,
+"max": 35000,
+"source": "yes123",
+"seen": "2026-10",
+"note": "",
+"url": "https://www.yes123.com.tw/wk_index/joblist.asp?bb1=find&find_work_mode1=2_1001_0001_0011&s_find_work_mode1=%E8%A1%8C%E6%94%BF%E5%8A%A9%E7%90%86&find_zone_mode1=1_1001_0005_0000&s_find_zone_mode1=%E6%96%B0%E7%AB%B9%E7%B8%A3",
+"isNew": true
+},
+{
+"title": "行政助理",
+"company": "群義全球股份有限公司",
+"area": "新竹縣竹北市",
+"min": 32000,
+"max": 34000,
+"source": "yes123",
+"seen": "2026-10",
+"note": "",
+"url": "https://www.yes123.com.tw/wk_index/joblist.asp?bb1=find&find_work_mode1=2_1001_0001_0011&s_find_work_mode1=%E8%A1%8C%E6%94%BF%E5%8A%A9%E7%90%86&find_zone_mode1=1_1001_0005_0000&s_find_zone_mode1=%E6%96%B0%E7%AB%B9%E7%B8%A3",
+"isNew": true
+},
+{
+"title": "行政人員/總務",
+"company": "宏軒名有限公司",
+"area": "新竹縣竹東鎮",
+"min": 30000,
+"max": 35000,
+"source": "yes123",
+"seen": "2026-10",
+"note": "",
+"url": "https://www.yes123.com.tw/wk_index/joblist.asp?bb1=find&find_work_mode1=2_1001_0001_0011&s_find_work_mode1=%E8%A1%8C%E6%94%BF%E5%8A%A9%E7%90%86&find_zone_mode1=1_1001_0005_0000&s_find_zone_mode1=%E6%96%B0%E7%AB%B9%E7%B8%A3",
+"isNew": true
+},
+{
+"title": "行政人員/秘書/特助",
+"company": "格登保全股份有限公司",
+"area": "新竹縣竹北市",
+"min": 40000,
+"max": null,
+"source": "yes123",
+"seen": "2026-10",
+"note": "",
+"url": "https://www.yes123.com.tw/wk_index/joblist.asp?bb1=find&find_work_mode1=2_1001_0001_0011&s_find_work_mode1=%E8%A1%8C%E6%94%BF%E5%8A%A9%E7%90%86&find_zone_mode1=1_1001_0005_0000&s_find_zone_mode1=%E6%96%B0%E7%AB%B9%E7%B8%A3",
+"isNew": true
+},
+{
+"title": "代書助理",
+"company": "富沓至地政士事務所",
+"area": "新竹縣竹北市",
+"min": 32000,
+"max": 35000,
+"source": "yes123",
+"seen": "2026-10",
+"note": "",
+"url": "https://www.yes123.com.tw/wk_index/joblist.asp?bb1=find&find_work_mode1=2_1001_0001_0011&s_find_work_mode1=%E8%A1%8C%E6%94%BF%E5%8A%A9%E7%90%86&find_zone_mode1=1_1001_0005_0000&s_find_zone_mode1=%E6%96%B0%E7%AB%B9%E7%B8%A3",
+"isNew": true
+},
+{
+"title": "行政助理－竹北店",
+"company": "藍海淨水",
+"area": "新竹縣竹北市",
+"min": 40000,
+"max": 42000,
+"source": "官網",
+"seen": "2026-09-15",
+"note": "日班；週休二日；前三個月保證獎金",
+"url": "https://bluesea-eta.vercel.app/",
 "isNew": true
 }
 ]

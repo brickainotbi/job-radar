@@ -36,7 +36,7 @@ def main():
         title, comp = g('OCCU_DESC'), g('COMPNAME')
         area = g('CITYNAME').replace('臺', '台')
         cat = g('CJOB_NAME2')
-        if not area.startswith(('台北市', '新北市')) or not re.search(r'區', area): continue
+        if not area.startswith(('台北市', '新北市', '新竹市', '新竹縣')) or not re.search(r'[區市鎮鄉]$|[區鎮鄉]', area[3:]): continue
         if g('SALARYCD') != '月薪': continue
         if '兼職' in g('WK_TYPE') or '部分工時' in g('WK_TYPE'): continue
         text = title + ' ' + cat
@@ -52,7 +52,7 @@ def main():
         note = '；'.join(x for x in [g('WKTIME'), '經歷不拘' if exp in ('', '無', '不拘') else '經歷' + exp, '駐點' if ('駐' in title or '派駐' in title) else ''] if x)
         detail = title + ' ' + g('JOB_DETAIL')
         mrt = next((s for s in stations if (s + '站') in detail), None)
-        j = {'title': title, 'company': comp, 'area': re.match(r'(台北市|新北市)\S*?區', area).group(0),
+        j = {'title': title, 'company': comp, 'area': re.match(r'(台北市|新北市|新竹市|新竹縣)\S{1,3}?[區市鎮鄉]', area).group(0),
              'min': lo, 'max': hi if hi and hi >= lo else None, 'source': '就業通', 'seen': seen,
              'note': note[:40], 'url': url}
         if mrt: j['mrt'] = mrt

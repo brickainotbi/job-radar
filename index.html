@@ -295,10 +295,10 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const safe=u=>/^https:\/\//.test(String(u||''))?String(u):'';
 const fmt=n=>Number(n).toLocaleString('en-US');
 const wan=n=>(Math.round(n/1000)/10)+'萬';
-const CITIES=['台北市','新北市'];
-const ORDER={'台北市':'大安 內湖 士林 文山 北投 中山 信義 松山 中正 萬華 大同 南港'.split(' ').map(x=>x+'區'),'新北市':'板橋 三重 中和 永和 新莊 新店 土城 蘆洲 汐止 樹林 淡水 三峽 林口 鶯歌 五股 泰山 瑞芳 八里 深坑 三芝 萬里 金山 貢寮 石門 雙溪 石碇 坪林 烏來 平溪'.split(' ').map(x=>x+'區')};
+const CITIES=['台北市','新北市','新竹市','新竹縣'];
+const ORDER={'台北市':'大安 內湖 士林 文山 北投 中山 信義 松山 中正 萬華 大同 南港'.split(' ').map(x=>x+'區'),'新北市':'板橋 三重 中和 永和 新莊 新店 土城 蘆洲 汐止 樹林 淡水 三峽 林口 鶯歌 五股 泰山 瑞芳 八里 深坑 三芝 萬里 金山 貢寮 石門 雙溪 石碇 坪林 烏來 平溪'.split(' ').map(x=>x+'區'),'新竹市':['東區','北區','香山區'],'新竹縣':['竹北市','竹東鎮','湖口鄉','新豐鄉','新埔鎮','關西鎮','芎林鄉','寶山鄉','橫山鄉','北埔鄉','峨眉鄉','尖石鄉','五峰鄉']};
 const CATS=[['admin','行政人員／行政助理','行政',['行政']],['data','資料輸入／建檔','資料、Key in、建檔',['資料','輸入','建檔','KEY','Key','key','登打']],['doc','文書／檔案管理','文書、文件、檔案',['文書','檔案','文件','公文']],['ga','總務／庶務','總務、庶務、事務',['總務','庶務','事務']],['front','櫃台／總機／接待','櫃檯、總機、接待',['櫃台','櫃檯','總機','接待']],['sec','秘書／主管特助','秘書、特助、執行助理',['秘書','祕書','特助','執行助理','主管助理']],['sales','業務助理／內勤','業助、內勤、客服行政',['業務助理','業助','內勤','客服行政']],['acc','會計／財務助理','會計、出納、財務',['會計','出納','財務','帳務']],['hr','人事／人資助理','人資、人事',['人資','人事','招募']],['buy','採購助理','採購、進出貨',['採購']],['legal','法務助理','法務、律師事務所',['法務','律師']],['station','駐點／派駐／公部門','約用、駐點、機關',['駐點','派駐','約用','機關','法院','公所']]];
-const PRESET=[];const SRCS=['就業通','104','1111','518','yes123','Indeed'];
+const PRESET=[];const SRCS=['就業通','104','1111','518','yes123','Indeed','官網'];
 const DEF={v:3,cats:['admin','data','doc','ga','sales','station'],src:SRCS.slice(),days:365,strictShift:false,strictExp:false,keywords:[],regions:{'台北市':['*'],'新北市':['*']},salMin:33000,salMax:35000,tolerance:2000,jobType:'全職',shift:'日班',holiday:'週休二日',expYears:2,manage:'不需負擔',travel:'無需出差',start:'一個月內',exclude:['工讀','兼職','時薪','美編'],months:12};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function norm(o){o=o&&typeof o==='object'?o:{};const s=clone(DEF);
@@ -324,7 +324,7 @@ let legacyMe='';try{legacyMe=localStorage.getItem('jobradar.me')||''}catch(e){}
 /* ---------- geo ---------- */
 fetch('mrt.json').then(r=>r.json()).then(a=>{for(const x of a)MRT[x.n]=x;migrateMe();renderLoc();renderList();if(view==='map')drawMarks()}).catch(()=>{});
 fetch('districts.json').then(r=>r.json()).then(g=>{GEO=g;for(const f of g.features)CENT[f.properties.c+f.properties.d]=[f.properties.lon,f.properties.lat];migrateMe();renderLoc();if(view==='map')drawMap();renderList()}).catch(()=>{});
-function parseArea(a){const m=String(a||'').match(/(台北市|臺北市|新北市)\s*([^\s・,，]*?區)?/);return m?{c:m[1].replace('臺','台'),d:m[2]||''}:{c:'',d:''}}
+function parseArea(a){const m=String(a||'').replace(/臺/g,'台').match(/(台北市|新北市|新竹市|新竹縣)\s*([^\s・,，]{1,3}?[區市鎮鄉])?/);return m?{c:m[1],d:m[2]||''}:{c:'',d:''}}
 function km(a,b){if(!a||!b)return null;const R=6371,r=Math.PI/180,dl=(b[1]-a[1])*r,dn=(b[0]-a[0])*r,x=Math.sin(dl/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
 const STRE=/(?:捷運)?([一-鿿]{2,6}?)站/g;
 function jobStation(j){if(j.mrt&&MRT[String(j.mrt).replace(/站$/,'')])return MRT[String(j.mrt).replace(/站$/,'')];const t=[j.title,j.note].join(' ');for(const m of t.matchAll(STRE)){let n=m[1];for(let i=0;i<n.length-1;i++){const k=n.slice(i);if(MRT[k])return MRT[k]}}return null}
@@ -367,7 +367,7 @@ function checks(j){const t=text(j),out=[];
 const payText=j=>j.max&&+j.max!==+j.min?fmt(j.min)+'–'+fmt(j.max):fmt(j.min)+(j.max?'':' 以上');
 const LO=25000,HI=56000,pct=v=>Math.max(0,Math.min(100,(v-LO)/(HI-LO)*100));
 function isDirect(u){u=String(u||'');return /104\.com\.tw\/job\/\w+/.test(u)||/taiwanjobs\.gov\.tw\/.*JobDetail/i.test(u)||/1111\.com\.tw\/job\/\d+/.test(u)}
-function jobLink(j){const u=safe(j.url);if(u&&isDirect(u))return {u,t:'查看職缺',d:true};
+function jobLink(j){const u=safe(j.url);if(u&&(isDirect(u)||j.source==='官網'))return {u,t:'查看職缺',d:true};
   const k=encodeURIComponent((j.company+' '+j.title).replace(/[【】\[\]{}()（）]/g,' ').replace(/\s+/g,' ').trim());const src=String(j.source);
   const m={'104':'https://www.104.com.tw/jobs/search/?keyword=','1111':'https://www.1111.com.tw/search/job?ks=','518':'https://www.518.com.tw/job-index.html?ad=','yes123':'https://www.yes123.com.tw/wk_index/joblist.asp?find_key1=','Indeed':'https://tw.indeed.com/jobs?q='};
   return m[src]?{u:m[src]+k,t:'到 '+src+' 搜尋此職缺',d:false}:{u:'https://www.google.com/search?q='+k,t:'Google 搜尋此職缺',d:false}}
