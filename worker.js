@@ -91,10 +91,15 @@ function bankJob(site, r) {
   if (!title || !company || company.length > 40) return null;
   if (!KW.some(k => title.includes(k)) || EXCLUDE.some(k => title.includes(k))) return null;
   if (/兼職|工讀|部分工時/.test(title)) return null;
-  const sal = money(all); if (!sal) return null;
+  let salTxt = all, areaTxt = own;
+  if (site.src === 'yes123') {
+    const sm = own.match(/薪資待遇[：:]\s*([^·…]{0,40})/); if (!sm) return null; salTxt = sm[1];
+    const am = own.match(/工作地點[：:]\s*([^·…\s]{3,20})/); areaTxt = am ? am[1] : title0.split(/[｜|]/).slice(-1)[0];
+  }
+  const sal = money(salTxt); if (!sal) return null;
   let [lo, hi] = sal; if (hi && hi < lo) hi = null;
   if (!lo || lo < 20000 || (hi || lo) < MIN_TOP) return null;
-  const area = placeOf(own) || placeOf(title0); if (!area) return null;
+  const area = placeOf(areaTxt) || placeOf(title0); if (!area) return null;
   const dp = body.match(/datePosted"?\s*:\s*"([^"]+)"/), up = body.match(/(?:更新日期|職缺更新|更新日)[：:\s]*([^\s｜|，。]{6,14})/);
   const seen = (dp && dateOf(dp[1])) || (up && dateOf(up[1])) || dateOf(title0) || dateOf(own.slice(0, 160)) || (r.published_date && dateOf(r.published_date)) || '日期未標示';
   const bits = [];
@@ -114,7 +119,7 @@ async function tavily(key, query, dom) {
   return (await r.json()).results || [];
 }
 async function banks(env, ctx, u) {
-  const cache = caches.default, key = new Request('https://cache.job-radar/banks-v3');
+  const cache = caches.default, key = new Request('https://cache.job-radar/banks-v4');
   const hit = await cache.match(key);
   if (hit) return hit;
   if (!env.TAVILY_KEY) return new Response('{"error":"no key"}', { status: 500, headers: CORS });
