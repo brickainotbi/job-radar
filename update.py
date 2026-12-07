@@ -107,12 +107,14 @@ def main():
         k = (j['company'], j['title'])
         if k in seenkeys: continue
         seenkeys.add(k); j['isNew'] = k not in oldkeys; merged.append(j)
-    for x in old:  # 保留其他來源、一年內的職缺
+    merged.sort(key=lambda x: str(x.get('seen', '')), reverse=True)
+    merged = merged[:2500]  # 上限只套用在就業通職缺
+    for x in old:  # 其他來源（104、518、yes123…）一年內的職缺一律保留
         k = (x['company'], x['title'])
         if x.get('source') == '就業通' or k in seenkeys or str(x.get('seen', ''))[:7] < cutoff: continue
         x['isNew'] = False; merged.append(x); seenkeys.add(k)
     merged.sort(key=lambda x: str(x.get('seen', '')), reverse=True)
-    feed['jobs'] = merged[:2500]
+    feed['jobs'] = merged
     feed['updatedAt'] = datetime.now(TZ).isoformat(timespec='minutes')
     json.dump(feed, open('feed.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print('new:', sum(1 for x in merged if x['isNew']), 'total:', len(feed['jobs']))
