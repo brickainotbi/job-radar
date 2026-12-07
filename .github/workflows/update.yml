@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: '49 23,4,10 * * *'
   workflow_dispatch:
+  push:
+    paths:
+      - extra.json
+concurrency:
+  group: update-feed
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -18,4 +24,4 @@ jobs:
           git config user.name "job-radar-bot"
           git config user.email "actions@users.noreply.github.com"
           git add feed.json
-          git diff --cached --quiet || (git commit -m "更新職缺 $(date -u +%F)" && git push)
+          git diff --cached --quiet || (git commit -m "更新職缺 $(date -u +%F)" && git pull --rebase && git push)
