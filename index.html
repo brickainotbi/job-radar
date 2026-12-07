@@ -249,7 +249,7 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
  <div class="wrap" id="listView"><div class="newban" id="newban" hidden></div><div class="dstat" id="dstat"></div><div class="mfil" id="mfil"></div><p class="lcount q" id="lcount"></p><div class="list" id="rows"></div><p class="q" style="font-size:13px">薪資條：淡紅底＝你的期望月薪範圍；朱紅條＝起薪已超過期望上限；漸淡＝「以上」未標上限。距離為直線距離：職缺有寫捷運站就用車站位置，否則用行政區中心點。標記只有你自己看得到。</p></div>
 
 <style>
-.mapbox{position:relative;height:min(72vh,680px);background:light-dark(#dfe9ef,#0d1418);overflow:hidden;touch-action:none;border-block:1px solid var(--line)}
+.mapbox{position:relative;user-select:none;-webkit-user-select:none;height:min(72vh,680px);background:light-dark(#dfe9ef,#0d1418);overflow:hidden;touch-action:none;border-block:1px solid var(--line)}
 .mapbox svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab}#land,#marks{will-change:transform}
 .d{fill:var(--land);stroke:light-dark(#fff,#3a2e28);stroke-width:1;vector-effect:non-scaling-stroke}
 .d.sel{fill:light-dark(#fbf1e8,#2e221b)}
@@ -277,6 +277,11 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
 .mcard .row{border:0;padding:0}
 .mcard .x2{position:absolute;right:6px;top:6px;border:0;background:none;width:40px;height:40px;font-size:18px;cursor:pointer}
 @media(max-width:520px){.mcard{right:12px;bottom:70px}}
+.inview{padding:10px 0 4px}
+.inview .ivh{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:10px 0 8px;border-bottom:2px solid var(--ink)}
+.inview .ivh b{font-size:17px}.inview .ivh .q{font-size:13px}
+.inview .more{width:100%;margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:none;font:inherit;cursor:pointer}
+@media(max-width:600px){.mapbox{height:58vh}}
 </style>
  <div id="mapView" hidden>
   <div class="mapbox" id="mapbox">
@@ -285,6 +290,7 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
    <div class="mbtns"><button id="zin" aria-label="放大">＋</button><button id="zout" aria-label="縮小">－</button><button id="locate" aria-label="回到我的位置">◎</button></div>
    <div class="mcard" id="mcard" hidden></div>
   </div>
+  <div class="wrap"><section class="inview" id="inview" aria-live="polite"></section></div>
  </div>
  <div class="wrap"><p class="q" style="font-size:13px;margin:14px 0 40px" id="foot"></p></div>
 </main>
@@ -521,11 +527,11 @@ function drawMap(){if(!GEO)return;const box=$('#mapbox');W=box.clientWidth;H=box
   if(!zoom){let T0=null,raf=0;zoom=d3.zoom().scaleExtent([1,30])
       .on('start',()=>{T0=T})
       .on('zoom',e=>{T=e.transform;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;land.attr('transform',T);if(T0){const r=T.k/T0.k;marks.attr('transform',`translate(${T.x-r*T0.x},${T.y-r*T0.y}) scale(${r})`)}else drawMarks()})})
-      .on('end',()=>{if(raf){cancelAnimationFrame(raf);raf=0}land.attr('transform',T);T0=null;marks.attr('transform',null);drawMarks()});
+      .on('end',()=>{ivN=30;if(raf){cancelAnimationFrame(raf);raf=0}land.attr('transform',T);T0=null;marks.attr('transform',null);drawMarks()});
     svg.call(zoom).on('dblclick.zoom',null)}
   const mc=meCoord();if(mc){const q=proj(mc);svg.call(zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(3).translate(-q[0],-q[1]))}else svg.call(zoom.transform,d3.zoomIdentity);drawMarks()}
 function pt(lonlat){const p=proj(lonlat);return T.apply(p)}
-function drawMarks(){if(!proj||$('#mapView').hidden)return;const k=T.k,all=filtered().filter(inRange);
+function drawMarks(){if(!proj||$('#mapView').hidden)return;const k=T.k,all=filtered().filter(inRange);setTimeout(()=>renderInView(all),0);
   const g=marks;g.selectAll('*').remove();
   if(k>=2.2)for(const f of GEO.features){const p=pt([f.properties.lon,f.properties.lat]);if(p[0]<-50||p[0]>W+50||p[1]<-50||p[1]>H+50)continue;g.append('text').attr('class','dn').attr('x',p[0]).attr('y',p[1]-(k>=4?34:24)).text(f.properties.d)}
   if(k>=4)for(const x of Object.values(MRT)){const p=pt([x.lon,x.lat]);if(p[0]<-20||p[0]>W+20||p[1]<-20||p[1]>H+20)continue;g.append('circle').attr('class','st').attr('cx',p[0]).attr('cy',p[1]).attr('r',4);if(k>=9)g.append('text').attr('class','stn').attr('x',p[0]+7).attr('y',p[1]+4).text(x.n)}
@@ -552,6 +558,14 @@ function drawMarks(){if(!proj||$('#mapView').hidden)return;const k=T.k,all=filte
       const open=()=>{selJob=j;$('#mcard').innerHTML=`<button class="x2" aria-label="關閉">✕</button>`+rowHTML(j);$('#mcard').hidden=false;drawMarks()};
       pg.on('click',open).on('keydown',e=>{if(e.key==='Enter')open()})}
     $('#mhint').textContent=(pickMode?$('#mhint').textContent:(loc?'藍點是你的位置（可拖曳），虛線圈為 1／3／5 公里'+(maxKm?'，實線圈是你選的 '+maxKm+' 公里範圍':'')+'；標籤後的 km 是直線距離。':'點職缺標籤看詳情；朱紅＝起薪高於期望。設定你的位置後會顯示距離。'))}}
+let ivN=30,ivSig='';
+function renderInView(all){const box=$('#inview');if(!box||!proj)return;
+  const vis=all.filter(j=>{if(hideNo&&markOf(j)==='不考慮')return false;const c=jobCoord(j);if(!c)return false;const p=pt(c);return p[0]>=0&&p[0]<=W&&p[1]>=0&&p[1]<=H}).sort((a,b)=>(+(b.max||b.min)||0)-(+(a.max||a.min)||0));
+  const sig=vis.length+'|'+vis.slice(0,ivN).map(keyOf).join(',');if(sig===ivSig)return;ivSig=sig;
+  if(!vis.length){box.innerHTML='<div class="ivh"><b>畫面範圍內沒有職缺</b><span class="q">拖曳或縮小地圖看看其他區域</span></div>';return}
+  const pays=vis.map(j=>+(j.max||j.min)||0),md=median(pays),hi=vis.filter(j=>(+j.min||0)>S.salMax).length,areas=[...new Set(vis.map(j=>parseArea(j.area).d||parseArea(j.area).c))];
+  box.innerHTML=`<div class="ivh"><b>畫面範圍內 <span class="num">${vis.length}</span> 筆</b><span class="q">月薪中位 ${wan(md)}・最高 ${wan(Math.max(...pays))}${hi?`・<b class="hot">${hi} 筆起薪高於期望</b>`:''}</span><span class="q">${esc(areas.slice(0,4).join('、'))}${areas.length>4?' 等 '+areas.length+' 區':''}</span></div>`+vis.slice(0,ivN).map(rowHTML).join('')+(vis.length>ivN?`<button class="more" id="ivMore">再顯示 ${Math.min(30,vis.length-ivN)} 筆（共 ${vis.length} 筆）</button>`:'')}
+$('#inview').addEventListener('click',e=>{if(e.target.closest('#ivMore')){ivN+=30;ivSig='';drawMarks()}});
 $('#mcard').addEventListener('click',e=>{if(e.target.closest('.x2')){$('#mcard').hidden=true;selJob=null;drawMarks()}});
 $('#zin').addEventListener('click',()=>zoom&&svg.transition().duration(300).call(zoom.scaleBy,1.8));
 $('#zout').addEventListener('click',()=>zoom&&svg.transition().duration(300).call(zoom.scaleBy,1/1.8));
