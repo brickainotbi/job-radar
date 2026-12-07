@@ -119,7 +119,7 @@ async function tavily(key, query, dom) {
   return (await r.json()).results || [];
 }
 async function banks(env, ctx, u) {
-  const cache = caches.default, key = new Request('https://cache.job-radar/banks-v4');
+  const cache = caches.default, key = new Request('https://cache.job-radar/banks-v5');
   const hit = await cache.match(key);
   if (hit) return hit;
   if (!env.TAVILY_KEY) return new Response('{"error":"no key"}', { status: 500, headers: CORS });
@@ -132,7 +132,11 @@ async function banks(env, ctx, u) {
     catch (e) { fail++; }
   }));
   if (!ok) return new Response('{"error":"search failed"}', { status: 502, headers: CORS });
-  const res = new Response(JSON.stringify({ at: new Date().toISOString(), queries: ok, failed: fail, jobs: [...out.values()] }), { headers: { ...CORS, 'Cache-Control': 'public, max-age=' + BANK_TTL } });
+  // 同一來源出現 3 筆以上薪資與地區完全相同的職缺，多半是誤抓到頁面上的推薦職缺，排除
+  const cnt = {}, sig = j => [j.source, j.min, j.max, j.area].join('|');
+  for (const j of out.values()) cnt[sig(j)] = (cnt[sig(j)] || 0) + 1;
+  const jobs = [...out.values()].filter(j => cnt[sig(j)] < 3);
+  const res = new Response(JSON.stringify({ at: new Date().toISOString(), queries: ok, failed: fail, jobs }), { headers: { ...CORS, 'Cache-Control': 'public, max-age=' + BANK_TTL } });
   ctx.waitUntil(cache.put(key, res.clone()));
   return res;
 }
