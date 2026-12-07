@@ -63,6 +63,7 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
 .cat{display:grid;gap:2px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;cursor:pointer;min-height:56px}
 .cat small{font-size:12px;color:var(--mute);line-height:1.35}
 .cat[aria-pressed=true]{border-color:var(--acc);background:var(--accs)}.cat[aria-pressed=true] b::before{content:"✓ ";color:var(--acc)}
+.more{margin-top:10px;border:1px dashed var(--line);border-radius:12px;padding:0 12px}.more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:6px;font-weight:700;color:var(--acc)}.more summary::after{content:"＋";margin-left:auto}.more[open] summary::after{content:"－"}.more[open]{padding-bottom:12px}
 .strict{display:grid;gap:6px;margin-top:12px;font-size:14px}.strict label{display:flex;gap:8px;align-items:center}.strict input{width:20px;height:20px;accent-color:var(--acc)}
 .others{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .go{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:8px}
@@ -76,6 +77,7 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
 
   <section class="step"><h2><span class="num">1</span>職務類別</h2><p class="h">可複選，分類參考 104 人力銀行的「行政／總務／法務類」與相關助理職務。</p>
    <div class="catg" id="cats"></div>
+   <details class="more" id="moreCats"><summary id="moreSum">更多職務類別</summary><p class="h" style="margin:8px 0">進階選項：其他行政相關職務與非行政類工作，可複選。</p><div class="catg" id="cats2"></div></details>
    <p class="h" style="margin:12px 0 6px">其他關鍵字（職稱或公司含這些字也列入）</p>
    <div class="chips" id="kw"></div>
    <form class="add" id="kwAdd"><input placeholder="例如：品保、物流" aria-label="新增關鍵字"><button class="btn">新增</button></form>
@@ -297,9 +299,9 @@ const fmt=n=>Number(n).toLocaleString('en-US');
 const wan=n=>(Math.round(n/1000)/10)+'萬';
 const CITIES=['台北市','新北市','新竹市','新竹縣'];
 const ORDER={'台北市':'大安 內湖 士林 文山 北投 中山 信義 松山 中正 萬華 大同 南港'.split(' ').map(x=>x+'區'),'新北市':'板橋 三重 中和 永和 新莊 新店 土城 蘆洲 汐止 樹林 淡水 三峽 林口 鶯歌 五股 泰山 瑞芳 八里 深坑 三芝 萬里 金山 貢寮 石門 雙溪 石碇 坪林 烏來 平溪'.split(' ').map(x=>x+'區'),'新竹市':['東區','北區','香山區'],'新竹縣':['竹北市','竹東鎮','湖口鄉','新豐鄉','新埔鎮','關西鎮','芎林鄉','寶山鄉','橫山鄉','北埔鄉','峨眉鄉','尖石鄉','五峰鄉']};
-const CATS=[['admin','行政人員／行政助理','行政',['行政']],['data','資料輸入／建檔','資料、Key in、建檔',['資料','輸入','建檔','KEY','Key','key','登打']],['doc','文書／檔案管理','文書、文件、檔案',['文書','檔案','文件','公文']],['ga','總務／庶務','總務、庶務、事務',['總務','庶務','事務']],['front','櫃台／總機／接待','櫃檯、總機、接待',['櫃台','櫃檯','總機','接待']],['sec','秘書／主管特助','秘書、特助、執行助理',['秘書','祕書','特助','執行助理','主管助理']],['sales','業務助理／內勤','業助、內勤、客服行政',['業務助理','業助','內勤','客服行政']],['acc','會計／財務助理','會計、出納、財務',['會計','出納','財務','帳務']],['hr','人事／人資助理','人資、人事',['人資','人事','招募']],['buy','採購助理','採購、進出貨',['採購']],['legal','法務助理','法務、律師事務所',['法務','律師']],['station','駐點／派駐／公部門','約用、駐點、機關',['駐點','派駐','約用','機關','法院','公所']]];
-const PRESET=[];const SRCS=['就業通','104','1111','518','yes123','Indeed','官網'];
-const DEF={v:3,cats:['admin','data','doc','ga','sales','station'],src:SRCS.slice(),days:365,strictShift:false,strictExp:false,keywords:[],regions:{'台北市':['*'],'新北市':['*']},salMin:33000,salMax:35000,tolerance:2000,jobType:'全職',shift:'日班',holiday:'週休二日',expYears:2,manage:'不需負擔',travel:'無需出差',start:'一個月內',exclude:['工讀','兼職','時薪','美編'],months:12};
+const CATS=[['admin','行政人員／行政助理','行政',['行政']],['data','資料輸入／建檔','資料、Key in、建檔',['資料','輸入','建檔','KEY','Key','key','登打']],['doc','文書／檔案管理','文書、文件、檔案',['文書','檔案','文件','公文']],['ga','總務／庶務','總務、庶務、事務',['總務','庶務','事務']],['front','櫃台／總機／接待','櫃檯、總機、接待',['櫃台','櫃檯','總機','接待']],['sec','秘書／主管特助','秘書、特助、執行助理',['秘書','祕書','特助','執行助理','主管助理']],['sales','業務助理／內勤','業助、內勤、客服行政',['業務助理','業助','內勤','客服行政']],['acc','會計／財務助理','會計、出納、財務',['會計','出納','財務','帳務']],['hr','人事／人資助理','人資、人事',['人資','人事','招募']],['buy','採購助理','採購、進出貨',['採購']],['legal','法務助理','法務、律師事務所',['法務','律師']],['cs','客服人員','客服、電話客服',['客服']],['wh','倉管／物流助理','倉管、物流、出貨',['倉管','倉儲','物流']],['qc','品管／品保助理','品管、品保、檢驗',['品管','品保','檢驗']],['station','駐點／派駐／公部門','約用、駐點、機關',['駐點','派駐','約用','機關','法院','公所']]];
+const PRESET=[];const BASIC=['admin','doc','ga','station'];const SRCS=['就業通','104','1111','518','yes123','Indeed','官網'];
+const DEF={v:3,cats:['admin','doc','ga','station'],src:SRCS.slice(),days:365,strictShift:false,strictExp:false,keywords:[],regions:{'台北市':['*'],'新北市':['*']},salMin:33000,salMax:35000,tolerance:2000,jobType:'全職',shift:'日班',holiday:'週休二日',expYears:2,manage:'不需負擔',travel:'無需出差',start:'一個月內',exclude:['工讀','兼職','時薪','美編'],months:12};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function norm(o){o=o&&typeof o==='object'?o:{};const s=clone(DEF);
   const arr=a=>Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()).slice(0,40):null;
@@ -422,7 +424,10 @@ function renderList(){renderHead();if($('#results').hidden)return;
 
 /* ---------- setup form ---------- */
 function drawSetup(){
-  $('#cats').innerHTML=CATS.map(([id,n,h])=>`<button type="button" class="cat" data-cat="${id}" aria-pressed="${S.cats.includes(id)}"><b>${n}</b><small>${h}</small></button>`).join('');
+  const cb=([id,n,h])=>`<button type="button" class="cat" data-cat="${id}" aria-pressed="${S.cats.includes(id)}"><b>${n}</b><small>${h}</small></button>`;
+  $('#cats').innerHTML=BASIC.map(id=>CATS.find(x=>x[0]===id)).map(cb).join('');
+  $('#cats2').innerHTML=CATS.filter(x=>!BASIC.includes(x[0])).map(cb).join('');
+  const na=S.cats.filter(c=>!BASIC.includes(c)).length;$('#moreSum').textContent='更多職務類別'+(na?`（已選 ${na} 項）`:'');
   $('#kw').innerHTML=S.keywords.map((k,i)=>`<span class="chip" aria-pressed="false">${esc(k)}<button type="button" class="x" data-kwx="${i}" aria-label="刪除 ${esc(k)}">✕</button></span>`).join('')||'<span class="q" style="font-size:13px">（無）</span>';
   $('#srcSel').innerHTML=SRCS.map(x=>`<button type="button" class="chip" data-src="${x}" aria-pressed="${S.src.includes(x)}">${x}</button>`).join('');
   $('#salQuick').innerHTML=[[30000,35000],[33000,35000],[35000,40000],[40000,45000],[45000,60000]].map(([a,b])=>`<button type="button" class="chip" data-sq="${a},${b}" aria-pressed="${S.salMin===a&&S.salMax===b}">${a/1000}K–${b/1000}K</button>`).join('');

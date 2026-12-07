@@ -8,7 +8,7 @@ WS = 'https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?zipno={}&
 ZIPS = ['100','103','104','105','106','108','110','111','112','114','115','116',  # 台北市
         '207','208','220','221','222','223','224','226','227','228','231','232','233','234','235','236','237','238','239','241','242','243','244','247','248','249','251','252','253',  # 新北市
         '300','302','303','304','305','306','307','308','310','311','312','313','314','315']  # 新竹市、新竹縣
-KW = ['行政', '文書', '助理', '資料', '總務', '內勤', '庶務', '秘書', '駐點']
+KW = ['行政', '文書', '助理', '資料', '總務', '內勤', '庶務', '秘書', '駐點', '櫃台', '櫃檯', '總機', '接待', '會計', '出納', '人資', '人事', '採購', '法務', '客服', '倉管', '物流', '品管', '品保']
 EXCLUDE = ['工讀', '兼職', '時薪', '美編', '助理教授', '廚藝', '美髮', '獸醫', '工程師']
 MIN_TOP = 31000
 TZ = timezone(timedelta(hours=8))
@@ -112,7 +112,7 @@ def main():
         if x.get('source') == '就業通' or k in seenkeys or str(x.get('seen', ''))[:7] < cutoff: continue
         x['isNew'] = False; merged.append(x); seenkeys.add(k)
     merged.sort(key=lambda x: str(x.get('seen', '')), reverse=True)
-    feed['jobs'] = merged[:1500]
+    feed['jobs'] = merged[:2500]
     feed['updatedAt'] = datetime.now(TZ).isoformat(timespec='minutes')
     json.dump(feed, open('feed.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print('new:', sum(1 for x in merged if x['isNew']), 'total:', len(feed['jobs']))
