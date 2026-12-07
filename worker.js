@@ -55,7 +55,6 @@ const SITES = [
   { src: 'yes123', dom: 'www.yes123.com.tw', q: 'yes123', ok: /yes123\.com\.tw\/wk_index\/job\.asp/i },
 ];
 const REGIONS = ['台北市', '新北市', '新竹'];
-const BANK_TTL = 12 * 3600;
 
 function money(t) {
   if (/時薪|日薪/.test(t) && !/月薪/.test(t)) return null;
@@ -118,25 +117,45 @@ async function tavily(key, query, dom) {
   if (!r.ok) throw new Error('tavily ' + r.status);
   return (await r.json()).results || [];
 }
-async function banks(env, ctx, u) {
-  const cache = caches.default, key = new Request('https://cache.job-radar/banks-v5');
-  const hit = await cache.match(key);
-  if (hit) return hit;
-  if (!env.TAVILY_KEY) return new Response('{"error":"no key"}', { status: 500, headers: CORS });
-  const ym = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 7).replace('-', '年') + '月';
+const KWSETS = ['行政助理 行政人員', '總務 文書 櫃台 內勤'];
+const REFRESH_MS = 24 * 3600e3, KEEP_DAYS = 45;
+async function search(env) {
   const tasks = [];
-  for (const s of SITES) for (const g of REGIONS) tasks.push([s, `${s.q} ${g} 行政助理 行政人員 月薪 ${ym}`]);
-  const out = new Map(); let ok = 0, fail = 0;
+  for (const s of SITES) for (const g of REGIONS) for (const k of KWSETS) tasks.push([s, `${s.q} ${g} ${k} 職缺`]);
+  const out = new Map(); let ok = 0;
   await Promise.all(tasks.map(async ([s, q]) => {
-    try { for (const r of await tavily(env.TAVILY_KEY, q, s.dom)) { const j = bankJob(s, r); if (j && !out.has(j.url)) out.set(j.url, j); } ok++; }
-    catch (e) { fail++; }
+    try { for (const r of await tavily(env.TAVILY_KEY, q, s.dom)) { const j = bankJob(s, r); if (j && !out.has(j.url)) out.set(j.url, j); } ok++; } catch (e) {}
   }));
-  if (!ok) return new Response('{"error":"search failed"}', { status: 502, headers: CORS });
   // 同一來源出現 3 筆以上薪資與地區完全相同的職缺，多半是誤抓到頁面上的推薦職缺，排除
   const cnt = {}, sig = j => [j.source, j.min, j.max, j.area].join('|');
   for (const j of out.values()) cnt[sig(j)] = (cnt[sig(j)] || 0) + 1;
-  const jobs = [...out.values()].filter(j => cnt[sig(j)] < 3);
-  const res = new Response(JSON.stringify({ at: new Date().toISOString(), queries: ok, failed: fail, jobs }), { headers: { ...CORS, 'Cache-Control': 'public, max-age=' + BANK_TTL } });
+  return { ok, jobs: [...out.values()].filter(j => cnt[sig(j)] < 3) };
+}
+async function refresh(env, store) {
+  const now = Date.now();
+  await env.BANKS.put('lock', String(now), { expirationTtl: 300 });
+  const { ok, jobs } = await search(env);
+  if (!ok) return store;
+  const today = new Date(now + 8 * 3600e3).toISOString().slice(0, 10);
+  const m = new Map((store.jobs || []).map(j => [j.url, j]));
+  for (const j of jobs) m.set(j.url, { ...m.get(j.url), ...j, last: today, first: (m.get(j.url) || {}).first || today });
+  const cut = new Date(now + 8 * 3600e3 - KEEP_DAYS * 864e5).toISOString().slice(0, 10);
+  const next = { at: new Date(now).toISOString(), jobs: [...m.values()].filter(j => (j.last || today) >= cut) };
+  await env.BANKS.put('store', JSON.stringify(next));
+  return next;
+}
+async function banks(env, ctx) {
+  const cache = caches.default, key = new Request('https://cache.job-radar/banks-v6');
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  if (!env.TAVILY_KEY || !env.BANKS) return new Response('{"error":"not configured"}', { status: 500, headers: CORS });
+  let store = (await env.BANKS.get('store', 'json')) || { at: null, jobs: [] };
+  const stale = !store.at || Date.now() - Date.parse(store.at) > REFRESH_MS;
+  if (stale && !(await env.BANKS.get('lock'))) {
+    if (!store.jobs.length) store = await refresh(env, store);   // 第一次：等搜尋完成
+    else ctx.waitUntil(refresh(env, store));                    // 之後：先回舊資料，背景更新
+  }
+  const res = new Response(JSON.stringify({ at: store.at, jobs: store.jobs }), { headers: { ...CORS, 'Cache-Control': 'public, max-age=600' } });
   ctx.waitUntil(cache.put(key, res.clone()));
   return res;
 }
@@ -145,7 +164,7 @@ export default {
   async fetch(req, env, ctx) {
     const u = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
-    if (u.pathname === '/banks') return banks(env, ctx, u);
+    if (u.pathname === '/banks') return banks(env, ctx);
     const zip = u.searchParams.get('zip');
     if (u.pathname !== '/ws' || !ZIPS.has(zip)) return new Response('{"error":"bad request"}', { status: 400, headers: CORS });
     const cache = caches.default, key = new Request('https://cache.job-radar/ws/' + zip);
