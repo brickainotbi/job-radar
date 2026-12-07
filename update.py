@@ -109,6 +109,17 @@ def main():
         seenkeys.add(k); j['isNew'] = k not in oldkeys; merged.append(j)
     merged.sort(key=lambda x: str(x.get('seen', '')), reverse=True)
     merged = merged[:2500]  # 上限只套用在就業通職缺
+    try:  # 其他人力銀行（Claude 每日搜尋結果）
+        extra = json.load(open('extra.json', encoding='utf-8'))
+        extra = extra.get('jobs', []) if isinstance(extra, dict) else extra
+    except Exception:
+        extra = []
+    for x in extra:
+        if not isinstance(x, dict) or not x.get('company') or not x.get('title'): continue
+        k = (x['company'], x['title'])
+        if k in seenkeys or str(x.get('seen', ''))[:7] < cutoff: continue
+        x['isNew'] = k not in oldkeys; merged.append(x); seenkeys.add(k)
+    print('extra jobs:', len(extra), flush=True)
     for x in old:  # 其他來源（104、518、yes123…）一年內的職缺一律保留
         k = (x['company'], x['title'])
         if x.get('source') == '就業通' or k in seenkeys or str(x.get('seen', ''))[:7] < cutoff: continue
