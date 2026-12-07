@@ -1,5 +1,6 @@
 # 每次執行：下載勞動部「台灣就業通」職缺開放資料，篩出台北市／新北市的行政類月薪職缺，更新 feed.json
-import csv, io, json, re, sys, urllib.request
+import csv, io, json, re, sys, time, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 SRC = 'https://apiservice.mol.gov.tw/OdService/download/A17000000J-030144-MKw'
@@ -25,12 +26,19 @@ def fetch():
         return list(csv.DictReader(io.StringIO(txt)))
 
 def fetch_ws(z):
-    import html, time
-    req = urllib.request.Request(WS.format(z), headers={'User-Agent': 'Mozilla/5.0 job-radar'})
-    try:
-        txt = urllib.request.urlopen(req, timeout=90).read().decode('utf-8', errors='replace')
-    except Exception as e:
-        print('zip', z, 'failed:', e); return []
+    import html
+    import http.client
+    txt = None
+    for attempt in range(3):
+        req = urllib.request.Request(WS.format(z), headers={'User-Agent': 'Mozilla/5.0 job-radar'})
+        try:
+            txt = urllib.request.urlopen(req, timeout=120).read().decode('utf-8', errors='replace'); break
+        except http.client.IncompleteRead as e:
+            print('zip', z, 'incomplete, retry', attempt + 1, flush=True); txt = (e.partial or b'').decode('utf-8', errors='replace')
+        except Exception as e:
+            print('zip', z, 'failed:', e, 'retry', attempt + 1, flush=True)
+        time.sleep(3)
+    if not txt: return []
     out = []
     for block in re.findall(r'<Data>(.*?)</Data>', txt, re.S):
         row = {}
@@ -38,7 +46,6 @@ def fetch_ws(z):
             v = re.sub(r'^<!\[CDATA\[|\]\]>$', '', v.strip())
             row[k] = html.unescape(v)
         if row: out.append(row)
-    time.sleep(0.5)
     return out
 
 def num(v):
@@ -54,9 +61,10 @@ def main():
     except Exception as e:
         print('dataset failed:', e); rows = []
     print('dataset rows:', len(rows))
-    for z in ZIPS:
-        got = fetch_ws(z); rows += got
-        print('zip', z, len(got))
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for z, got in zip(ZIPS, ex.map(fetch_ws, ZIPS)):
+            rows += got
+            print('zip', z, len(got), flush=True)
     print('rows downloaded:', len(rows))
     out = []
     for r in rows:
@@ -88,7 +96,7 @@ def main():
              'note': note[:40], 'url': url}
         if mrt: j['mrt'] = mrt
         out.append(j)
-    print('matched:', len(out))
+    print('matched:', len(out), flush=True)
     if len(out) < 20:
         print('too few matches; keep old feed'); return
     old = feed.get('jobs', [])
@@ -104,7 +112,7 @@ def main():
         if x.get('source') == '就業通' or k in seenkeys or str(x.get('seen', ''))[:7] < cutoff: continue
         x['isNew'] = False; merged.append(x); seenkeys.add(k)
     merged.sort(key=lambda x: str(x.get('seen', '')), reverse=True)
-    feed['jobs'] = merged[:500]
+    feed['jobs'] = merged[:1500]
     feed['updatedAt'] = datetime.now(TZ).isoformat(timespec='minutes')
     json.dump(feed, open('feed.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print('new:', sum(1 for x in merged if x['isNew']), 'total:', len(feed['jobs']))
