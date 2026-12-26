@@ -3,311 +3,313 @@
 <head>
 <meta charset="utf-8">
 <title>行政職缺推薦</title>
-<meta name="claude:search" content="台北行政與計畫助理職缺推薦清單，依統計碩士、大學系辦行政背景評估適合度。可依適合度、截止日或薪資排序，查看符合條件、待確認事項、自傳調整重點與應備文件，並標記已投遞。鋼灰底、黑白面板與紅色截止提醒的求職看板。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="台北、新北的行政與計畫助理職缺，每天自動更新。用平常說話的方式就能調整條件，隨時可以還原。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#22272c);--ink:light-dark(#0d0f11,#f1f4f6);--soft:light-dark(#4a535b,#aeb8c0);--line:light-dark(#c3cbd2,#39424a);--red:light-dark(#d01c10,#ff6a5c);--track:light-dark(#e6eaed,#333b42)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
-h1,h2,h3,p,ul{margin:0}h2{font-size:26px;line-height:1.25;font-weight:900}
-a{color:inherit}button{font:inherit;cursor:pointer}
+.band{padding:clamp(20px,3.4vw,44px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3,h4,p,ul{margin:0}h2{font-size:26px;line-height:1.25;font-weight:900}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .num{font-family:"Inter Tight","Noto Sans TC",sans-serif;font-weight:700}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-[hidden]{display:none!important}
-@media print{.job,.read,.strips{break-inside:avoid}}
-</style>
-</head>
-<body>
 
-<style>
 .top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px}
-.read{background:#0d0f11;color:#fff;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;justify-content:space-between;gap:22px}
-.read h1{font-size:clamp(32px,4vw,44px);line-height:1.12;font-weight:900}
-.big{display:flex;align-items:flex-end;gap:14px}.big .num{font-size:clamp(88px,13vw,150px);line-height:.8;color:#ff4a3a}
+.read{background:#0d0f11;color:#fff;padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.read h1{font-size:clamp(30px,4vw,44px);line-height:1.12;font-weight:900}
+.big{display:flex;align-items:flex-end;gap:14px}.big .num{font-size:clamp(72px,11vw,132px);line-height:.8;color:#ff4a3a}
 .big p{font-size:17px;line-height:1.45;font-weight:500}
 .read small{font-size:14px;color:#c6cdd3;line-height:1.6}
-.strips{background:var(--panel);padding:clamp(14px,2vw,22px)}
-.strips p{font-size:14px;color:var(--soft);margin-bottom:6px}
-.strips a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;text-decoration:none;padding:7px 0;border-top:1px solid var(--line);min-height:44px}
-.strips b{font-weight:500;font-size:15px;line-height:1.4}.strips span{font-size:14px;white-space:nowrap}
-.strips i{grid-column:1/-1;height:7px;background:var(--track);display:block}.strips i::before{content:"";display:block;height:100%;width:var(--w);background:var(--ink)}
-.strips .hot span{color:var(--red);font-weight:700}.strips .hot i::before{background:var(--red)}
-@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
-</style>
-<header class="band"><div class="in top">
-  <div class="read">
-    <h1>行政職缺推薦</h1>
-    <div class="big"><span class="num" id="hot">7</span><p id="hotp">筆職缺<br>在 12/31 前截止</p></div>
-    <small>依自傳條件挑選：統計學士與應用統計碩士、26 年大學系辦助教與秘書、公文處理、Word／Excel。<br>資料核對日：2026 年 12 月 26 日，薪資為月薪。</small>
-  </div>
-  <nav class="strips" aria-label="截止日總覽"><p>離截止還有幾天（30 天以上以滿格表示），點一下看細節</p><div id="strips"><a href="#yp" class="hot"><b>臺北市大同區延平國小</b><span>12/27 截止</span><i style="--w:3.3333333333333335%"></i></a><a href="#svy" class="hot"><b>中研院傳播調查資料庫</b><span>12/31 截止</span><i style="--w:16.666666666666664%"></i></a><a href="#srda" class="hot"><b>中研院學術調查資料庫</b><span>12/31 截止</span><i style="--w:16.666666666666664%"></i></a><a href="#surv" class="hot"><b>中研院調研中心</b><span>12/31 截止</span><i style="--w:16.666666666666664%"></i></a><a href="#iis" class="hot"><b>中研院資訊科學研究所</b><span>12/31 截止</span><i style="--w:16.666666666666664%"></i></a><a href="#ip" class="hot"><b>中研院智財技轉處</b><span>12/31 截止</span><i style="--w:16.666666666666664%"></i></a><a href="#ibms" class="hot"><b>中研院生物醫學科學研究所</b><span>12/31 截止</span><i style="--w:16.666666666666664%"></i></a><a href="#icob" class=""><b>中研院細胞與個體生物學研究所</b><span>1/15 截止</span><i style="--w:66.66666666666666%"></i></a><a href="#soc" class=""><b>中研院社會學研究所</b><span>1/15 截止</span><i style="--w:66.66666666666666%"></i></a><a href="#econ" class=""><b>中研院經濟研究所</b><span>1/18 截止</span><i style="--w:76.66666666666667%"></i></a><a href="#tnua" class=""><b>國立臺北藝術大學</b><span>1/20 截止</span><i style="--w:83.33333333333334%"></i></a><a href="#inst" class=""><b>中研院制度與行為中心</b><span>1/31 截止</span><i style="--w:100%"></i></a><a href="#rcas" class=""><b>中研院應用科學研究中心</b><span>4/30 截止</span><i style="--w:100%"></i></a><a href="#ntuw" class=""><b>國立臺灣大學</b><span>　額滿為止</span><i style="--w:100%"></i></a><a href="#ntue" class=""><b>國立臺北教育大學</b><span>　額滿為止</span><i style="--w:100%"></i></a></div></nav>
-</div></header>
+.talk{background:var(--panel);padding:clamp(16px,2.2vw,26px);display:flex;flex-direction:column;gap:12px}
+.talk h2{font-size:21px}
+.log{display:flex;flex-direction:column;gap:8px;max-height:270px;overflow-y:auto;overscroll-behavior:contain}
+.log p{max-width:88%;padding:9px 14px;font-size:15.5px;line-height:1.55;overflow-wrap:anywhere}
+.log .me{align-self:flex-end;background:var(--ink);color:var(--panel)}.log .bot{align-self:flex-start;background:var(--track)}
+.ask{display:flex;gap:8px}.ask input{flex:1;min-height:48px;padding:0 14px;border:2px solid var(--ink);background:var(--panel);font-size:16px}
+.ask button{min-height:48px;padding:0 20px;border:0;background:var(--red);color:light-dark(#fff,#16191c);font-weight:700}
+.eg{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.eg button{flex:none;min-height:40px;padding:0 13px;border:1px solid var(--line);background:transparent;font-size:14.5px}
+.home{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}.home select{min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(--ink);background:var(--panel)}
+.home button{min-height:44px;padding:0 14px;border:1px solid var(--ink);background:transparent;font-size:15px}
+.conds{background:var(--panel);padding:14px clamp(16px,2.2vw,26px);margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+.conds .c{min-height:40px;padding:0 12px;border:1px solid var(--ink);background:transparent;font-size:15px}.conds .c::after{content:"　×";color:var(--red);font-weight:700}
+.conds .u{min-height:40px;padding:0 14px;border:0;background:var(--ink);color:var(--panel);font-size:15px;font-weight:700}.conds .u:disabled{opacity:.35;cursor:default}
+.conds .sp{flex:1}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.big .num{font-size:72px}.conds .sp{flex-basis:100%;height:0}}
 
-<style>
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-.bar button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:15px;font-weight:500}
+.strips{background:var(--panel);padding:clamp(14px,2vw,22px);margin-bottom:26px}
+.strips>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));column-gap:30px}
+.strips h2{font-size:19px;margin-bottom:8px}
+.strips a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;text-decoration:none;padding:7px 0;border-top:1px solid var(--line);min-height:44px}
+.strips b{font-weight:500;font-size:15px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.strips span{font-size:14px;white-space:nowrap}
+.strips i{grid-column:1/-1;height:6px;background:var(--track);display:block}.strips i::before{content:"";display:block;height:100%;width:var(--w);background:var(--ink)}
+.strips .hot span{color:var(--red);font-weight:700}.strips .hot i::before{background:var(--red)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.bar button,.moreb{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;font-size:15px;font-weight:500}
 .bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .list{display:grid;gap:12px}
 .job{background:var(--panel);padding:clamp(18px,2.6vw,30px);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px 34px}
 .job.done{opacity:.6}
 .head{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;align-items:flex-start}
 .head>div:first-child{flex:1 1 300px}
-.tier{font-size:14px;font-weight:700;display:inline-block;padding:2px 10px;border:1px solid var(--ink);margin-bottom:8px}
-.nw{color:var(--red);border-color:var(--red)}.t1{background:var(--ink);color:var(--panel)}
-.job h3{font-size:22px;line-height:1.35;font-weight:900}.job .unit{color:var(--soft);font-size:15px}
-.pay{font-size:25px;line-height:1.25}.dl{font-size:15px}.dl.hot{color:var(--red);font-weight:700}
+.tier{font-size:14px;font-weight:700;display:inline-block;padding:2px 10px;border:1px solid var(--ink);margin:0 6px 8px 0}
+.nw{color:var(--red);border-color:var(--red)}.t1{background:var(--ink);color:var(--panel)}.src{border-color:var(--line);font-weight:500;color:var(--soft)}
+.job h3{font-size:21px;line-height:1.35;font-weight:900;overflow-wrap:anywhere}.job .unit{color:var(--soft);font-size:15px}
+.pay{font-size:24px;line-height:1.25}.dl{font-size:15px}.dl.hot{color:var(--red);font-weight:700}
 .job h4{margin:0 0 4px;font-size:15px;font-weight:700}
 .job ul{padding-left:1.2em;font-size:15.5px}.job li{margin:3px 0}
-.col{display:grid;gap:14px;align-content:start}.col p{font-size:15.5px}
+.col{display:grid;gap:14px;align-content:start}.col p{font-size:15.5px;overflow-wrap:anywhere}
 .tip{background:var(--track);padding:12px 14px}
 .act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
-.act a,.act button{min-height:44px;padding:9px 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:15px;font-weight:700;text-decoration:none}
+.act a,.act button{min-height:44px;padding:9px 18px;border:1px solid var(--ink);background:transparent;font-size:15px;font-weight:700;text-decoration:none}
 .act a{background:var(--ink);color:var(--panel)}
-.act span{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
-.none{background:var(--panel);padding:24px}
+.none{background:var(--panel);padding:24px}.moreb{display:block;margin:16px auto 0;font-weight:700}
 @media(max-width:760px){.job{grid-template-columns:minmax(0,1fr)}}
+.foot{background:#0d0f11;color:#fff}.foot .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px}
+.foot h2{margin-bottom:10px;font-size:22px}.foot li,.foot p{font-size:15.5px}.foot ul{padding-left:1.2em}.foot li{margin:8px 0}
+@media(max-width:760px){.foot .in{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<main class="band" style="padding-top:0"><div class="in">
-  <h2>推薦職缺與投遞重點</h2>
-  <div class="bar" id="sort" hidden role="group" aria-label="排序與篩選">
-    <button id="s-fit" data-s="fit" aria-pressed="true">適合度</button><button id="s-date" data-s="date" aria-pressed="false">最快截止</button><button id="s-pay" data-s="pay" aria-pressed="false">薪資高到低</button><button id="f-new" data-n aria-pressed="false">只看新增</button><button id="f-open" data-f aria-pressed="false">只看未投遞</button>
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><div class="in">
+  <div class="top">
+    <div class="read">
+      <h1>行政職缺推薦</h1>
+      <div class="big"><span class="num" id="cnt">–</span><p id="cntp">筆符合<br>你的條件</p></div>
+      <small id="upd">正在讀取今天的職缺…</small>
+    </div>
+    <section class="talk" aria-label="用說的調整條件">
+      <h2>想怎麼調整，直接說</h2>
+      <div class="log" id="log" role="log" aria-live="polite"></div>
+      <div class="home" id="home" hidden><label for="hsel">家在哪一區？</label><select id="hsel"></select><button id="hok" type="button">用這裡算距離</button></div>
+      <form class="ask" id="ask"><input id="say" type="text" autocomplete="off" enterkeyhint="send" placeholder="例如：離家近、不要那麼多統計" aria-label="輸入你的條件"><button type="submit">送出</button></form>
+      <div class="eg" id="eg" aria-label="可以這樣說"></div>
+    </section>
   </div>
-  <div class="list" id="list"><article class="job " id="rcas">
- <div class="head"><div><span class="tier t1">最推薦</span><h3>約聘行政助理（秘書）</h3><p class="unit">中研院應用科學研究中心．南港</p></div>
- <div><p class="pay num">44,968 元起</p><p class="unit">碩士級</p><p class="dl ">4/30 截止</p></div></div>
- <div class="col"><p>行政業務與主管交辦事項。</p><div><h4>符合的地方</h4><ul><li>公告寫明有秘書或行政管理經驗尤佳，與系辦秘書資歷最接近</li><li>需要公文撰寫、資料彙整、會議紀錄能力</li><li>大學以上，科系不限</li></ul></div><div><h4>要留意或確認</h4><ul><li>要求中英文聽說讀寫良好</li><li>書審後有筆試與面試，並需接受工作輪調</li></ul></div></div>
- <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>開頭就寫「系辦助教與秘書共 26 年」，再補上公文、會議紀錄的實例。</p></div><div><h4>應備文件</h4><p>履歷、自傳、學經歷證明影本</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">anne1017@as.edu.tw</span><br>信件主旨：應徵應科中心約聘行政助理(秘書)</p></div></div>
- <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/2260">看原公告</a></div></article><article class="job " id="inst">
- <div class="head"><div><span class="tier t1">最推薦</span> <span class="tier nw">新增</span><h3>專任行政助理</h3><p class="unit">中研院人社中心制度與行為研究專題中心．南港</p></div>
- <div><p class="pay num">44,968 元起</p><p class="unit">碩士級，有年資可酌情敘薪</p><p class="dl ">1/31 截止</p></div></div>
- <div class="col"><p>中心行政業務、大型研究案支援、會議與活動行政。</p><div><h4>符合的地方</h4><ul><li>學士或碩士，科系不拘</li><li>公告寫明有秘書或行政管理經驗尤佳</li><li>需要公文撰寫、資料彙整與會議紀錄能力</li><li>彈性上下班</li></ul></div><div><h4>要留意或確認</h4><ul><li>要求英語聽說讀寫良好，中英文打字熟練</li></ul></div></div>
- <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>和應科中心那份條件幾乎一樣，同一版自傳改單位名稱就能用。</p></div><div><h4>應備文件</h4><p>履歷、自傳、學經歷證明影本，合併成一個 PDF</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">economic@as.edu.tw</span><br>信件主旨：應徵行政助理：姓名</p></div></div>
- <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/12280">看原公告</a></div></article><article class="job " id="icob">
- <div class="head"><div><span class="tier t1">最推薦</span><h3>約聘行政助理</h3><p class="unit">中研院細胞與個體生物學研究所．南港</p></div>
- <div><p class="pay num">44,968 元起</p><p class="unit">碩士級，得視經歷採計年資</p><p class="dl ">1/15 截止</p></div></div>
- <div class="col"><p>專題計畫與代收款業務、勞健保經費調整、子基金經費控管。</p><div><h4>符合的地方</h4><ul><li>大學以上即可，熟悉電腦文書</li><li>重視細心、負責、有耐心，與自傳描述一致</li><li>公告寫明可視工作經歷採計年資</li></ul></div><div><h4>要留意或確認</h4><ul><li>工作以計畫經費為主，自傳還沒寫到經費核銷</li><li>英文中等以上尤佳，並需接受工作輪調</li></ul></div></div>
- <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>如果做過系上經費核銷或計畫報帳，一定要寫進去。</p></div><div><h4>應備文件</h4><p>履歷、自傳、學經歷證明，合併成一個 PDF</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">lhwei@gate.sinica.edu.tw</span><br>信件主旨：應徵約聘助理(行政)</p></div></div>
- <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/12215">看原公告</a></div></article><article class="job " id="soc">
- <div class="head"><div><span class="tier t1">最推薦</span><h3>會計行政約聘助理</h3><p class="unit">中研院社會學研究所．南港</p></div>
- <div><p class="pay num">45,624 元起</p><p class="unit">碩士級</p><p class="dl ">1/15 截止</p></div></div>
- <div class="col"><p>會計帳務、報表與憑證整理，專題計畫及代收款業務。</p><div><h4>符合的地方</h4><ul><li>學歷條件直接列出統計系所</li><li>熟悉 Word、Excel</li><li>起聘日 1 至 3 月可以商量</li></ul></div><div><h4>要留意或確認</h4><ul><li>有一年以上會計工作經驗尤佳</li><li>隨到隨審，早投較有利</li></ul></div></div>
- <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>強調統計背景、對數字細心，以及 Excel 報表經驗。</p></div><div><h4>應備文件</h4><p>履歷 PDF，內含學經歷、自傳與聯絡方式</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">chingwen@as.edu.tw</span><br>信件主旨：應徵會計助理_姓名</p></div></div>
- <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/12297">看原公告</a></div></article><article class="job " id="svy">
- <div class="head"><div><span class="tier t1">最推薦</span><h3>傳播調查資料庫專任助理（2 名）</h3><p class="unit">中研院人文社會科學研究中心．南港</p></div>
- <div><p class="pay num">44,968 元起</p><p class="unit">碩士級，年資酌予採計</p><p class="dl hot">12/31 截止</p></div></div>
- <div class="col"><p>計畫行政與經費管理、問卷會議、調查資料整理分析、社群與推廣活動。</p><div><h4>符合的地方</h4><ul><li>需要碩士，統計系所優先</li><li>同時用到行政經驗與統計專長</li><li>彈性上下班</li></ul></div><div><h4>要留意或確認</h4><ul><li>要會 SPSS 或 Stata，也看重量化研究經驗</li><li>要經營社群媒體、辦推廣活動</li><li>徵滿會提早截止</li></ul></div></div>
- <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>寫出碩士論文題目、用過的統計軟體，以及問卷或資料分析經驗。</p></div><div><h4>應備文件</h4><p>履歷含自傳、碩士學位證明、碩士成績單影本</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">svywww@gate.sinica.edu.tw</span><br>信件主旨：應徵國科會計畫傳播調查資料庫專任助理</p></div></div>
- <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/12152">看原公告</a></div></article><article class="job " id="srda">
- <div class="head"><div><span class="tier t2">適合</span> <span class="tier nw">新增</span><h3>學術調查研究資料庫專任助理</h3><p class="unit">中研院人社中心調查研究專題中心．南港</p></div>
- <div><p class="pay num">44,968 元起</p><p class="unit">碩士級，可依年資採計</p><p class="dl hot">12/31 截止</p></div></div>
- <div class="col"><p>調查資料蒐整與分析、工作坊與校園推廣、社群文案與圖表製作。</p><div><h4>符合的地方</h4><ul><li>學歷條件直接列出統計系所</li><li>會用統計專長，也有活動籌辦與計畫行政</li></ul></div><div><h4>要留意或確認</h4><ul><li>會 SPSS、R、STATA、SAS、Python 或 SQL 任一項較有利</li><li>要寫社群文案、做視覺圖表</li><li>徵滿會提早截止</li></ul></div></div>
- <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>寫明會用的統計軟體，再舉一個把數據做成圖表或報告的例子。</p></div><div><h4>應備文件</h4><p>履歷含自傳、最高學位證明、最高學歷成績單影本</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">svywww@gate.sinica.edu.tw</span><br>信件主旨：應徵國科會實證計畫專任助理</p></div></div>
- <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/12248">看原公告</a></div></article><article class="job " id="surv">
- <div class="head"><div><span class="tier t2">適合</span> <span class="tier nw">新增</span><h3>調研中心專任人員</h3><p class="unit">中研院人社中心調查研究專題中心．南港</p></div>
- <div><p class="pay num">44,968 元起</p><p class="unit">碩士級，可依年資採計</p><p class="dl hot">12/31 截止</p></div></div>
- <div class="col"><p>面訪、網路與自填問卷調查的執行，調查資料處理與分析。</p><div><h4>符合的地方</h4><ul><li>修過統計學或研究方法即符合專長要求</li><li>碩士級起薪，相關年資可以採計</li><li>彈性上下班</li></ul></div><div><h4>要留意或確認</h4><ul><li>學歷列社會科學相關系所，統計系是否符合要先詢問</li><li>一定要熟一種統計軟體：SPSS、STATA、SAS 或 R</li><li>徵滿會提早截止</li></ul></div></div>
- <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>把問卷、調查或資料整理的經驗寫清楚，公告要求在履歷中敘明。</p></div><div><h4>應備文件</h4><p>履歷含自傳、最高學位證明、最高學歷成績單影本</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">svywww@gate.sinica.edu.tw</span><br>信件主旨：應徵調研中心專任人員</p></div></div>
- <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/11874">看原公告</a></div></article><article class="job " id="yp">
- <div class="head"><div><span class="tier t2">適合</span><h3>教學研究計畫專案助理</h3><p class="unit">臺北市大同區延平國小．大同</p></div>
- <div><p class="pay num">41,370 元</p><p class="dl hot">12/27 截止</p></div></div>
- <div class="col"><p>專案計畫業務、行政事務與臨時交辦事項。</p><div><h4>符合的地方</h4><ul><li>需要碩士，不限科系</li><li>熟悉文書與電腦作業即可</li><li>應徵資料已經備妥</li></ul></div><div><h4>要留意或確認</h4><ul><li>聘期只到 116 年 5 月 31 日，試用 3 個月</li><li>面試在 12 月 28 至 29 日</li></ul></div></div>
- <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>簡章寫「敬請手寫」，用手寫自傳那份 PDF。</p></div><div><h4>應備文件</h4><p>手寫自傳、身分證、學歷證件，合併成一個 PDF</p></div><div><h4>投遞方式</h4><p>到「事求人」系統線上報名，不收紙本</p></div></div>
- <div class="act"><span>依您提供的甄選簡章整理</span></div></article><article class="job " id="ntuw">
- <div class="head"><div><span class="tier t2">適合</span> <span class="tier nw">新增</span><h3>寫作教學中心專任助理</h3><p class="unit">國立臺灣大學．臺北</p></div>
- <div><p class="pay num">41,500 元</p><p class="unit">碩士第一年</p><p class="dl ">額滿為止</p></div></div>
- <div class="col"><p>公文撰擬與收發、會議安排、協助計畫相關事務。</p><div><h4>符合的地方</h4><ul><li>大學教學單位的行政工作，環境最熟悉</li><li>公文與會議都是日常做過的事</li></ul></div><div><h4>要留意或確認</h4><ul><li>11 月 18 日刊登，隨到隨審，請先確認是否還在徵</li><li>核對當天公告頁打不開，我只看到搜尋結果中的部分內容</li></ul></div></div>
- <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>直接寫在大學系所處理公文、會議的實際經驗。</p></div><div><h4>應備文件</h4><p>請看公告</p></div><div><h4>投遞方式</h4><p>信件主旨：應徵專任助理_姓名，收件信箱請看公告</p></div></div>
- <div class="act"><a href="https://www.nstc.gov.tw/folksonomy/detail/0feb25b7-03fe-45fc-8689-55a81d14c16f?l=CH">看原公告</a></div></article><article class="job " id="iis">
- <div class="head"><div><span class="tier t2">適合</span><h3>專任行政助理</h3><p class="unit">中研院資訊科學研究所（在生醫所上班）．南港</p></div>
- <div><p class="pay num">44,968 元起</p><p class="unit">碩士級</p><p class="dl hot">12/31 截止</p></div></div>
- <div class="col"><p>計畫經費報支、差旅申請、會議紀錄、公文與資料彙整。</p><div><h4>符合的地方</h4><ul><li>大學以上，不限科系</li><li>有行政經驗尤佳</li><li>文書、公文、會議都是熟悉的工作</li></ul></div><div><h4>要留意或確認</h4><ul><li>要會 Google 文件、試算表、表單</li><li>要有基礎 AI 工具能力與基本英文閱讀</li><li>隨到隨審</li></ul></div></div>
- <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>補一句會用的雲端工具，例如用 Google 表單收集資料。</p></div><div><h4>應備文件</h4><p>履歷、大學與研究所成績單（PDF）</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">lwku@iis.sinica.edu.tw、sychen@ibms.sinica.edu.tw</span><br>信件主旨：應徵專任行政研究助理-姓名</p></div></div>
- <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/12101">看原公告</a></div></article><article class="job " id="econ">
- <div class="head"><div><span class="tier t2">適合</span><h3>約聘行政助理（人事）</h3><p class="unit">中研院經濟研究所．南港</p></div>
- <div><p class="pay num">薪資看公告</p><p class="dl ">1/18 截止</p></div></div>
- <div class="col"><p>計畫助理、博士後與獎助生的人事業務，以及臨時交辦事項。</p><div><h4>符合的地方</h4><ul><li>行政性質，與系辦工作相近</li><li>時間充裕，可以好好準備</li></ul></div><div><h4>要留意或確認</h4><ul><li>資格、薪資與應備文件我沒能開啟核對，請先看公告</li></ul></div></div>
- <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>如果辦過工讀生、助教或教師的聘任與報到，請寫出來。</p></div><div><h4>應備文件</h4><p>請看公告</p></div></div>
- <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/12306">看原公告</a></div></article><article class="job " id="ip">
- <div class="head"><div><span class="tier t2">適合</span><h3>行政（專案管理）人員</h3><p class="unit">中研院智財技轉處．南港</p></div>
- <div><p class="pay num">38,388–56,752 元</p><p class="unit">依學經歷敘薪</p><p class="dl hot">12/31 截止</p></div></div>
- <div class="col"><p>專案規劃、執行與結案，經費進度控管，資料庫系統操作。</p><div><h4>符合的地方</h4><ul><li>學士以上即可</li><li>長年資歷有機會反映在薪資上</li><li>跨單位協調是既有強項</li></ul></div><div><h4>要留意或確認</h4><ul><li>要有專案管理經驗與中等英文</li><li>要準備約 5 分鐘的專案經驗簡報</li><li>只剩幾天，準備量最大</li></ul></div></div>
- <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>挑一件從頭負責到結束的事，例如系所評鑑或大型活動，當成專案來寫。</p></div><div><h4>應備文件</h4><p>履歷自傳、學經歷證明、專案簡報、個資同意書</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">celine@gate.sinica.edu.tw</span><br>信件主旨：主旨寫法請先看公告，公告內職稱不一致</p></div></div>
- <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/11226">看原公告</a></div></article><article class="job " id="ibms">
- <div class="head"><div><span class="tier t3">可以考慮</span><h3>行政專員</h3><p class="unit">中研院生物醫學科學研究所．南港</p></div>
- <div><p class="pay num">38,388 元起</p><p class="unit">公告只列學士級</p><p class="dl hot">12/31 截止</p></div></div>
- <div class="col"><p>採購核銷、經費報表、財產登錄、公文簽呈、會議安排。</p><div><h4>符合的地方</h4><ul><li>工作內容與系辦行政很接近</li><li>要精通 Excel 公式與 Word、會寫公文</li></ul></div><div><h4>要留意或確認</h4><ul><li>學歷列生物、醫檢、護理、公衛或商學相關科系。大學部是商學學士，建議先詢問是否符合</li><li>公告沒有寫碩士薪資</li></ul></div></div>
- <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>寫明「商學學士」，並舉一個用 Excel 公式做報表的例子。</p></div><div><h4>應備文件</h4><p>自傳、含照片履歷、最高學歷證書影本</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">ping@ibms.sinica.edu.tw</span><br>信件主旨：應徵行政專員</p></div></div>
- <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/12103">看原公告</a></div></article><article class="job " id="ntue">
- <div class="head"><div><span class="tier t3">可以考慮</span> <span class="tier nw">新增</span><h3>碩士級專任計畫助理</h3><p class="unit">國立臺北教育大學．大安</p></div>
- <div><p class="pay num">依校內規定</p><p class="unit">公告沒有列金額</p><p class="dl ">額滿為止</p></div></div>
- <div class="col"><p>教育研究的文獻與資料蒐集、整理分析、計畫協調執行。</p><div><h4>符合的地方</h4><ul><li>需要碩士，資料分析能力用得上</li><li>起聘日可以面議</li></ul></div><div><h4>要留意或確認</h4><ul><li>9 月 14 日刊登，額滿為止，請先確認是否還在徵</li><li>偏研究工作，要讀英文文獻</li><li>學歷列教育、資訊、資料科學等領域或相關領域</li></ul></div></div>
- <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>重點放在統計訓練與資料整理，行政經驗放第二段。</p></div><div><h4>應備文件</h4><p>履歷與簡短自我介紹</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">yhliou.office@gmail.com</span><br>信件主旨：應徵計畫專任助理－姓名</p></div></div>
- <div class="act"><a href="https://www.nstc.gov.tw/folksonomy/detail/0a72c3da-efbb-4bcc-be1f-104d9c0a8ea3?l=CH">看原公告</a></div></article><article class="job " id="tnua">
- <div class="head"><div><span class="tier t3">可以考慮</span><h3>轉型正義教育計畫專任助理（2 名）</h3><p class="unit">國立臺北藝術大學．地點公告未寫明</p></div>
- <div><p class="pay num">42,416–46,272 元</p><p class="unit">依學經歷敘薪</p><p class="dl ">1/20 截止</p></div></div>
- <div class="col"><p>教材研發、場館與社區合作、活動行政、社群經營。</p><div><h4>符合的地方</h4><ul><li>需要碩士，大學環境熟悉</li><li>看重行政整合與對外聯繫能力</li><li>計畫預計持續 3 年以上，一年一聘</li></ul></div><div><h4>要留意或確認</h4><ul><li>歷史、教育、文化行政等科系為佳</li><li>要寫教案教材，並配合各地出差與假日活動</li></ul></div></div>
- <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>重點放在活動籌辦與跨單位協調，並說明為什麼對這個主題有興趣。</p></div><div><h4>應備文件</h4><p>學歷證明、履歷自傳、專案或活動經驗摘要</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">atje@tnua.edu.tw</span><br>信件主旨：應徵專任助理</p></div></div>
- <div class="act"><a href="https://w3.tnua.edu.tw/%E6%95%99%E8%82%B2%E9%83%A8%E8%BD%89%E5%9E%8B%E6%AD%A3%E7%BE%A9%E6%95%99%E8%82%B2%E8%A8%88%E7%95%AB%E5%BE%B5%E8%81%98%E5%B0%88%E4%BB%BB%E5%8A%A9%E7%90%86-2%E5%90%8D%EF%BC%88%E5%8D%94%E4%BD%9C%E7%A0%94/?lang=en">看原公告</a></div></article></div>
+  <div class="conds" aria-label="目前條件"><span id="clabel">目前沒有加條件</span><span id="chips" style="display:contents"></span><span class="sp"></span><button class="u" id="undo" type="button" disabled>上一步</button><button class="u" id="reset" type="button" disabled>全部還原</button></div>
+</div></header>
+
+<main class="band"><div class="in">
+  <section class="strips" id="sbox" hidden><h2>最快截止</h2><div id="strips"></div></section>
+  <h2 id="ltitle">推薦職缺</h2>
+  <div class="bar" role="group" aria-label="排序與篩選">
+    <button id="s-fit" data-s="fit" aria-pressed="true">適合度</button><button id="s-date" data-s="date" aria-pressed="false">最快截止</button><button id="s-pay" data-s="pay" aria-pressed="false">薪資高到低</button><button id="s-near" data-s="near" aria-pressed="false">離家近到遠</button><button id="f-new" data-f="fresh" aria-pressed="false">只看新增</button><button id="f-open" data-f="open" aria-pressed="false">只看未投遞</button><button id="f-hid" data-f="hid" aria-pressed="false" hidden>看被篩掉的</button>
+  </div>
+  <div class="list" id="list"></div><button class="moreb" id="more" type="button" hidden>再看 20 筆</button>
 </div></main>
 
-<style>
-.more{background:#0d0f11;color:#fff}.more .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 44px}
-.more h2{margin-bottom:10px}.more li,.more p{font-size:15.5px}.more ul{padding-left:1.2em}.more li{margin:8px 0}.more p+p{margin-top:10px}
-@media(max-width:760px){.more .in{grid-template-columns:minmax(0,1fr)}}
-</style>
-<footer class="band more"><div class="in">
-  <section><h2>也可以看看</h2>
-    <p>以下沒有逐條核對資格和薪資，請先點進公告確認。</p>
-    <ul>
-      <li><a href="https://www.sinica.edu.tw/recruitment_content/53/12255">中研院人社中心　生物統計專長研究助理</a>：生醫與環境大數據分析，統計程度要求可能較高。3/31 截止</li>
-      <li><a href="https://www.104.com.tw/company/1a2x6bjelt">國家教育研究院職缺（104）</a>：搜尋時看到秘書室臺北院區專案助理，月薪 36,300 元，是否還在徵請先確認</li>
-      <li><a href="https://www.104.com.tw/company/169v0wl5">臺北科技大學職缺（104）</a>：搜尋時看到研發處高教深耕計畫助理，是否還在徵請先確認</li>
-      <li><a href="https://www.sinica.edu.tw/recruitment_content/53/12278">中研院數學所　圖書館約聘助理</a>：圖書期刊採購編目、讀者服務。1/29 截止</li>
-      <li><a href="https://www.sinica.edu.tw/recruitment_content/53/12266">中研院分生所　實驗室行政經理</a>：採購請款、經費核銷、會議差旅安排。3/31 截止</li>
-      <li><a href="https://www.sinica.edu.tw/recruitment_content/53/12302">中研院生物多樣性中心　行政庶務及經費核銷</a>：採購與報帳。屬「勞務承攬」，不是一般聘僱，勞健保與休假要先問清楚。3/31 截止</li>
-    </ul>
-  </section>
-  <section><h2>投遞前確認</h2>
-    <ul>
-      <li>先開原公告，確認職缺還在。有些單位徵滿就提早關閉。</li>
-      <li>年資能不能採計、採計多少，由各單位認定，面試時可以主動問。</li>
-      <li>多數職缺要附學經歷證明。離職證明請儘早向原單位申請。</li>
-      <li>畢業成績單也先申請，有四筆職缺會用到。</li>
-      <li>傳播調查資料庫、學術調查資料庫與調研中心三筆是同一個收件信箱，可以先寫信問能不能同時應徵。</li>
-    </ul>
-    <p><a href="https://www.sinica.edu.tw/recruitment/53?Datas_Query.instCode=&amp;Datas_Query.workType=4&amp;Datas_Query.expRequire=&amp;Datas_Query.workArea=&amp;Datas_Query.keyword=&amp;Datas_Query.orderType=">中研院行政類職缺最新列表</a></p>
-    <p>這份清單取自機關與學校公告，104、1111 等人力銀行沒有逐筆核對。頁面不會自動更新職缺。</p>
-  </section>
+<footer class="band foot"><div class="in">
+  <section><h2>資料怎麼來的</h2><ul>
+    <li id="srcs">每天早上自動更新一次。</li>
+    <li>「精選」是人工核對過公告的職缺；其他由程式依公告文字自動整理，可能有誤判，投遞前請看原公告。</li>
+    <li>104、1111 等人力銀行請看<a href="./">行政職缺雷達</a>。</li>
+  </ul></section>
+  <section><h2>條件怎麼判斷</h2><ul>
+    <li>只有公告提到的內容才會被篩掉。公告沒寫的，不代表沒有，面試時要再問。</li>
+    <li>距離以行政區中心的直線距離估算，不是通勤時間。</li>
+    <li>你說的條件、住的區域和已投遞標記，只存在這台裝置，不會傳出去。</li>
+    <li>年資能不能採計由各單位認定。離職證明和成績單請先申請。</li>
+  </ul></section>
 </div></footer>
 
+<script id="nlu">
+/* 口語條件解析：全部在瀏覽器裡執行，不會把你說的話傳出去 */
+const GEO={"台北大安":[121.543,25.027],"台北文山":[121.574,24.989],"新北永和":[121.517,25.008],"新北新店":[121.532,24.96],"新北土城":[121.446,24.964],"新北蘆洲":[121.471,25.089],"新北五股":[121.433,25.096],"新北坪林":[121.724,24.911],"新北平溪":[121.758,25.026],"新北烏來":[121.541,24.788],"新北淡水":[121.463,25.189],"新北瑞芳":[121.824,25.099],"新北林口":[121.353,25.1],"新北三芝":[121.515,25.232],"新北八里":[121.413,25.138],"新北三峽":[121.416,24.882],"新北鶯歌":[121.347,24.957],"新北中和":[121.494,24.991],"新北樹林":[121.401,24.98],"新北深坑":[121.62,24.998],"新北板橋":[121.458,25.012],"新北石碇":[121.647,24.947],"新北新莊":[121.437,25.036],"新北泰山":[121.416,25.056],"新北三重":[121.487,25.063],"新北雙溪":[121.833,24.997],"新北貢寮":[121.919,25.026],"新北汐止":[121.655,25.073],"新北萬里":[121.644,25.176],"新北金山":[121.606,25.218],"新北石門":[121.569,25.266],"台北信義":[121.572,25.031],"台北萬華":[121.497,25.029],"台北中正":[121.52,25.032],"台北南港":[121.61,25.044],"台北松山":[121.558,25.055],"台北大同":[121.513,25.064],"台北中山":[121.538,25.064],"台北內湖":[121.592,25.078],"台北士林":[121.525,25.095],"台北北投":[121.501,25.125]};
+const DN=Object.keys(GEO).map(k=>k.slice(2));
+const FEAT=[
+ {f:'stat',r:/統計|spss|stata|數據|資料分析|跑數字|量化|數學/i,n:'統計',lv:1},
+ {f:'eng',r:/英文|英語|外語|多益|講英/i,n:'英文',lv:1},
+ {f:'acct',r:/會計|報帳|核銷|記帳|出納|經費|帳務|算錢|管錢/,n:'會計報帳',lv:1},
+ {f:'social',r:/社群|粉專|小編|美編|美工|設計|影片|剪輯|行銷|文案|臉書|ig\b/i,n:'社群設計',lv:1},
+ {f:'research',r:/研究|論文|文獻|學術/,n:'研究',lv:1},
+ {f:'drive',r:/開車|駕照|騎車|機車|汽車|駕駛/,n:'要開車'},
+ {f:'trip',r:/出差|外勤|外面跑|跑外面|跑來跑去|訪視/,n:'出差外勤'},
+ {f:'shift',r:/輪班|夜班|晚班|大夜|假日|週末|周末|六日|排班|晚上上班/,n:'輪班假日'},
+ {f:'ot',r:/加班/,n:'加班'},
+ {f:'short',r:/短期|臨時|代理|職代|代班|做沒多久|幾個月/,n:'短期代理'},
+ {f:'sales',r:/業務性質|跑業務|做業務|當業務|推銷|銷售|業績|募款|賣東西/,n:'業績銷售'},
+ {f:'phone',r:/電話|客服|櫃[台檯臺]|接待|總機|面對民眾|面對客人/,n:'客服櫃台'},
+ {f:'event',r:/活動|研討會|工作坊/,n:'辦活動'},
+ {f:'it',r:/資訊|程式|修電腦|網管|系統/,n:'資訊系統'},
+ {f:'heavy',r:/搬|粗重|體力|勞力|打掃|清潔/,n:'體力工作'},
+ {f:'care',r:/照顧|照護|帶小孩|顧小孩|輔導/,n:'照顧輔導'}];
+const ORG=[['sinica',/中研院|中央研究院/,'中研院'],['univ',/大學|大專/,'大學'],['school',/學校|國小|國中|高中|小學|中學|校園/,'學校'],['hosp',/醫院|診所/,'醫院'],['npo',/基金會|協會|學會|社福|ngo|npo/i,'基金會協會'],['gov',/公家|政府|機關|公部門|區公所|公所/,'政府機關']];
+const NEG=/不要|不想|不用|不會|不能|不敢|不喜歡|不擅長|不太|不行|不好|不熟|不懂|不碰|不做|不接受|不考慮|別|沒有|沒辦法|沒駕照|排除|討厭|怕|少一?點|少碰|太多|拿掉|去掉|避開|很差|很爛|很弱|太難|太遠|受不了|除了|以外/;
+const REL=/沒關係|都可以|也可以|也行|都行|無所謂|不介意|不限|隨便|不重要|不管|不用管|可以接受|沒差|取消|放寬|還可以|還行|不錯|沒問題/;
+const cn=s=>{const D={零:0,一:1,二:2,兩:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9};return s.replace(/([一二兩三四五六七八九])萬([一二三四五六七八九])?/g,(m,a,b)=>D[a]*10000+(b?D[b]*1000:0)+'元')};
+function money(s){let t=cn(s).replace(/[,，]/g,''),m;
+ if(m=t.match(/(\d{5,6})/))return +m[1];
+ if(m=t.match(/(\d(?:\.\d+)?)\s*萬\s*(\d)?(?!\d)/))return Math.round(m[1]*10000+(m[2]?m[2]*1000:0));
+ if(m=t.match(/(\d{2})\s*(?:k|千)/i))return m[1]*1000;return 0}
+/* 回傳 [{op:'set'|'del'|'reset'|'undo'|'sort'|'home'|'needhome', ...}] */
+function parse(text,ctx){
+ const out=[],raw=text.trim();
+ if(/^(請|幫我|我想)?(全部|都)?(還原|重來|重設|重置|重新開始|清空|清除|恢復|回到原本|回到一開始|取消全部|全部取消|不要條件|拿掉所有)/.test(raw)||/(全部|所有|條件).{0,4}(還原|清空|清除|取消|拿掉|重設)|恢復原(本|狀)|還原/.test(raw))return[{op:'reset'}];
+ if(/上一步|反悔|退回|不算|復原|剛剛那個不要|取消剛/.test(raw))return[{op:'undo'}];
+ let last='';
+ for(let c of raw.split(/[，,。；;、！!？?\n\/／]|而且|然後|還有|另外|但是|不過|以及/)){
+  c=c.trim();if(!c)continue;const n=out.length,rel=REL.test(c),neg=!rel&&NEG.test(c);let hit=false;
+  /* 住哪裡 */
+  const ds=DN.filter(d=>c.includes(d)&&!(d==='中山'&&/中山(國|高)/.test(c)));
+  const live=/我?住|我?家裡?(就)?(在|是|住)|住家|老家/.test(c);
+  if(live&&ds.length){const k=Object.keys(GEO).find(k=>k.slice(2)===ds[0]);out.push({op:'home',v:k});if(/近|附近|不要太遠|別太遠/.test(raw)&&!out.some(o=>o.id==='near'))out.push({op:'set',id:'near',km:8});hit=true;last='near';continue}
+  /* 遠近 */
+  if(/(離|靠|住|家).{0,4}近|近一?點|附近|通勤|不要太遠|別太遠|太遠|走路|離家/.test(c)&&!(ds.length&&/太遠/.test(c))){
+   if(rel||/遠.{0,3}(沒關係|可以|也行)/.test(c))out.push({op:'del',id:'near'});
+   else{let km=ctx.near?(/再|更|還是太遠|還要/.test(c)?Math.max(2,Math.round(ctx.near*.6)):ctx.near):8;const m=c.match(/(\d+)\s*(公里|km)/i);if(m)km=+m[1];
+    if(ds.length&&!/家/.test(c))out.push({op:'set',id:'area',list:ds});else out.push({op:'set',id:'near',km})}
+   hit=true;last='near';continue}
+  if(/遠一點(也)?(沒關係|可以|也行|ok)|遠.{0,2}(沒關係|無所謂)/i.test(c)){out.push(ctx.near?{op:'set',id:'near',km:ctx.near*2}:{op:'del',id:'near'});continue}
+  /* 地區 */
+  const city=/台北市|臺北市|(只要|只想|限|要|在)台北(?!車站)/.test(c)?'台北市':/新北/.test(c)?'新北市':'';
+  if(ds.length||city){const L=ds.length?ds:[city];
+   if(rel&&!/也可以|也行/.test(c))out.push({op:'del',id:'area'},{op:'del',id:'noarea'});
+   else if(rel)out.push({op:'allow',id:'area',list:L});
+   else if(neg)out.push({op:'set',id:'noarea',list:L,add:1});else out.push({op:'set',id:'area',list:L,add:/也|還|或/.test(c)});hit=true}
+  /* 薪水 */
+  const v=money(c);
+  if(v>=20000||/薪|待遇|錢多|錢少/.test(c)){
+   if(/排前|排序|最高|由高/.test(c)&&!v)out.push({op:'sort',v:'pay'});
+   else if(rel||/不(看|管|在意)/.test(c))out.push({op:'del',id:'pay'});
+   else out.push({op:'set',id:'pay',v:v>=20000?v:Math.max(42000,(ctx.pay||39000)+3000)});hit=true;if(!/統計|英文/.test(c)){last='pay';continue}}
+  /* 截止時間 */
+  if(/截止|來得及|來不及|準備|慢慢/.test(c)){
+   if(/排前|排序|最快|先看|優先/.test(c))out.push({op:'sort',v:'date'});
+   else if(/快|這週|本週|馬上|(三|3|五|5)天內|一週內/.test(c)&&!neg&&!/來不及/.test(c))out.push({op:'set',id:'dl',hi:7});
+   else out.push({op:'set',id:'dl',lo:14});hit=true;continue}
+  /* 穩定、週休等正面說法 */
+  if(/穩定|長期|長久|正職|做久/.test(c)&&!neg){out.push({op:'set',id:'short',f:'short',max:0});hit=true}
+  if(/週休二日|周休二日|正常上下班|準時下班|朝九晚五|固定休|見紅就休/.test(c)&&!neg){out.push({op:'set',id:'shift',f:'shift',max:0},...(/準時|正常/.test(c)?[{op:'set',id:'ot',f:'ot',max:0}]:[]));hit=true}
+  if(/輕鬆|不要太累|太累|簡單一?點|單純/.test(c)){out.push({op:'set',id:'shift',f:'shift',max:0},{op:'set',id:'heavy',f:'heavy',max:0},{op:'set',id:'trip',f:'trip',max:0});hit=true;continue}
+  if(/約聘|約僱/.test(c)&&neg){out.push({op:'set',id:'short',f:'short',max:0,note:'這類職缺大多是約聘，所以我只拿掉短期和職務代理'});hit=true}
+  /* 工作內容 */
+  for(const x of FEAT){if(!x.r.test(c))continue;if(x.f==='heavy'&&/搬家/.test(c))continue;hit=true;
+   if(rel||(/^我?(很|還|都|也)?會|可以(做|接受)|擅長|拿手/.test(c)&&!neg))out.push({op:'del',id:x.f},{op:'del',id:'w-'+x.f});
+   else if(neg||/^(英文|數學|統計).{0,3}(差|爛|弱|普通)/.test(c)){const soft=x.lv&&(/那麼多|太多|這麼多|少|不太|不好|不熟|差|弱|爛|不擅長|怕|太難|普通|很差/.test(c)&&!/完全|一點都|都不/.test(c));out.push({op:'del',id:'w-'+x.f},{op:'set',id:x.f,f:x.f,max:soft?1:0})}
+   else out.push({op:'del',id:x.f},{op:'set',id:'w-'+x.f,f:x.f,min:1})}
+  /* 單位類型 */
+  for(const[o,r,l]of ORG){if(!r.test(c))continue;hit=true;
+   if(rel&&!/也可以|也行/.test(c))out.push({op:'del',id:'org'},{op:'del',id:'noorg'});
+   else if(rel)out.push({op:'allow',id:'org',list:[o]});
+   else if(neg)out.push({op:'set',id:'noorg',list:[o],add:1});else out.push({op:'set',id:'org',list:[o],add:/也|還|或/.test(c)||out.some(q=>q.id==='org')})}
+  if(/新增|新的|最新/.test(c)&&!hit){out.push({op:'flag',v:'fresh'});hit=true}
+  if(!hit){const k=c.replace(/^(請|幫我|麻煩|我|想要|想找|想|要|找|有沒有|給我|只要|只看|看|希望|最好|可以|能|是|有|做|當|跟|和)+/g,'').replace(new RegExp(NEG.source,'g'),'').replace(/^(看到|看見|做|要|有|的|找|碰|是|會|用)+|(的|工作|職缺|職位|相關|之類|方面|就好|啦|喔|嗎|吧|了|呢|一點)+$/g,'').trim();
+   if(k.length>=2&&k.length<=8)out.push({op:'kw',v:k,neg});else out.push({op:'huh',v:c})}
+ }
+ return out}
+if(typeof module!=='undefined')module.exports={parse,money};
+</script>
 <script>
 {
-const S='https://www.sinica.edu.tw/recruitment_content/53/';
-const T={1:'最推薦',2:'適合',3:'可以考慮'};
-const J=[
-{id:'rcas',t:1,n:'約聘行政助理（秘書）',u:'中研院應用科學研究中心．南港',p:44968,pay:'44,968 元起',pn:'碩士級',d:'2027-04-30',url:S+'2260',
- w:'行政業務與主管交辦事項。',
- y:['公告寫明有秘書或行政管理經驗尤佳，與系辦秘書資歷最接近','需要公文撰寫、資料彙整、會議紀錄能力','大學以上，科系不限'],
- q:['要求中英文聽說讀寫良好','書審後有筆試與面試，並需接受工作輪調'],
- tip:'開頭就寫「系辦助教與秘書共 26 年」，再補上公文、會議紀錄的實例。',
- doc:'履歷、自傳、學經歷證明影本',m:'anne1017@as.edu.tw',s:'應徵應科中心約聘行政助理(秘書)'},
-{id:'inst',sh:'中研院制度與行為中心',nw:1,t:1,n:'專任行政助理',u:'中研院人社中心制度與行為研究專題中心．南港',p:44968,pay:'44,968 元起',pn:'碩士級，有年資可酌情敘薪',d:'2027-01-31',url:S+'12280',
- w:'中心行政業務、大型研究案支援、會議與活動行政。',
- y:['學士或碩士，科系不拘','公告寫明有秘書或行政管理經驗尤佳','需要公文撰寫、資料彙整與會議紀錄能力','彈性上下班'],
- q:['要求英語聽說讀寫良好，中英文打字熟練'],
- tip:'和應科中心那份條件幾乎一樣，同一版自傳改單位名稱就能用。',
- doc:'履歷、自傳、學經歷證明影本，合併成一個 PDF',m:'economic@as.edu.tw',s:'應徵行政助理：姓名'},
-{id:'icob',t:1,n:'約聘行政助理',u:'中研院細胞與個體生物學研究所．南港',p:44968,pay:'44,968 元起',pn:'碩士級，得視經歷採計年資',d:'2027-01-15',url:S+'12215',
- w:'專題計畫與代收款業務、勞健保經費調整、子基金經費控管。',
- y:['大學以上即可，熟悉電腦文書','重視細心、負責、有耐心，與自傳描述一致','公告寫明可視工作經歷採計年資'],
- q:['工作以計畫經費為主，自傳還沒寫到經費核銷','英文中等以上尤佳，並需接受工作輪調'],
- tip:'如果做過系上經費核銷或計畫報帳，一定要寫進去。',
- doc:'履歷、自傳、學經歷證明，合併成一個 PDF',m:'lhwei@gate.sinica.edu.tw',s:'應徵約聘助理(行政)'},
-{id:'soc',t:1,n:'會計行政約聘助理',u:'中研院社會學研究所．南港',p:45624,pay:'45,624 元起',pn:'碩士級',d:'2027-01-15',url:S+'12297',
- w:'會計帳務、報表與憑證整理，專題計畫及代收款業務。',
- y:['學歷條件直接列出統計系所','熟悉 Word、Excel','起聘日 1 至 3 月可以商量'],
- q:['有一年以上會計工作經驗尤佳','隨到隨審，早投較有利'],
- tip:'強調統計背景、對數字細心，以及 Excel 報表經驗。',
- doc:'履歷 PDF，內含學經歷、自傳與聯絡方式',m:'chingwen@as.edu.tw',s:'應徵會計助理_姓名'},
-{id:'svy',sh:'中研院傳播調查資料庫',t:1,n:'傳播調查資料庫專任助理（2 名）',u:'中研院人文社會科學研究中心．南港',p:44968,pay:'44,968 元起',pn:'碩士級，年資酌予採計',d:'2026-12-31',url:S+'12152',
- w:'計畫行政與經費管理、問卷會議、調查資料整理分析、社群與推廣活動。',
- y:['需要碩士，統計系所優先','同時用到行政經驗與統計專長','彈性上下班'],
- q:['要會 SPSS 或 Stata，也看重量化研究經驗','要經營社群媒體、辦推廣活動','徵滿會提早截止'],
- tip:'寫出碩士論文題目、用過的統計軟體，以及問卷或資料分析經驗。',
- doc:'履歷含自傳、碩士學位證明、碩士成績單影本',m:'svywww@gate.sinica.edu.tw',s:'應徵國科會計畫傳播調查資料庫專任助理'},
-{id:'srda',sh:'中研院學術調查資料庫',nw:1,t:2,n:'學術調查研究資料庫專任助理',u:'中研院人社中心調查研究專題中心．南港',p:44968,pay:'44,968 元起',pn:'碩士級，可依年資採計',d:'2026-12-31',url:S+'12248',
- w:'調查資料蒐整與分析、工作坊與校園推廣、社群文案與圖表製作。',
- y:['學歷條件直接列出統計系所','會用統計專長，也有活動籌辦與計畫行政'],
- q:['會 SPSS、R、STATA、SAS、Python 或 SQL 任一項較有利','要寫社群文案、做視覺圖表','徵滿會提早截止'],
- tip:'寫明會用的統計軟體，再舉一個把數據做成圖表或報告的例子。',
- doc:'履歷含自傳、最高學位證明、最高學歷成績單影本',m:'svywww@gate.sinica.edu.tw',s:'應徵國科會實證計畫專任助理'},
-{id:'surv',sh:'中研院調研中心',nw:1,t:2,n:'調研中心專任人員',u:'中研院人社中心調查研究專題中心．南港',p:44968,pay:'44,968 元起',pn:'碩士級，可依年資採計',d:'2026-12-31',url:S+'11874',
- w:'面訪、網路與自填問卷調查的執行，調查資料處理與分析。',
- y:['修過統計學或研究方法即符合專長要求','碩士級起薪，相關年資可以採計','彈性上下班'],
- q:['學歷列社會科學相關系所，統計系是否符合要先詢問','一定要熟一種統計軟體：SPSS、STATA、SAS 或 R','徵滿會提早截止'],
- tip:'把問卷、調查或資料整理的經驗寫清楚，公告要求在履歷中敘明。',
- doc:'履歷含自傳、最高學位證明、最高學歷成績單影本',m:'svywww@gate.sinica.edu.tw',s:'應徵調研中心專任人員'},
-{id:'yp',t:2,n:'教學研究計畫專案助理',u:'臺北市大同區延平國小．大同',p:41370,pay:'41,370 元',pn:'',d:'2026-12-27',url:'',
- w:'專案計畫業務、行政事務與臨時交辦事項。',
- y:['需要碩士，不限科系','熟悉文書與電腦作業即可','應徵資料已經備妥'],
- q:['聘期只到 116 年 5 月 31 日，試用 3 個月','面試在 12 月 28 至 29 日'],
- tip:'簡章寫「敬請手寫」，用手寫自傳那份 PDF。',
- doc:'手寫自傳、身分證、學歷證件，合併成一個 PDF',m:'',s:'到「事求人」系統線上報名，不收紙本'},
-{id:'ntuw',nw:1,t:2,n:'寫作教學中心專任助理',u:'國立臺灣大學．臺北',p:41500,pay:'41,500 元',pn:'碩士第一年',d:'',url:'https://www.nstc.gov.tw/folksonomy/detail/0feb25b7-03fe-45fc-8689-55a81d14c16f?l=CH',
- w:'公文撰擬與收發、會議安排、協助計畫相關事務。',
- y:['大學教學單位的行政工作，環境最熟悉','公文與會議都是日常做過的事'],
- q:['11 月 18 日刊登，隨到隨審，請先確認是否還在徵','核對當天公告頁打不開，我只看到搜尋結果中的部分內容'],
- tip:'直接寫在大學系所處理公文、會議的實際經驗。',
- doc:'請看公告',m:'',s:'信件主旨：應徵專任助理_姓名，收件信箱請看公告'},
-{id:'iis',t:2,n:'專任行政助理',u:'中研院資訊科學研究所（在生醫所上班）．南港',p:44968,pay:'44,968 元起',pn:'碩士級',d:'2026-12-31',url:S+'12101',
- w:'計畫經費報支、差旅申請、會議紀錄、公文與資料彙整。',
- y:['大學以上，不限科系','有行政經驗尤佳','文書、公文、會議都是熟悉的工作'],
- q:['要會 Google 文件、試算表、表單','要有基礎 AI 工具能力與基本英文閱讀','隨到隨審'],
- tip:'補一句會用的雲端工具，例如用 Google 表單收集資料。',
- doc:'履歷、大學與研究所成績單（PDF）',m:'lwku@iis.sinica.edu.tw、sychen@ibms.sinica.edu.tw',s:'應徵專任行政研究助理-姓名'},
-{id:'econ',t:2,n:'約聘行政助理（人事）',u:'中研院經濟研究所．南港',p:0,pay:'薪資看公告',pn:'',d:'2027-01-18',url:S+'12306',
- w:'計畫助理、博士後與獎助生的人事業務，以及臨時交辦事項。',
- y:['行政性質，與系辦工作相近','時間充裕，可以好好準備'],
- q:['資格、薪資與應備文件我沒能開啟核對，請先看公告'],
- tip:'如果辦過工讀生、助教或教師的聘任與報到，請寫出來。',
- doc:'請看公告',m:'',s:''},
-{id:'ip',t:2,n:'行政（專案管理）人員',u:'中研院智財技轉處．南港',p:38388,pay:'38,388–56,752 元',pn:'依學經歷敘薪',d:'2026-12-31',url:S+'11226',
- w:'專案規劃、執行與結案，經費進度控管，資料庫系統操作。',
- y:['學士以上即可','長年資歷有機會反映在薪資上','跨單位協調是既有強項'],
- q:['要有專案管理經驗與中等英文','要準備約 5 分鐘的專案經驗簡報','只剩幾天，準備量最大'],
- tip:'挑一件從頭負責到結束的事，例如系所評鑑或大型活動，當成專案來寫。',
- doc:'履歷自傳、學經歷證明、專案簡報、個資同意書',m:'celine@gate.sinica.edu.tw',s:'主旨寫法請先看公告，公告內職稱不一致'},
-{id:'ibms',t:3,n:'行政專員',u:'中研院生物醫學科學研究所．南港',p:38388,pay:'38,388 元起',pn:'公告只列學士級',d:'2026-12-31',url:S+'12103',
- w:'採購核銷、經費報表、財產登錄、公文簽呈、會議安排。',
- y:['工作內容與系辦行政很接近','要精通 Excel 公式與 Word、會寫公文'],
- q:['學歷列生物、醫檢、護理、公衛或商學相關科系。大學部是商學學士，建議先詢問是否符合','公告沒有寫碩士薪資'],
- tip:'寫明「商學學士」，並舉一個用 Excel 公式做報表的例子。',
- doc:'自傳、含照片履歷、最高學歷證書影本',m:'ping@ibms.sinica.edu.tw',s:'應徵行政專員'},
-{id:'ntue',nw:1,t:3,n:'碩士級專任計畫助理',u:'國立臺北教育大學．大安',p:0,pay:'依校內規定',pn:'公告沒有列金額',d:'',url:'https://www.nstc.gov.tw/folksonomy/detail/0a72c3da-efbb-4bcc-be1f-104d9c0a8ea3?l=CH',
- w:'教育研究的文獻與資料蒐集、整理分析、計畫協調執行。',
- y:['需要碩士，資料分析能力用得上','起聘日可以面議'],
- q:['9 月 14 日刊登，額滿為止，請先確認是否還在徵','偏研究工作，要讀英文文獻','學歷列教育、資訊、資料科學等領域或相關領域'],
- tip:'重點放在統計訓練與資料整理，行政經驗放第二段。',
- doc:'履歷與簡短自我介紹',m:'yhliou.office@gmail.com',s:'應徵計畫專任助理－姓名'},
-{id:'tnua',t:3,n:'轉型正義教育計畫專任助理（2 名）',u:'國立臺北藝術大學．地點公告未寫明',p:42416,pay:'42,416–46,272 元',pn:'依學經歷敘薪',d:'2027-01-20',url:'https://w3.tnua.edu.tw/%E6%95%99%E8%82%B2%E9%83%A8%E8%BD%89%E5%9E%8B%E6%AD%A3%E7%BE%A9%E6%95%99%E8%82%B2%E8%A8%88%E7%95%AB%E5%BE%B5%E8%81%98%E5%B0%88%E4%BB%BB%E5%8A%A9%E7%90%86-2%E5%90%8D%EF%BC%88%E5%8D%94%E4%BD%9C%E7%A0%94/?lang=en',
- w:'教材研發、場館與社區合作、活動行政、社群經營。',
- y:['需要碩士，大學環境熟悉','看重行政整合與對外聯繫能力','計畫預計持續 3 年以上，一年一聘'],
- q:['歷史、教育、文化行政等科系為佳','要寫教案教材，並配合各地出差與假日活動'],
- tip:'重點放在活動籌辦與跨單位協調，並說明為什麼對這個主題有興趣。',
- doc:'學歷證明、履歷自傳、專案或活動經驗摘要',m:'atje@tnua.edu.tw',s:'應徵專任助理'}
-];
-const $=i=>document.getElementById(i),now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-J.forEach((j,i)=>{j.k=i;if(!j.d){j.day=1e9;j.md='';return}const[a,b,c]=j.d.split('-').map(Number);j.day=Math.round((new Date(a,b-1,c)-today)/864e5);j.md=b+'/'+c});
-const left=j=>!j.d?'額滿為止':j.day<0?'已截止':j.day===0?'今天截止':'剩 '+j.day+' 天';
-let done={};try{done=JSON.parse(localStorage.getItem('job-done'))||{}}catch(e){}
-let sort='fit',only=false,fresh=false;
-$('hotp').innerHTML='筆職缺<br>在 5 天內截止';
-$('hot').textContent=J.filter(j=>j.day>=0&&j.day<=5).length;
-$('strips').innerHTML=[...J].sort((a,b)=>a.day-b.day).map(j=>`<a href="#${j.id}" class="${j.day<=5?'hot':''}"><b>${j.sh||j.u.split('．')[0].replace('（在生醫所上班）','')}</b><span>${j.md}　${left(j)}</span><i style="--w:${Math.max(2,Math.min(100,j.day/30*100))}%"></i></a>`).join('');
-const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
-const draw=()=>{
- const f={fit:(a,b)=>a.k-b.k,date:(a,b)=>a.day-b.day||a.k-b.k,pay:(a,b)=>b.p-a.p||a.k-b.k}[sort];
- const r=J.filter(j=>(!only||!done[j.id])&&(!fresh||j.nw)).sort(f);
- $('list').innerHTML=r.map(j=>`<article class="job ${done[j.id]?'done':''}" id="${j.id}">
- <div class="head"><div><span class="tier t${j.t}">${T[j.t]}</span>${j.nw?' <span class="tier nw">新增</span>':''}<h3>${j.n}</h3><p class="unit">${j.u}</p></div>
- <div><p class="pay num">${j.pay}</p>${j.pn?`<p class="unit">${j.pn}</p>`:''}<p class="dl ${j.day<=5?'hot':''}">${j.d?j.md+' 截止，':''}${left(j)}</p></div></div>
- <div class="col"><p>${j.w}</p><div><h4>符合的地方</h4>${li(j.y)}</div><div><h4>要留意或確認</h4>${li(j.q)}</div></div>
- <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>${j.tip}</p></div><div><h4>應備文件</h4><p>${j.doc}</p></div>${j.m||j.s?`<div><h4>投遞方式</h4><p>${j.m?`<span style="overflow-wrap:anywhere">${j.m}</span><br>信件主旨：`:''}${j.s}</p></div>`:''}</div>
- <div class="act">${j.url?`<a href="${j.url}">看原公告</a>`:'<span>依您提供的甄選簡章整理</span>'}<button id="b-${j.id}" data-id="${j.id}" aria-pressed="${!!done[j.id]}">${done[j.id]?'已投遞，取消標記':'標記為已投遞'}</button></div></article>`).join('')||'<p class="none">目前沒有符合篩選的職缺。</p>';
-};
-draw();$('sort').hidden=false;
-$('sort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if('n' in b.dataset){fresh=!fresh;b.setAttribute('aria-pressed',fresh)}
- else if('f' in b.dataset){only=!only;b.setAttribute('aria-pressed',only)}
- else{sort=b.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
- draw()});
-$('list').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const i=b.dataset.id;done[i]?delete done[i]:done[i]=1;
- try{localStorage.setItem('job-done',JSON.stringify(done))}catch(x){}draw();$('b-'+i)?.focus({preventScroll:true})});
+const RAW='https://raw.githubusercontent.com/brickainotbi/job-radar/main/jobs-data.json';
+const T={1:'最推薦',2:'適合',3:'可以考慮'},ON={sinica:'中研院',univ:'大學',school:'學校',hosp:'醫院',npo:'基金會協會',gov:'政府機關'};
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+let J=[],meta={},done=LS.get('job-done',{}),S=LS.get('jobs.cond',{conds:{},sort:'fit'}),H=LS.get('jobs.hist',[]),home=LS.get('jobs.home',''),flag={},shown=20;
+S.conds=S.conds||{};
+const dkey=a=>(a||'').replace(/^(台北|新北)市/,'$1').replace(/區$/,'');
+const km=j=>{const a=GEO[home],b=GEO[dkey(j.area)];if(!a||!b)return null;const x=(a[0]-b[0])*100.8,y=(a[1]-b[1])*110.9;return Math.sqrt(x*x+y*y)};
+const FN=Object.fromEntries(FEAT.map(x=>[x.f,x.n]));
+function label(id,c){
+ if(id==='near')return`離${home?home.slice(2):'家'} ${c.km} 公里內`;if(id==='pay')return`月薪 ${c.v.toLocaleString()} 元以上`;
+ if(id==='dl')return c.hi?`${c.hi} 天內截止`:`還有 ${c.lo} 天以上準備`;
+ if(id==='area')return'只看'+c.list.join('、');if(id==='noarea')return'不看'+c.list.join('、');
+ if(id==='org')return'只看'+c.list.map(o=>ON[o]).join('、');if(id==='noorg')return'不看'+c.list.map(o=>ON[o]).join('、');
+ if(id.startsWith('k+'))return`要有「${c.v}」`;if(id.startsWith('k-'))return`不要「${c.v}」`;
+ if(c.min)return'要有'+FN[c.f];return c.max?`不要太多${FN[c.f]}`:(c.f==='drive'?'不用開車':'不要'+FN[c.f])}
+const text=j=>[j.n,j.u,j.w,j.area,...(j.y||[]),...(j.q||[]),j.tip].join(' ');
+function fits(j,id,c){
+ if(id==='near'){const d=km(j);return!home||d===null||d<=c.km}
+ if(id==='pay')return!j.p||j.p>=c.v;
+ if(id==='dl')return c.hi?j.day<=c.hi:j.day>=c.lo;
+ if(id==='area')return c.list.some(x=>j.area.includes(x));if(id==='noarea')return!c.list.some(x=>j.area.includes(x));
+ if(id==='org')return c.list.some(x=>j.org.includes(x));if(id==='noorg')return!c.list.some(x=>j.org.includes(x));
+ if(id.startsWith('k+'))return text(j).includes(c.v);if(id.startsWith('k-'))return!text(j).includes(c.v);
+ const v=(j.tg||{})[c.f]||0;return c.min?v>=c.min:v<=c.max}
+const pass=(j,cs=S.conds)=>Object.entries(cs).every(([id,c])=>fits(j,id,c));
+const count=cs=>J.filter(j=>pass(j,cs)).length;
+const say=(who,t)=>{const p=document.createElement('p');p.className=who;p.textContent=t;$('log').append(p);while($('log').children.length>14)$('log').firstChild.remove();$('log').scrollTop=1e6};
+const push=()=>{H.push(JSON.stringify(S));if(H.length>30)H.shift()};
+const save=()=>{LS.set('jobs.cond',S);LS.set('jobs.hist',H);LS.set('jobs.home',home)};
+function undo(){if(!H.length){say('bot','已經是最原本的樣子了。');return}S=JSON.parse(H.pop());shown=20;save();draw();say('bot',`退回上一步了，現在 ${count(S.conds)} 筆。`)}
+function reset(){if(!Object.keys(S.conds).length&&S.sort==='fit'){say('bot','目前沒有加條件，已經是原本的樣子。');flag={};draw();return}push();S={conds:{},sort:'fit'};flag={};shown=20;save();draw();say('bot',`全部還原了，現在 ${J.length} 筆。想拿回剛才的條件，按「上一步」。`)}
+function handle(q){
+ say('me',q);const near=S.conds.near?.km,ops=parse(q,{near,pay:S.conds.pay?.v});
+ if(ops[0]?.op==='reset')return reset();if(ops[0]?.op==='undo')return undo();
+ const before=count(S.conds),snap=JSON.stringify(S),did=[],msg=[];let ask=false;
+ for(const o of ops){
+  if(o.op==='home'){home=o.v;did.push('家的位置設在'+o.v.slice(2)+'區');ask=false}
+  else if(o.op==='set'){const{op,id,add,note,...c}=o;if(c.list&&add&&S.conds[id])c.list=[...new Set([...S.conds[id].list,...c.list])];S.conds[id]=c;const opp={area:'noarea',noarea:'area',org:'noorg',noorg:'org'}[id];if(opp&&S.conds[opp]){S.conds[opp].list=S.conds[opp].list.filter(x=>!c.list.includes(x));if(!S.conds[opp].list.length)delete S.conds[opp]}if(note)msg.push(note);
+   if(id==='near'){S.sort='near';if(!home)ask=true}
+   did.push(label(id,c))}
+  else if(o.op==='allow'){const no='no'+o.id,nm=o.list.map(x=>ON[x]||x).join('、');if(S.conds[no]){S.conds[no].list=S.conds[no].list.filter(x=>!o.list.includes(x));if(!S.conds[no].list.length)delete S.conds[no]}
+   if(S.conds[o.id])S.conds[o.id].list=[...new Set([...S.conds[o.id].list,...o.list])];did.push(nm+'也列進來')}
+  else if(o.op==='del'){if(S.conds[o.id]){did.push('拿掉「'+label(o.id,S.conds[o.id])+'」');delete S.conds[o.id];if(o.id==='near'&&S.sort==='near')S.sort='fit'}else if(!o.id.startsWith('w-')&&ops.length<3)msg.push('這方面本來就沒有限制')}
+  else if(o.op==='sort'){S.sort=o.v;did.push(o.v==='pay'?'薪資高的排前面':'快截止的排前面')}
+  else if(o.op==='flag'){flag[o.v]=true;did.push('只看新增的')}
+  else if(o.op==='kw'){if(J.some(j=>text(j).includes(o.v))){const id=(o.neg?'k-':'k+')+o.v;S.conds[id]={v:o.v};did.push(label(id,S.conds[id]))}else msg.push(`「${o.v}」我找不到對應的職缺，這句先略過`)}
+  else msg.push(`「${o.v}」我聽不太懂，換個說法試試，例如「離家近」「不要會計」「薪水 4 萬以上」`)}
+ if(ask){$('home').hidden=false}else if(home)$('home').hidden=true;
+ if(snap!==JSON.stringify(S)){H.push(snap);if(H.length>30)H.shift()}
+ shown=20;save();draw();const n=count(S.conds);
+ let r=did.length?`好，${[...new Set(did)].join('、')}。`:'';
+ if(did.length)r+=n===before?`還是 ${n} 筆。`:n<before?`剩 ${n} 筆，少了 ${before-n} 筆。`:`變成 ${n} 筆，多了 ${n-before} 筆。`;
+ if(ask)r+='要算距離的話，請在下面選你住的區，只會存在這台裝置。';
+ if(!n&&did.length){const cs=Object.entries(S.conds).map(([id])=>{const x={...S.conds};delete x[id];return[id,count(x)]}).sort((a,b)=>b[1]-a[1])[0];r+=cs&&cs[1]?`條件太嚴了，拿掉「${label(cs[0],S.conds[cs[0]])}」會有 ${cs[1]} 筆，或按「上一步」。`:'條件太嚴了，可以按「上一步」。'}
+ if(msg.length)r+=(r?' ':'')+[...new Set(msg)].join('；')+'。';
+ say('bot',r||'我沒聽懂，換個說法試試，例如「離家近」「不要會計」。')}
+const left=j=>!j.d?(j.src==='就業通'?'徵到為止':'額滿為止'):j.day===0?'今天截止':`剩 ${j.day} 天`;
+const isNew=j=>j.first&&(today-new Date(...j.first.split('-').map((x,i)=>i===1?x-1:+x)))/864e5<=3;
+const li=a=>'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+function card(j,why){const d=km(j);return`<article class="job ${done[j.id]?'done':''}" id="${esc(j.id)}">
+ <div class="head"><div>${why?`<span class="tier nw">${esc('不符：'+why)}</span>`:`<span class="tier t${j.t}">${T[j.t]}</span>`}${isNew(j)?'<span class="tier nw">新增</span>':''}<span class="tier src">${esc(j.src)}</span><h3>${esc(j.n)}</h3><p class="unit">${esc(j.u)}．${esc(j.area)}${d!==null?`，離家約 ${d<1.5?'2 公里內':Math.round(d)+' 公里'}`:''}</p></div>
+ <div><p class="pay num">${esc(j.pay)}</p>${j.pn?`<p class="unit">${esc(j.pn)}</p>`:''}<p class="dl ${j.day<=5?'hot':''}">${j.md?j.md+' 截止，':''}${left(j)}</p></div></div>
+ <div class="col"><p>${esc(j.w)}</p><div><h4>符合的地方</h4>${li(j.y||[])}</div><div><h4>要留意或確認</h4>${li(j.q||[])}</div></div>
+ <div class="col">${j.tip?`<div class="tip"><h4>自傳怎麼調整</h4><p>${esc(j.tip)}</p></div>`:''}${j.doc?`<div><h4>應備文件</h4><p>${esc(j.doc)}</p></div>`:''}${j.m||j.s?`<div><h4>投遞方式</h4><p>${esc(j.m)}${j.m&&j.s?'<br>信件主旨：':''}${esc(j.s)}</p></div>`:''}</div>
+ <div class="act">${/^https:/.test(j.url)?`<a href="${esc(j.url)}" target="_blank" rel="noopener">看原公告</a>`:''}<button id="b-${esc(j.id)}" data-id="${esc(j.id)}" aria-pressed="${!!done[j.id]}">${done[j.id]?'已投遞，取消標記':'標記為已投遞'}</button></div></article>`}
+function draw(){
+ const ok=J.filter(j=>pass(j)),cs=Object.entries(S.conds),hid=J.length-ok.length;
+ $('cnt').textContent=J.length?ok.length:'–';$('cntp').innerHTML=cs.length?'筆符合<br>你的條件':'筆職缺<br>正在徵才';
+ $('clabel').textContent=cs.length?'目前條件':'目前沒有加條件';
+ $('chips').innerHTML=cs.map(([id,c])=>`<button class="c" type="button" data-c="${esc(id)}" aria-label="拿掉條件：${esc(label(id,c))}">${esc(label(id,c))}</button>`).join('');
+ $('undo').disabled=!H.length;$('reset').disabled=!cs.length&&S.sort==='fit';
+ $('f-hid').hidden=!hid;if(!hid)flag.hid=false;$('f-hid').textContent=`看被篩掉的 ${hid} 筆`;
+ for(const b of document.querySelectorAll('[data-f]'))b.setAttribute('aria-pressed',!!flag[b.dataset.f]);
+ for(const b of document.querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',b.dataset.s===S.sort);
+ const near=[...ok].filter(j=>j.d).sort((a,b)=>a.day-b.day).slice(0,8);$('sbox').hidden=!near.length;
+ $('strips').innerHTML=near.map(j=>`<a href="#${esc(j.id)}" data-go="${esc(j.id)}" class="${j.day<=5?'hot':''}"><b>${esc(j.u)}　${esc(j.n)}</b><span>${j.md}　${left(j)}</span><i style="--w:${Math.max(2,Math.min(100,j.day/30*100))}%"></i></a>`).join('');
+ let r=flag.hid?J.filter(j=>!pass(j)):ok;if(flag.open)r=r.filter(j=>!done[j.id]);if(flag.fresh)r=r.filter(isNew);
+ const fit=(a,b)=>a.t-b.t||(b.sc??99)-(a.sc??99)||a.day-b.day;
+ r=[...r].sort({fit,date:(a,b)=>a.day-b.day||fit(a,b),pay:(a,b)=>b.p-a.p||fit(a,b),near:(a,b)=>(km(a)??999)-(km(b)??999)||fit(a,b)}[S.sort]||fit);
+ $('ltitle').textContent=flag.hid?`被篩掉的職缺`:'推薦職缺';
+ $('list').innerHTML=r.slice(0,shown).map(j=>card(j,flag.hid&&cs.filter(([id,c])=>!fits(j,id,c)).map(([id,c])=>label(id,c)).join('、'))).join('')||`<p class="none">${J.length?(flag.fresh?'最近三天沒有新增的職缺。':'沒有符合的職缺。可以按「上一步」或「全部還原」。'):'還沒讀到職缺資料。'}</p>`;
+ $('more').hidden=r.length<=shown;draw.r=r}
+async function load(){
+ let d=null;for(const u of[RAW+'?t='+Math.floor(Date.now()/3e5),'jobs-data.json?t='+Math.floor(Date.now()/3e5)]){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){d=await r.json();break}}catch(e){}}
+ if(!d)d=LS.get('jobs.last',null);
+ if(!d){$('upd').textContent='現在讀不到職缺資料，請檢查網路後重新整理。';draw();return}
+ LS.set('jobs.last',d);meta=d;
+ J=d.jobs.map(j=>{const o={...j,org:j.org||[]};if(j.d){const[a,b,c]=j.d.split('-').map(Number);o.day=Math.round((new Date(a,b-1,c)-today)/864e5);o.md=b+'/'+c}else{o.day=1e6;o.md=''}return o}).filter(j=>j.day>=0);
+ const u=new Date(d.updatedAt),h=(Date.now()-u)/36e5;
+ $('upd').textContent=`資料更新：${u.getMonth()+1} 月 ${u.getDate()} 日 ${String(u.getHours()).padStart(2,'0')}:${String(u.getMinutes()).padStart(2,'0')}${h>50?'（超過兩天沒更新，請以原公告為準）':'，每天早上自動更新'}`;
+ $('srcs').textContent='每天早上自動更新一次。目前來源：'+d.sources.map(s=>`${s.n} ${s.c} 筆${s.ok?'':`（今天沒抓到，沿用 ${s.at||'上次'} 的資料）`}`).join('、')+'。';
+ if(S.conds.near&&!home)$('home').hidden=false;draw()}
+$('hsel').innerHTML='<optgroup label="台北市">'+Object.keys(GEO).filter(k=>k[0]==='台').map(k=>`<option value="${k}">${k.slice(2)}區</option>`).join('')+'</optgroup><optgroup label="新北市">'+Object.keys(GEO).filter(k=>k[0]==='新').map(k=>`<option value="${k}">${k.slice(2)}區</option>`).join('')+'</optgroup>';
+$('hok').onclick=()=>{home=$('hsel').value;$('home').hidden=true;if(!S.conds.near){push();S.conds.near={km:8}}S.sort='near';save();draw();say('bot',`好，用${home.slice(2)}區來算，${S.conds.near.km} 公里內有 ${count(S.conds)} 筆，近的排前面。太多或太少可以說「再近一點」或「遠一點沒關係」。`)};
+$('ask').onsubmit=e=>{e.preventDefault();const q=$('say').value.trim();if(!q)return;$('say').value='';handle(q)};
+const EG=['離家近一點','不要那麼多統計','我不會開車','英文不好','薪水 4 萬以上','不要短期的','只要學校','不要假日上班','想要輕鬆一點'];
+$('eg').innerHTML=EG.map(x=>`<button type="button">${x}</button>`).join('');$('eg').onclick=e=>{if(e.target.tagName==='BUTTON')handle(e.target.textContent)};
+$('chips').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;push();const id=b.dataset.c,l=label(id,S.conds[id]);delete S.conds[id];if(id==='near'&&S.sort==='near')S.sort='fit';shown=20;save();draw();say('bot',`拿掉「${l}」了，現在 ${count(S.conds)} 筆。`)};
+$('undo').onclick=undo;$('reset').onclick=reset;$('more').onclick=()=>{shown+=20;draw()};
+document.querySelector('.bar').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f)flag[b.dataset.f]=!flag[b.dataset.f];else{if(b.dataset.s==='near'&&!home){$('home').hidden=false;$('hsel').focus();say('bot','要照距離排，請先選你住的區。');return}S.sort=b.dataset.s;save()}shown=20;draw()};
+$('strips').onclick=e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();flag={};const i=(draw(),draw.r.findIndex(j=>j.id===a.dataset.go));if(i>=shown){shown=i+1;draw()}document.getElementById(a.dataset.go)?.scrollIntoView({block:'start'})};
+$('list').onclick=e=>{const b=e.target.closest('button[data-id]');if(!b)return;const i=b.dataset.id;done[i]?delete done[i]:done[i]=1;LS.set('job-done',done);draw();$('b-'+i)?.focus({preventScroll:true})};
+say('bot',Object.keys(S.conds).length?'上次的條件還留著。想重來就說「還原」。':'用平常說話的方式告訴我就好，例如「離家近、不要那麼多統計、我不會開車」。想回到原本，隨時說「還原」。');
+draw();load();
 }
 </script>
 </body>
