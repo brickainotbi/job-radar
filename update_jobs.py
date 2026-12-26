@@ -159,16 +159,16 @@ def sinica():
     base = SINICA + '/recruitment/53?pagenumber={}&Datas_Query.orderType=1&Datas_Query.orderKey=desc&pagesize=12'
     rows, n = {}, 1
     while n <= 30:
-        page = get(base.format(n)).decode('utf-8', 'replace')
-        if n == 1: print('sinica page1 len', len(page), 'cards', page.count('recruitment_content'), 'title', clean((re.search('<title>(.*?)</title>', page, re.S) or ['', ''])[1]), '|', re.sub(r'\s+', ' ', page[:300]), flush=True)
+        page = html.unescape(get(base.format(n)).decode('utf-8', 'replace'))
         got = 0
-        for c in re.split(r'<div class="recruiting">', page)[1:]:
-            m = re.search(r'href="/recruitment_content/53/(\d+)"[^>]*>(.*?)</a>', c, re.S)
-            if not m or m[1] in rows: continue
-            unit = clean((re.search(r'<div class="h4">(.*?)</div>', c, re.S) or ['', ''])[1])
-            work = clean((re.search(r'<div class="h5">(.*?)</div>', c, re.S) or ['', ''])[1])
-            d = re.search(r'截止[：:]\s*(\d{4}-\d\d-\d\d)', c)
-            rows[m[1]] = {'n': clean(m[2]), 'unit': unit, 'w': work, 'd': d[1] if d else ''}; got += 1
+        cards = list(re.finditer(r'<a\b[^>]*?recruitment_content/53/(\d+)[^>]*>(.*?)</a>', page, re.S | re.I))
+        if n == 1: print('sinica page1 len', len(page), 'cards', len(cards), '|', re.sub(r'\s+', ' ', page[cards[0].start() - 60:cards[0].end() + 200]) if cards else '', flush=True)
+        for k, m in enumerate(cards):
+            if m[1] in rows: continue
+            c = page[m.end():cards[k + 1].start() if k + 1 < len(cards) else m.end() + 6000]
+            part = lambda h: clean((re.search(r'<div[^>]*class\s*=\s*["\']?' + h + r'\b[^>]*>(.*?)</div>', c, re.S | re.I) or ['', ''])[1])
+            d = re.search(r'截止\s*[：:]\s*(\d{4})[-/](\d\d?)[-/](\d\d?)', c)
+            rows[m[1]] = {'n': clean(m[2]), 'unit': part('h4'), 'w': part('h5'), 'd': f'{d[1]}-{int(d[2]):02d}-{int(d[3]):02d}' if d else ''}; got += 1
         if not got: break
         n += 1; time.sleep(.4)
     print('sinica list:', len(rows), 'pages:', n - 1, flush=True)
@@ -201,16 +201,16 @@ def sinica():
 
 
 def sinica_detail(i):
-    page = get(f'{SINICA}/recruitment_content/53/{i}').decode('utf-8', 'replace')
+    page = html.unescape(get(f'{SINICA}/recruitment_content/53/{i}').decode('utf-8', 'replace'))
     f = {}
-    for k, v in re.findall(r'<li>\s*<span>\s*([^<]{2,12}?)\s*</span>\s*<p>(.*?)</p>', page, re.S): f.setdefault(clean(k), clean(v))
+    for k, v in re.findall(r'<span[^>]*>\s*([^<]{2,12}?)\s*</span>\s*<p[^>]*>(.*?)</p>', page, re.S | re.I): f.setdefault(clean(k), clean(v))
     if not any('工作內容' in k for k in f): raise RuntimeError('layout changed')
     return f
 
 
 # ---------- 事求人（行政院人事行政總處開放資料） ----------
 def dgpa_xml():
-    raw = get(DGPA + '?GETJOB=Y', timeout=180)
+    raw = get(DGPA + '?GETJOB=Y', tries=2, timeout=40)
     t = raw.decode('utf-8-sig', 'replace')
     if '<ROW' in t.upper(): return t
     page = get(DGPA).decode('utf-8', 'replace')          # 備援：模擬按下頁面上的「職缺 Open Data(XML)」按鈕
@@ -267,6 +267,74 @@ def zhash(s):
     return h
 
 
+# ---------- 國科會求才訊息：各大學、研究單位的專任助理與行政職 ----------
+NSTC = 'https://www.nstc.gov.tw'
+
+
+def all_dates(t):
+    """找出文字中的日期（民國或西元），回傳 [(位置起, 位置迄, ISO)]"""
+    out = []
+    for m in re.finditer(r'(?<!\d)(20\d\d|1[12]\d)\s*[年/.\-]\s*(\d{1,2})\s*[月/.\-]\s*(\d{1,2})', t):
+        y, mo, d = int(m[1]), int(m[2]), int(m[3]); y += 1911 if y < 1000 else 0
+        if 1 <= mo <= 12 and 1 <= d <= 31: out.append((m.start(), m.end(), f'{y}-{mo:02d}-{d:02d}'))
+    return out
+
+
+def deadline(t):
+    """逐句找收件截止日；提到聘期、到職的句子不算"""
+    for x in re.split(r'[。；;\n]|(?<=[）)])\s', t):
+        ds = all_dates(x)
+        if not ds: continue
+        key = re.search(r'截止|收件|報名|應徵|投遞|寄送|寄至|寄達|公告(期間|時間)|徵才期間', x)
+        if re.search(r'聘任期間|聘用期間|聘期|僱用期間|起聘|計畫期|執行期|到職|到任|任職|工作期間|服務期間', x) and not re.search(r'截止|收件|報名', x): continue
+        if key or re.search(r'日\s*(\([^)]*\)|（[^）]*）)?\s*[^，,。]{0,8}(前|止)', x): return ds[-1][2]
+    return ''
+
+
+def nstc():
+    links = {}
+    for n in range(1, 7):
+        u = f'{NSTC}/division/list/ba3d22f3-96fd-4adf-a078-91a05b8f0166?pageNum={n}&view_mode=listView&l=ch'
+        page = html.unescape(get(u, tries=2, timeout=45).decode('utf-8', 'replace'))
+        a = list(re.finditer(r'<a\b[^>]*href=["\']([^"\']*folksonomy/detail/[0-9a-f-]{30,}[^"\']*)["\'][^>]*>(.*?)</a>', page, re.S | re.I))
+        if n == 1: print('nstc page1 len', len(page), 'links', len(a), flush=True)
+        for m in a:
+            t = clean(m[2]) or clean((re.search(r'title=["\']([^"\']+)', m[0]) or ['', ''])[1])
+            links.setdefault(re.search(r'detail/([0-9a-f-]+)', m[1])[1], t)
+        time.sleep(.5)
+    print('nstc links:', len(links), flush=True)
+    if len(links) < 15: raise RuntimeError('nstc too few')
+    out, cut = [], (NOW - timedelta(days=60)).strftime('%Y-%m-%d')
+    for i, t in links.items():
+        if not re.search(r'專任助理(?!教授)|計畫助理|行政|專員|助理.{0,3}名|專案人員|計畫人員|研究助理', t): continue
+        if re.search(r'教授|教師|博士後|講師|兼任|實驗室|生技|生醫|醫學|細胞|化學|物理|材料|機械|電機|藥|護理|生命科學|農|獸醫|海洋|資工|工程', t): continue
+        try: page = html.unescape(get(f'{NSTC}/folksonomy/detail/{i}?l=ch', tries=2, timeout=45).decode('utf-8', 'replace'))
+        except Exception as e: print('nstc detail', i, e); continue
+        time.sleep(.5)
+        x = clean(re.sub(r'<(script|style|header|footer|nav)\b.*?</\1>', '', page, flags=re.S | re.I))
+        k = x.rfind(t[:16]); x = x[k:] if k > 0 else x
+        x = re.split(r'相關連結|106214|國科會logo|更新日期\s*[:：]', x)[0]
+        up = re.search(r'(?:發佈日期|更新日期)\s*[:：]\s*(20\d\d)[-/](\d\d?)[-/](\d\d?)', clean(page))
+        seen = f'{up[1]}-{int(up[2]):02d}-{int(up[3]):02d}' if up else TODAY
+        d = deadline(x)
+        if (d and d < TODAY) or (not d and seen < cut): continue
+        area = district(x) or district(t)
+        if not area and re.search(r'臺灣大學|台灣大學|臺北|台北|政治大學|師範大學|陽明|東吳|世新|實踐|中研院|中央研究院|文化大學|銘傳', t): area = '台北市'
+        if not re.match('台北市|新北市', area): continue
+        org = re.search(r'((?:國立|私立|臺北市立|台北市立|財團法人)?[\u4e00-\u9fff]{2,10}?(?:大學|研究院|基金會|學院|中心|醫院))', t)
+        p, pay, pn = salary(x)
+        work = (re.search(r'工作(?:內容|項目|說明|職掌)[^\n：:]{0,6}[：:】\]]*\s*(.{10,400}?)(?=\n?[^\n]{0,6}(?:資格|徵求條件|應徵條件|條件|待遇|薪資|工作地點|應徵方式)|$)', x, re.S) or ['', x])[1]
+        title = re.sub(r'^NSTC-求才訊息-', '', t)
+        if org and title.startswith(org[1]): title = title[len(org[1]):].strip(' －-_【】') or title
+        title = re.sub(r'^(誠徵|徵求|徵聘|招募|徵)\s*', '', title)
+        j = {'id': 'n' + i[:12], 'src': '國科會', 'n': short(title, 46), 'u': org[1] if org else '大學或研究單位', 'area': area, 'p': p, 'pay': pay, 'pn': pn, 'd': d,
+             'url': f'{NSTC}/folksonomy/detail/{i}?l=ch', 'w': short(work, 130), 'doc': '', 'm': (re.search(r'[\w.+-]+@[\w.-]+\w', x) or [''])[0]}
+        j['org'] = orgs(t + (org[1] if org else '')) or ['school', 'univ']
+        j['tg'] = tags(title, x, x)
+        out.append(judge(j, title, x, x, ''))
+    return out
+
+
 # ---------- 台灣就業通：只取學校、醫院、基金會、協會與機關 ----------
 def twjobs():
     import update as U
@@ -305,7 +373,7 @@ def main():
     cur = json.load(open('curated-jobs.json', encoding='utf-8'))
     first = {j['id']: j.get('first', '') for j in old['jobs']}
     src, jobs, rows = [], [], None
-    for name, fn in (('中研院', sinica), ('事求人', dgpa), ('就業通', twjobs)):
+    for name, fn in (('中研院', sinica), ('國科會', nstc), ('事求人', dgpa), ('就業通', twjobs)):
         try:
             got = fn()
             if name == '中研院': rows, got = got
@@ -327,7 +395,7 @@ def main():
         keep.append(c)
     jobs = keep + [j for j in jobs if j.get('sid') not in have and not (j['src'] == '事求人' and any(x in j['u'] for x in dup) and '專案' in j['n'])]
     jobs = [j for j in jobs if not j['d'] or j['d'] >= TODAY]
-    lim, cnt, res = {'事求人': 120, '就業通': 40, '中研院': 60}, {}, []
+    lim, cnt, res = {'事求人': 120, '就業通': 40, '中研院': 60, '國科會': 60}, {}, []
     for j in sorted(jobs, key=lambda j: (j['t'], -(j.get('sc') or 99), j['d'] or '9999')):
         cnt[j['src']] = cnt.get(j['src'], 0) + 1
         if cnt[j['src']] > lim.get(j['src'], 999): continue
