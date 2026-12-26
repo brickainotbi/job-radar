@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>行政職缺推薦</title>
+<meta name="claude:search" content="台北行政與計畫助理職缺推薦清單，依統計碩士、大學系辦行政背景評估適合度。可依適合度、截止日或薪資排序，查看符合條件、待確認事項、自傳調整重點與應備文件，並標記已投遞。鋼灰底、黑白面板與紅色截止提醒的求職看板。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#22272c);--ink:light-dark(#0d0f11,#f1f4f6);--soft:light-dark(#4a535b,#aeb8c0);--line:light-dark(#c3cbd2,#39424a);--red:light-dark(#d01c10,#ff6a5c);--track:light-dark(#e6eaed,#333b42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3,p,ul{margin:0}h2{font-size:26px;line-height:1.25;font-weight:900}
+a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.num{font-family:"Inter Tight","Noto Sans TC",sans-serif;font-weight:700}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+@media print{.job,.read,.strips{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px}
+.read{background:#0d0f11;color:#fff;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.read h1{font-size:clamp(32px,4vw,44px);line-height:1.12;font-weight:900}
+.big{display:flex;align-items:flex-end;gap:14px}.big .num{font-size:clamp(88px,13vw,150px);line-height:.8;color:#ff4a3a}
+.big p{font-size:17px;line-height:1.45;font-weight:500}
+.read small{font-size:14px;color:#c6cdd3;line-height:1.6}
+.strips{background:var(--panel);padding:clamp(14px,2vw,22px)}
+.strips p{font-size:14px;color:var(--soft);margin-bottom:6px}
+.strips a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;text-decoration:none;padding:7px 0;border-top:1px solid var(--line);min-height:44px}
+.strips b{font-weight:500;font-size:15px;line-height:1.4}.strips span{font-size:14px;white-space:nowrap}
+.strips i{grid-column:1/-1;height:7px;background:var(--track);display:block}.strips i::before{content:"";display:block;height:100%;width:var(--w);background:var(--ink)}
+.strips .hot span{color:var(--red);font-weight:700}.strips .hot i::before{background:var(--red)}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band"><div class="in top">
+  <div class="read">
+    <h1>行政職缺推薦</h1>
+    <div class="big"><span class="num" id="hot">7</span><p id="hotp">筆職缺<br>在 12/31 前截止</p></div>
+    <small>依自傳條件挑選：統計學士與應用統計碩士、26 年大學系辦助教與秘書、公文處理、Word／Excel。<br>資料核對日：2026 年 12 月 26 日，薪資為月薪。</small>
+  </div>
+  <nav class="strips" aria-label="截止日總覽"><p>離截止還有幾天（30 天以上以滿格表示），點一下看細節</p><div id="strips"><a href="#yp" class="hot"><b>臺北市大同區延平國小</b><span>12/27 截止</span><i style="--w:3.3333333333333335%"></i></a><a href="#svy" class="hot"><b>中研院傳播調查資料庫</b><span>12/31 截止</span><i style="--w:16.666666666666664%"></i></a><a href="#srda" class="hot"><b>中研院學術調查資料庫</b><span>12/31 截止</span><i style="--w:16.666666666666664%"></i></a><a href="#surv" class="hot"><b>中研院調研中心</b><span>12/31 截止</span><i style="--w:16.666666666666664%"></i></a><a href="#iis" class="hot"><b>中研院資訊科學研究所</b><span>12/31 截止</span><i style="--w:16.666666666666664%"></i></a><a href="#ip" class="hot"><b>中研院智財技轉處</b><span>12/31 截止</span><i style="--w:16.666666666666664%"></i></a><a href="#ibms" class="hot"><b>中研院生物醫學科學研究所</b><span>12/31 截止</span><i style="--w:16.666666666666664%"></i></a><a href="#icob" class=""><b>中研院細胞與個體生物學研究所</b><span>1/15 截止</span><i style="--w:66.66666666666666%"></i></a><a href="#soc" class=""><b>中研院社會學研究所</b><span>1/15 截止</span><i style="--w:66.66666666666666%"></i></a><a href="#econ" class=""><b>中研院經濟研究所</b><span>1/18 截止</span><i style="--w:76.66666666666667%"></i></a><a href="#tnua" class=""><b>國立臺北藝術大學</b><span>1/20 截止</span><i style="--w:83.33333333333334%"></i></a><a href="#inst" class=""><b>中研院制度與行為中心</b><span>1/31 截止</span><i style="--w:100%"></i></a><a href="#rcas" class=""><b>中研院應用科學研究中心</b><span>4/30 截止</span><i style="--w:100%"></i></a><a href="#ntuw" class=""><b>國立臺灣大學</b><span>　額滿為止</span><i style="--w:100%"></i></a><a href="#ntue" class=""><b>國立臺北教育大學</b><span>　額滿為止</span><i style="--w:100%"></i></a></div></nav>
+</div></header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.bar button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:15px;font-weight:500}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.list{display:grid;gap:12px}
+.job{background:var(--panel);padding:clamp(18px,2.6vw,30px);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px 34px}
+.job.done{opacity:.6}
+.head{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;align-items:flex-start}
+.head>div:first-child{flex:1 1 300px}
+.tier{font-size:14px;font-weight:700;display:inline-block;padding:2px 10px;border:1px solid var(--ink);margin-bottom:8px}
+.nw{color:var(--red);border-color:var(--red)}.t1{background:var(--ink);color:var(--panel)}
+.job h3{font-size:22px;line-height:1.35;font-weight:900}.job .unit{color:var(--soft);font-size:15px}
+.pay{font-size:25px;line-height:1.25}.dl{font-size:15px}.dl.hot{color:var(--red);font-weight:700}
+.job h4{margin:0 0 4px;font-size:15px;font-weight:700}
+.job ul{padding-left:1.2em;font-size:15.5px}.job li{margin:3px 0}
+.col{display:grid;gap:14px;align-content:start}.col p{font-size:15.5px}
+.tip{background:var(--track);padding:12px 14px}
+.act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.act a,.act button{min-height:44px;padding:9px 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:15px;font-weight:700;text-decoration:none}
+.act a{background:var(--ink);color:var(--panel)}
+.act span{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.none{background:var(--panel);padding:24px}
+@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="band" style="padding-top:0"><div class="in">
+  <h2>推薦職缺與投遞重點</h2>
+  <div class="bar" id="sort" hidden role="group" aria-label="排序與篩選">
+    <button id="s-fit" data-s="fit" aria-pressed="true">適合度</button><button id="s-date" data-s="date" aria-pressed="false">最快截止</button><button id="s-pay" data-s="pay" aria-pressed="false">薪資高到低</button><button id="f-new" data-n aria-pressed="false">只看新增</button><button id="f-open" data-f aria-pressed="false">只看未投遞</button>
+  </div>
+  <div class="list" id="list"><article class="job " id="rcas">
+ <div class="head"><div><span class="tier t1">最推薦</span><h3>約聘行政助理（秘書）</h3><p class="unit">中研院應用科學研究中心．南港</p></div>
+ <div><p class="pay num">44,968 元起</p><p class="unit">碩士級</p><p class="dl ">4/30 截止</p></div></div>
+ <div class="col"><p>行政業務與主管交辦事項。</p><div><h4>符合的地方</h4><ul><li>公告寫明有秘書或行政管理經驗尤佳，與系辦秘書資歷最接近</li><li>需要公文撰寫、資料彙整、會議紀錄能力</li><li>大學以上，科系不限</li></ul></div><div><h4>要留意或確認</h4><ul><li>要求中英文聽說讀寫良好</li><li>書審後有筆試與面試，並需接受工作輪調</li></ul></div></div>
+ <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>開頭就寫「系辦助教與秘書共 26 年」，再補上公文、會議紀錄的實例。</p></div><div><h4>應備文件</h4><p>履歷、自傳、學經歷證明影本</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">anne1017@as.edu.tw</span><br>信件主旨：應徵應科中心約聘行政助理(秘書)</p></div></div>
+ <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/2260">看原公告</a></div></article><article class="job " id="inst">
+ <div class="head"><div><span class="tier t1">最推薦</span> <span class="tier nw">新增</span><h3>專任行政助理</h3><p class="unit">中研院人社中心制度與行為研究專題中心．南港</p></div>
+ <div><p class="pay num">44,968 元起</p><p class="unit">碩士級，有年資可酌情敘薪</p><p class="dl ">1/31 截止</p></div></div>
+ <div class="col"><p>中心行政業務、大型研究案支援、會議與活動行政。</p><div><h4>符合的地方</h4><ul><li>學士或碩士，科系不拘</li><li>公告寫明有秘書或行政管理經驗尤佳</li><li>需要公文撰寫、資料彙整與會議紀錄能力</li><li>彈性上下班</li></ul></div><div><h4>要留意或確認</h4><ul><li>要求英語聽說讀寫良好，中英文打字熟練</li></ul></div></div>
+ <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>和應科中心那份條件幾乎一樣，同一版自傳改單位名稱就能用。</p></div><div><h4>應備文件</h4><p>履歷、自傳、學經歷證明影本，合併成一個 PDF</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">economic@as.edu.tw</span><br>信件主旨：應徵行政助理：姓名</p></div></div>
+ <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/12280">看原公告</a></div></article><article class="job " id="icob">
+ <div class="head"><div><span class="tier t1">最推薦</span><h3>約聘行政助理</h3><p class="unit">中研院細胞與個體生物學研究所．南港</p></div>
+ <div><p class="pay num">44,968 元起</p><p class="unit">碩士級，得視經歷採計年資</p><p class="dl ">1/15 截止</p></div></div>
+ <div class="col"><p>專題計畫與代收款業務、勞健保經費調整、子基金經費控管。</p><div><h4>符合的地方</h4><ul><li>大學以上即可，熟悉電腦文書</li><li>重視細心、負責、有耐心，與自傳描述一致</li><li>公告寫明可視工作經歷採計年資</li></ul></div><div><h4>要留意或確認</h4><ul><li>工作以計畫經費為主，自傳還沒寫到經費核銷</li><li>英文中等以上尤佳，並需接受工作輪調</li></ul></div></div>
+ <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>如果做過系上經費核銷或計畫報帳，一定要寫進去。</p></div><div><h4>應備文件</h4><p>履歷、自傳、學經歷證明，合併成一個 PDF</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">lhwei@gate.sinica.edu.tw</span><br>信件主旨：應徵約聘助理(行政)</p></div></div>
+ <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/12215">看原公告</a></div></article><article class="job " id="soc">
+ <div class="head"><div><span class="tier t1">最推薦</span><h3>會計行政約聘助理</h3><p class="unit">中研院社會學研究所．南港</p></div>
+ <div><p class="pay num">45,624 元起</p><p class="unit">碩士級</p><p class="dl ">1/15 截止</p></div></div>
+ <div class="col"><p>會計帳務、報表與憑證整理，專題計畫及代收款業務。</p><div><h4>符合的地方</h4><ul><li>學歷條件直接列出統計系所</li><li>熟悉 Word、Excel</li><li>起聘日 1 至 3 月可以商量</li></ul></div><div><h4>要留意或確認</h4><ul><li>有一年以上會計工作經驗尤佳</li><li>隨到隨審，早投較有利</li></ul></div></div>
+ <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>強調統計背景、對數字細心，以及 Excel 報表經驗。</p></div><div><h4>應備文件</h4><p>履歷 PDF，內含學經歷、自傳與聯絡方式</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">chingwen@as.edu.tw</span><br>信件主旨：應徵會計助理_姓名</p></div></div>
+ <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/12297">看原公告</a></div></article><article class="job " id="svy">
+ <div class="head"><div><span class="tier t1">最推薦</span><h3>傳播調查資料庫專任助理（2 名）</h3><p class="unit">中研院人文社會科學研究中心．南港</p></div>
+ <div><p class="pay num">44,968 元起</p><p class="unit">碩士級，年資酌予採計</p><p class="dl hot">12/31 截止</p></div></div>
+ <div class="col"><p>計畫行政與經費管理、問卷會議、調查資料整理分析、社群與推廣活動。</p><div><h4>符合的地方</h4><ul><li>需要碩士，統計系所優先</li><li>同時用到行政經驗與統計專長</li><li>彈性上下班</li></ul></div><div><h4>要留意或確認</h4><ul><li>要會 SPSS 或 Stata，也看重量化研究經驗</li><li>要經營社群媒體、辦推廣活動</li><li>徵滿會提早截止</li></ul></div></div>
+ <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>寫出碩士論文題目、用過的統計軟體，以及問卷或資料分析經驗。</p></div><div><h4>應備文件</h4><p>履歷含自傳、碩士學位證明、碩士成績單影本</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">svywww@gate.sinica.edu.tw</span><br>信件主旨：應徵國科會計畫傳播調查資料庫專任助理</p></div></div>
+ <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/12152">看原公告</a></div></article><article class="job " id="srda">
+ <div class="head"><div><span class="tier t2">適合</span> <span class="tier nw">新增</span><h3>學術調查研究資料庫專任助理</h3><p class="unit">中研院人社中心調查研究專題中心．南港</p></div>
+ <div><p class="pay num">44,968 元起</p><p class="unit">碩士級，可依年資採計</p><p class="dl hot">12/31 截止</p></div></div>
+ <div class="col"><p>調查資料蒐整與分析、工作坊與校園推廣、社群文案與圖表製作。</p><div><h4>符合的地方</h4><ul><li>學歷條件直接列出統計系所</li><li>會用統計專長，也有活動籌辦與計畫行政</li></ul></div><div><h4>要留意或確認</h4><ul><li>會 SPSS、R、STATA、SAS、Python 或 SQL 任一項較有利</li><li>要寫社群文案、做視覺圖表</li><li>徵滿會提早截止</li></ul></div></div>
+ <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>寫明會用的統計軟體，再舉一個把數據做成圖表或報告的例子。</p></div><div><h4>應備文件</h4><p>履歷含自傳、最高學位證明、最高學歷成績單影本</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">svywww@gate.sinica.edu.tw</span><br>信件主旨：應徵國科會實證計畫專任助理</p></div></div>
+ <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/12248">看原公告</a></div></article><article class="job " id="surv">
+ <div class="head"><div><span class="tier t2">適合</span> <span class="tier nw">新增</span><h3>調研中心專任人員</h3><p class="unit">中研院人社中心調查研究專題中心．南港</p></div>
+ <div><p class="pay num">44,968 元起</p><p class="unit">碩士級，可依年資採計</p><p class="dl hot">12/31 截止</p></div></div>
+ <div class="col"><p>面訪、網路與自填問卷調查的執行，調查資料處理與分析。</p><div><h4>符合的地方</h4><ul><li>修過統計學或研究方法即符合專長要求</li><li>碩士級起薪，相關年資可以採計</li><li>彈性上下班</li></ul></div><div><h4>要留意或確認</h4><ul><li>學歷列社會科學相關系所，統計系是否符合要先詢問</li><li>一定要熟一種統計軟體：SPSS、STATA、SAS 或 R</li><li>徵滿會提早截止</li></ul></div></div>
+ <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>把問卷、調查或資料整理的經驗寫清楚，公告要求在履歷中敘明。</p></div><div><h4>應備文件</h4><p>履歷含自傳、最高學位證明、最高學歷成績單影本</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">svywww@gate.sinica.edu.tw</span><br>信件主旨：應徵調研中心專任人員</p></div></div>
+ <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/11874">看原公告</a></div></article><article class="job " id="yp">
+ <div class="head"><div><span class="tier t2">適合</span><h3>教學研究計畫專案助理</h3><p class="unit">臺北市大同區延平國小．大同</p></div>
+ <div><p class="pay num">41,370 元</p><p class="dl hot">12/27 截止</p></div></div>
+ <div class="col"><p>專案計畫業務、行政事務與臨時交辦事項。</p><div><h4>符合的地方</h4><ul><li>需要碩士，不限科系</li><li>熟悉文書與電腦作業即可</li><li>應徵資料已經備妥</li></ul></div><div><h4>要留意或確認</h4><ul><li>聘期只到 116 年 5 月 31 日，試用 3 個月</li><li>面試在 12 月 28 至 29 日</li></ul></div></div>
+ <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>簡章寫「敬請手寫」，用手寫自傳那份 PDF。</p></div><div><h4>應備文件</h4><p>手寫自傳、身分證、學歷證件，合併成一個 PDF</p></div><div><h4>投遞方式</h4><p>到「事求人」系統線上報名，不收紙本</p></div></div>
+ <div class="act"><span>依您提供的甄選簡章整理</span></div></article><article class="job " id="ntuw">
+ <div class="head"><div><span class="tier t2">適合</span> <span class="tier nw">新增</span><h3>寫作教學中心專任助理</h3><p class="unit">國立臺灣大學．臺北</p></div>
+ <div><p class="pay num">41,500 元</p><p class="unit">碩士第一年</p><p class="dl ">額滿為止</p></div></div>
+ <div class="col"><p>公文撰擬與收發、會議安排、協助計畫相關事務。</p><div><h4>符合的地方</h4><ul><li>大學教學單位的行政工作，環境最熟悉</li><li>公文與會議都是日常做過的事</li></ul></div><div><h4>要留意或確認</h4><ul><li>11 月 18 日刊登，隨到隨審，請先確認是否還在徵</li><li>核對當天公告頁打不開，我只看到搜尋結果中的部分內容</li></ul></div></div>
+ <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>直接寫在大學系所處理公文、會議的實際經驗。</p></div><div><h4>應備文件</h4><p>請看公告</p></div><div><h4>投遞方式</h4><p>信件主旨：應徵專任助理_姓名，收件信箱請看公告</p></div></div>
+ <div class="act"><a href="https://www.nstc.gov.tw/folksonomy/detail/0feb25b7-03fe-45fc-8689-55a81d14c16f?l=CH">看原公告</a></div></article><article class="job " id="iis">
+ <div class="head"><div><span class="tier t2">適合</span><h3>專任行政助理</h3><p class="unit">中研院資訊科學研究所（在生醫所上班）．南港</p></div>
+ <div><p class="pay num">44,968 元起</p><p class="unit">碩士級</p><p class="dl hot">12/31 截止</p></div></div>
+ <div class="col"><p>計畫經費報支、差旅申請、會議紀錄、公文與資料彙整。</p><div><h4>符合的地方</h4><ul><li>大學以上，不限科系</li><li>有行政經驗尤佳</li><li>文書、公文、會議都是熟悉的工作</li></ul></div><div><h4>要留意或確認</h4><ul><li>要會 Google 文件、試算表、表單</li><li>要有基礎 AI 工具能力與基本英文閱讀</li><li>隨到隨審</li></ul></div></div>
+ <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>補一句會用的雲端工具，例如用 Google 表單收集資料。</p></div><div><h4>應備文件</h4><p>履歷、大學與研究所成績單（PDF）</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">lwku@iis.sinica.edu.tw、sychen@ibms.sinica.edu.tw</span><br>信件主旨：應徵專任行政研究助理-姓名</p></div></div>
+ <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/12101">看原公告</a></div></article><article class="job " id="econ">
+ <div class="head"><div><span class="tier t2">適合</span><h3>約聘行政助理（人事）</h3><p class="unit">中研院經濟研究所．南港</p></div>
+ <div><p class="pay num">薪資看公告</p><p class="dl ">1/18 截止</p></div></div>
+ <div class="col"><p>計畫助理、博士後與獎助生的人事業務，以及臨時交辦事項。</p><div><h4>符合的地方</h4><ul><li>行政性質，與系辦工作相近</li><li>時間充裕，可以好好準備</li></ul></div><div><h4>要留意或確認</h4><ul><li>資格、薪資與應備文件我沒能開啟核對，請先看公告</li></ul></div></div>
+ <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>如果辦過工讀生、助教或教師的聘任與報到，請寫出來。</p></div><div><h4>應備文件</h4><p>請看公告</p></div></div>
+ <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/12306">看原公告</a></div></article><article class="job " id="ip">
+ <div class="head"><div><span class="tier t2">適合</span><h3>行政（專案管理）人員</h3><p class="unit">中研院智財技轉處．南港</p></div>
+ <div><p class="pay num">38,388–56,752 元</p><p class="unit">依學經歷敘薪</p><p class="dl hot">12/31 截止</p></div></div>
+ <div class="col"><p>專案規劃、執行與結案，經費進度控管，資料庫系統操作。</p><div><h4>符合的地方</h4><ul><li>學士以上即可</li><li>長年資歷有機會反映在薪資上</li><li>跨單位協調是既有強項</li></ul></div><div><h4>要留意或確認</h4><ul><li>要有專案管理經驗與中等英文</li><li>要準備約 5 分鐘的專案經驗簡報</li><li>只剩幾天，準備量最大</li></ul></div></div>
+ <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>挑一件從頭負責到結束的事，例如系所評鑑或大型活動，當成專案來寫。</p></div><div><h4>應備文件</h4><p>履歷自傳、學經歷證明、專案簡報、個資同意書</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">celine@gate.sinica.edu.tw</span><br>信件主旨：主旨寫法請先看公告，公告內職稱不一致</p></div></div>
+ <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/11226">看原公告</a></div></article><article class="job " id="ibms">
+ <div class="head"><div><span class="tier t3">可以考慮</span><h3>行政專員</h3><p class="unit">中研院生物醫學科學研究所．南港</p></div>
+ <div><p class="pay num">38,388 元起</p><p class="unit">公告只列學士級</p><p class="dl hot">12/31 截止</p></div></div>
+ <div class="col"><p>採購核銷、經費報表、財產登錄、公文簽呈、會議安排。</p><div><h4>符合的地方</h4><ul><li>工作內容與系辦行政很接近</li><li>要精通 Excel 公式與 Word、會寫公文</li></ul></div><div><h4>要留意或確認</h4><ul><li>學歷列生物、醫檢、護理、公衛或商學相關科系。大學部是商學學士，建議先詢問是否符合</li><li>公告沒有寫碩士薪資</li></ul></div></div>
+ <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>寫明「商學學士」，並舉一個用 Excel 公式做報表的例子。</p></div><div><h4>應備文件</h4><p>自傳、含照片履歷、最高學歷證書影本</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">ping@ibms.sinica.edu.tw</span><br>信件主旨：應徵行政專員</p></div></div>
+ <div class="act"><a href="https://www.sinica.edu.tw/recruitment_content/53/12103">看原公告</a></div></article><article class="job " id="ntue">
+ <div class="head"><div><span class="tier t3">可以考慮</span> <span class="tier nw">新增</span><h3>碩士級專任計畫助理</h3><p class="unit">國立臺北教育大學．大安</p></div>
+ <div><p class="pay num">依校內規定</p><p class="unit">公告沒有列金額</p><p class="dl ">額滿為止</p></div></div>
+ <div class="col"><p>教育研究的文獻與資料蒐集、整理分析、計畫協調執行。</p><div><h4>符合的地方</h4><ul><li>需要碩士，資料分析能力用得上</li><li>起聘日可以面議</li></ul></div><div><h4>要留意或確認</h4><ul><li>9 月 14 日刊登，額滿為止，請先確認是否還在徵</li><li>偏研究工作，要讀英文文獻</li><li>學歷列教育、資訊、資料科學等領域或相關領域</li></ul></div></div>
+ <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>重點放在統計訓練與資料整理，行政經驗放第二段。</p></div><div><h4>應備文件</h4><p>履歷與簡短自我介紹</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">yhliou.office@gmail.com</span><br>信件主旨：應徵計畫專任助理－姓名</p></div></div>
+ <div class="act"><a href="https://www.nstc.gov.tw/folksonomy/detail/0a72c3da-efbb-4bcc-be1f-104d9c0a8ea3?l=CH">看原公告</a></div></article><article class="job " id="tnua">
+ <div class="head"><div><span class="tier t3">可以考慮</span><h3>轉型正義教育計畫專任助理（2 名）</h3><p class="unit">國立臺北藝術大學．地點公告未寫明</p></div>
+ <div><p class="pay num">42,416–46,272 元</p><p class="unit">依學經歷敘薪</p><p class="dl ">1/20 截止</p></div></div>
+ <div class="col"><p>教材研發、場館與社區合作、活動行政、社群經營。</p><div><h4>符合的地方</h4><ul><li>需要碩士，大學環境熟悉</li><li>看重行政整合與對外聯繫能力</li><li>計畫預計持續 3 年以上，一年一聘</li></ul></div><div><h4>要留意或確認</h4><ul><li>歷史、教育、文化行政等科系為佳</li><li>要寫教案教材，並配合各地出差與假日活動</li></ul></div></div>
+ <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>重點放在活動籌辦與跨單位協調，並說明為什麼對這個主題有興趣。</p></div><div><h4>應備文件</h4><p>學歷證明、履歷自傳、專案或活動經驗摘要</p></div><div><h4>投遞方式</h4><p><span style="overflow-wrap:anywhere">atje@tnua.edu.tw</span><br>信件主旨：應徵專任助理</p></div></div>
+ <div class="act"><a href="https://w3.tnua.edu.tw/%E6%95%99%E8%82%B2%E9%83%A8%E8%BD%89%E5%9E%8B%E6%AD%A3%E7%BE%A9%E6%95%99%E8%82%B2%E8%A8%88%E7%95%AB%E5%BE%B5%E8%81%98%E5%B0%88%E4%BB%BB%E5%8A%A9%E7%90%86-2%E5%90%8D%EF%BC%88%E5%8D%94%E4%BD%9C%E7%A0%94/?lang=en">看原公告</a></div></article></div>
+</div></main>
+
+<style>
+.more{background:#0d0f11;color:#fff}.more .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 44px}
+.more h2{margin-bottom:10px}.more li,.more p{font-size:15.5px}.more ul{padding-left:1.2em}.more li{margin:8px 0}.more p+p{margin-top:10px}
+@media(max-width:760px){.more .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band more"><div class="in">
+  <section><h2>也可以看看</h2>
+    <p>以下沒有逐條核對資格和薪資，請先點進公告確認。</p>
+    <ul>
+      <li><a href="https://www.sinica.edu.tw/recruitment_content/53/12255">中研院人社中心　生物統計專長研究助理</a>：生醫與環境大數據分析，統計程度要求可能較高。3/31 截止</li>
+      <li><a href="https://www.104.com.tw/company/1a2x6bjelt">國家教育研究院職缺（104）</a>：搜尋時看到秘書室臺北院區專案助理，月薪 36,300 元，是否還在徵請先確認</li>
+      <li><a href="https://www.104.com.tw/company/169v0wl5">臺北科技大學職缺（104）</a>：搜尋時看到研發處高教深耕計畫助理，是否還在徵請先確認</li>
+      <li><a href="https://www.sinica.edu.tw/recruitment_content/53/12278">中研院數學所　圖書館約聘助理</a>：圖書期刊採購編目、讀者服務。1/29 截止</li>
+      <li><a href="https://www.sinica.edu.tw/recruitment_content/53/12266">中研院分生所　實驗室行政經理</a>：採購請款、經費核銷、會議差旅安排。3/31 截止</li>
+      <li><a href="https://www.sinica.edu.tw/recruitment_content/53/12302">中研院生物多樣性中心　行政庶務及經費核銷</a>：採購與報帳。屬「勞務承攬」，不是一般聘僱，勞健保與休假要先問清楚。3/31 截止</li>
+    </ul>
+  </section>
+  <section><h2>投遞前確認</h2>
+    <ul>
+      <li>先開原公告，確認職缺還在。有些單位徵滿就提早關閉。</li>
+      <li>年資能不能採計、採計多少，由各單位認定，面試時可以主動問。</li>
+      <li>多數職缺要附學經歷證明。離職證明請儘早向原單位申請。</li>
+      <li>畢業成績單也先申請，有四筆職缺會用到。</li>
+      <li>傳播調查資料庫、學術調查資料庫與調研中心三筆是同一個收件信箱，可以先寫信問能不能同時應徵。</li>
+    </ul>
+    <p><a href="https://www.sinica.edu.tw/recruitment/53?Datas_Query.instCode=&amp;Datas_Query.workType=4&amp;Datas_Query.expRequire=&amp;Datas_Query.workArea=&amp;Datas_Query.keyword=&amp;Datas_Query.orderType=">中研院行政類職缺最新列表</a></p>
+    <p>這份清單取自機關與學校公告，104、1111 等人力銀行沒有逐筆核對。頁面不會自動更新職缺。</p>
+  </section>
+</div></footer>
+
+<script>
+{
+const S='https://www.sinica.edu.tw/recruitment_content/53/';
+const T={1:'最推薦',2:'適合',3:'可以考慮'};
+const J=[
+{id:'rcas',t:1,n:'約聘行政助理（秘書）',u:'中研院應用科學研究中心．南港',p:44968,pay:'44,968 元起',pn:'碩士級',d:'2027-04-30',url:S+'2260',
+ w:'行政業務與主管交辦事項。',
+ y:['公告寫明有秘書或行政管理經驗尤佳，與系辦秘書資歷最接近','需要公文撰寫、資料彙整、會議紀錄能力','大學以上，科系不限'],
+ q:['要求中英文聽說讀寫良好','書審後有筆試與面試，並需接受工作輪調'],
+ tip:'開頭就寫「系辦助教與秘書共 26 年」，再補上公文、會議紀錄的實例。',
+ doc:'履歷、自傳、學經歷證明影本',m:'anne1017@as.edu.tw',s:'應徵應科中心約聘行政助理(秘書)'},
+{id:'inst',sh:'中研院制度與行為中心',nw:1,t:1,n:'專任行政助理',u:'中研院人社中心制度與行為研究專題中心．南港',p:44968,pay:'44,968 元起',pn:'碩士級，有年資可酌情敘薪',d:'2027-01-31',url:S+'12280',
+ w:'中心行政業務、大型研究案支援、會議與活動行政。',
+ y:['學士或碩士，科系不拘','公告寫明有秘書或行政管理經驗尤佳','需要公文撰寫、資料彙整與會議紀錄能力','彈性上下班'],
+ q:['要求英語聽說讀寫良好，中英文打字熟練'],
+ tip:'和應科中心那份條件幾乎一樣，同一版自傳改單位名稱就能用。',
+ doc:'履歷、自傳、學經歷證明影本，合併成一個 PDF',m:'economic@as.edu.tw',s:'應徵行政助理：姓名'},
+{id:'icob',t:1,n:'約聘行政助理',u:'中研院細胞與個體生物學研究所．南港',p:44968,pay:'44,968 元起',pn:'碩士級，得視經歷採計年資',d:'2027-01-15',url:S+'12215',
+ w:'專題計畫與代收款業務、勞健保經費調整、子基金經費控管。',
+ y:['大學以上即可，熟悉電腦文書','重視細心、負責、有耐心，與自傳描述一致','公告寫明可視工作經歷採計年資'],
+ q:['工作以計畫經費為主，自傳還沒寫到經費核銷','英文中等以上尤佳，並需接受工作輪調'],
+ tip:'如果做過系上經費核銷或計畫報帳，一定要寫進去。',
+ doc:'履歷、自傳、學經歷證明，合併成一個 PDF',m:'lhwei@gate.sinica.edu.tw',s:'應徵約聘助理(行政)'},
+{id:'soc',t:1,n:'會計行政約聘助理',u:'中研院社會學研究所．南港',p:45624,pay:'45,624 元起',pn:'碩士級',d:'2027-01-15',url:S+'12297',
+ w:'會計帳務、報表與憑證整理，專題計畫及代收款業務。',
+ y:['學歷條件直接列出統計系所','熟悉 Word、Excel','起聘日 1 至 3 月可以商量'],
+ q:['有一年以上會計工作經驗尤佳','隨到隨審，早投較有利'],
+ tip:'強調統計背景、對數字細心，以及 Excel 報表經驗。',
+ doc:'履歷 PDF，內含學經歷、自傳與聯絡方式',m:'chingwen@as.edu.tw',s:'應徵會計助理_姓名'},
+{id:'svy',sh:'中研院傳播調查資料庫',t:1,n:'傳播調查資料庫專任助理（2 名）',u:'中研院人文社會科學研究中心．南港',p:44968,pay:'44,968 元起',pn:'碩士級，年資酌予採計',d:'2026-12-31',url:S+'12152',
+ w:'計畫行政與經費管理、問卷會議、調查資料整理分析、社群與推廣活動。',
+ y:['需要碩士，統計系所優先','同時用到行政經驗與統計專長','彈性上下班'],
+ q:['要會 SPSS 或 Stata，也看重量化研究經驗','要經營社群媒體、辦推廣活動','徵滿會提早截止'],
+ tip:'寫出碩士論文題目、用過的統計軟體，以及問卷或資料分析經驗。',
+ doc:'履歷含自傳、碩士學位證明、碩士成績單影本',m:'svywww@gate.sinica.edu.tw',s:'應徵國科會計畫傳播調查資料庫專任助理'},
+{id:'srda',sh:'中研院學術調查資料庫',nw:1,t:2,n:'學術調查研究資料庫專任助理',u:'中研院人社中心調查研究專題中心．南港',p:44968,pay:'44,968 元起',pn:'碩士級，可依年資採計',d:'2026-12-31',url:S+'12248',
+ w:'調查資料蒐整與分析、工作坊與校園推廣、社群文案與圖表製作。',
+ y:['學歷條件直接列出統計系所','會用統計專長，也有活動籌辦與計畫行政'],
+ q:['會 SPSS、R、STATA、SAS、Python 或 SQL 任一項較有利','要寫社群文案、做視覺圖表','徵滿會提早截止'],
+ tip:'寫明會用的統計軟體，再舉一個把數據做成圖表或報告的例子。',
+ doc:'履歷含自傳、最高學位證明、最高學歷成績單影本',m:'svywww@gate.sinica.edu.tw',s:'應徵國科會實證計畫專任助理'},
+{id:'surv',sh:'中研院調研中心',nw:1,t:2,n:'調研中心專任人員',u:'中研院人社中心調查研究專題中心．南港',p:44968,pay:'44,968 元起',pn:'碩士級，可依年資採計',d:'2026-12-31',url:S+'11874',
+ w:'面訪、網路與自填問卷調查的執行，調查資料處理與分析。',
+ y:['修過統計學或研究方法即符合專長要求','碩士級起薪，相關年資可以採計','彈性上下班'],
+ q:['學歷列社會科學相關系所，統計系是否符合要先詢問','一定要熟一種統計軟體：SPSS、STATA、SAS 或 R','徵滿會提早截止'],
+ tip:'把問卷、調查或資料整理的經驗寫清楚，公告要求在履歷中敘明。',
+ doc:'履歷含自傳、最高學位證明、最高學歷成績單影本',m:'svywww@gate.sinica.edu.tw',s:'應徵調研中心專任人員'},
+{id:'yp',t:2,n:'教學研究計畫專案助理',u:'臺北市大同區延平國小．大同',p:41370,pay:'41,370 元',pn:'',d:'2026-12-27',url:'',
+ w:'專案計畫業務、行政事務與臨時交辦事項。',
+ y:['需要碩士，不限科系','熟悉文書與電腦作業即可','應徵資料已經備妥'],
+ q:['聘期只到 116 年 5 月 31 日，試用 3 個月','面試在 12 月 28 至 29 日'],
+ tip:'簡章寫「敬請手寫」，用手寫自傳那份 PDF。',
+ doc:'手寫自傳、身分證、學歷證件，合併成一個 PDF',m:'',s:'到「事求人」系統線上報名，不收紙本'},
+{id:'ntuw',nw:1,t:2,n:'寫作教學中心專任助理',u:'國立臺灣大學．臺北',p:41500,pay:'41,500 元',pn:'碩士第一年',d:'',url:'https://www.nstc.gov.tw/folksonomy/detail/0feb25b7-03fe-45fc-8689-55a81d14c16f?l=CH',
+ w:'公文撰擬與收發、會議安排、協助計畫相關事務。',
+ y:['大學教學單位的行政工作，環境最熟悉','公文與會議都是日常做過的事'],
+ q:['11 月 18 日刊登，隨到隨審，請先確認是否還在徵','核對當天公告頁打不開，我只看到搜尋結果中的部分內容'],
+ tip:'直接寫在大學系所處理公文、會議的實際經驗。',
+ doc:'請看公告',m:'',s:'信件主旨：應徵專任助理_姓名，收件信箱請看公告'},
+{id:'iis',t:2,n:'專任行政助理',u:'中研院資訊科學研究所（在生醫所上班）．南港',p:44968,pay:'44,968 元起',pn:'碩士級',d:'2026-12-31',url:S+'12101',
+ w:'計畫經費報支、差旅申請、會議紀錄、公文與資料彙整。',
+ y:['大學以上，不限科系','有行政經驗尤佳','文書、公文、會議都是熟悉的工作'],
+ q:['要會 Google 文件、試算表、表單','要有基礎 AI 工具能力與基本英文閱讀','隨到隨審'],
+ tip:'補一句會用的雲端工具，例如用 Google 表單收集資料。',
+ doc:'履歷、大學與研究所成績單（PDF）',m:'lwku@iis.sinica.edu.tw、sychen@ibms.sinica.edu.tw',s:'應徵專任行政研究助理-姓名'},
+{id:'econ',t:2,n:'約聘行政助理（人事）',u:'中研院經濟研究所．南港',p:0,pay:'薪資看公告',pn:'',d:'2027-01-18',url:S+'12306',
+ w:'計畫助理、博士後與獎助生的人事業務，以及臨時交辦事項。',
+ y:['行政性質，與系辦工作相近','時間充裕，可以好好準備'],
+ q:['資格、薪資與應備文件我沒能開啟核對，請先看公告'],
+ tip:'如果辦過工讀生、助教或教師的聘任與報到，請寫出來。',
+ doc:'請看公告',m:'',s:''},
+{id:'ip',t:2,n:'行政（專案管理）人員',u:'中研院智財技轉處．南港',p:38388,pay:'38,388–56,752 元',pn:'依學經歷敘薪',d:'2026-12-31',url:S+'11226',
+ w:'專案規劃、執行與結案，經費進度控管，資料庫系統操作。',
+ y:['學士以上即可','長年資歷有機會反映在薪資上','跨單位協調是既有強項'],
+ q:['要有專案管理經驗與中等英文','要準備約 5 分鐘的專案經驗簡報','只剩幾天，準備量最大'],
+ tip:'挑一件從頭負責到結束的事，例如系所評鑑或大型活動，當成專案來寫。',
+ doc:'履歷自傳、學經歷證明、專案簡報、個資同意書',m:'celine@gate.sinica.edu.tw',s:'主旨寫法請先看公告，公告內職稱不一致'},
+{id:'ibms',t:3,n:'行政專員',u:'中研院生物醫學科學研究所．南港',p:38388,pay:'38,388 元起',pn:'公告只列學士級',d:'2026-12-31',url:S+'12103',
+ w:'採購核銷、經費報表、財產登錄、公文簽呈、會議安排。',
+ y:['工作內容與系辦行政很接近','要精通 Excel 公式與 Word、會寫公文'],
+ q:['學歷列生物、醫檢、護理、公衛或商學相關科系。大學部是商學學士，建議先詢問是否符合','公告沒有寫碩士薪資'],
+ tip:'寫明「商學學士」，並舉一個用 Excel 公式做報表的例子。',
+ doc:'自傳、含照片履歷、最高學歷證書影本',m:'ping@ibms.sinica.edu.tw',s:'應徵行政專員'},
+{id:'ntue',nw:1,t:3,n:'碩士級專任計畫助理',u:'國立臺北教育大學．大安',p:0,pay:'依校內規定',pn:'公告沒有列金額',d:'',url:'https://www.nstc.gov.tw/folksonomy/detail/0a72c3da-efbb-4bcc-be1f-104d9c0a8ea3?l=CH',
+ w:'教育研究的文獻與資料蒐集、整理分析、計畫協調執行。',
+ y:['需要碩士，資料分析能力用得上','起聘日可以面議'],
+ q:['9 月 14 日刊登，額滿為止，請先確認是否還在徵','偏研究工作，要讀英文文獻','學歷列教育、資訊、資料科學等領域或相關領域'],
+ tip:'重點放在統計訓練與資料整理，行政經驗放第二段。',
+ doc:'履歷與簡短自我介紹',m:'yhliou.office@gmail.com',s:'應徵計畫專任助理－姓名'},
+{id:'tnua',t:3,n:'轉型正義教育計畫專任助理（2 名）',u:'國立臺北藝術大學．地點公告未寫明',p:42416,pay:'42,416–46,272 元',pn:'依學經歷敘薪',d:'2027-01-20',url:'https://w3.tnua.edu.tw/%E6%95%99%E8%82%B2%E9%83%A8%E8%BD%89%E5%9E%8B%E6%AD%A3%E7%BE%A9%E6%95%99%E8%82%B2%E8%A8%88%E7%95%AB%E5%BE%B5%E8%81%98%E5%B0%88%E4%BB%BB%E5%8A%A9%E7%90%86-2%E5%90%8D%EF%BC%88%E5%8D%94%E4%BD%9C%E7%A0%94/?lang=en',
+ w:'教材研發、場館與社區合作、活動行政、社群經營。',
+ y:['需要碩士，大學環境熟悉','看重行政整合與對外聯繫能力','計畫預計持續 3 年以上，一年一聘'],
+ q:['歷史、教育、文化行政等科系為佳','要寫教案教材，並配合各地出差與假日活動'],
+ tip:'重點放在活動籌辦與跨單位協調，並說明為什麼對這個主題有興趣。',
+ doc:'學歷證明、履歷自傳、專案或活動經驗摘要',m:'atje@tnua.edu.tw',s:'應徵專任助理'}
+];
+const $=i=>document.getElementById(i),now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+J.forEach((j,i)=>{j.k=i;if(!j.d){j.day=1e9;j.md='';return}const[a,b,c]=j.d.split('-').map(Number);j.day=Math.round((new Date(a,b-1,c)-today)/864e5);j.md=b+'/'+c});
+const left=j=>!j.d?'額滿為止':j.day<0?'已截止':j.day===0?'今天截止':'剩 '+j.day+' 天';
+let done={};try{done=JSON.parse(localStorage.getItem('job-done'))||{}}catch(e){}
+let sort='fit',only=false,fresh=false;
+$('hotp').innerHTML='筆職缺<br>在 5 天內截止';
+$('hot').textContent=J.filter(j=>j.day>=0&&j.day<=5).length;
+$('strips').innerHTML=[...J].sort((a,b)=>a.day-b.day).map(j=>`<a href="#${j.id}" class="${j.day<=5?'hot':''}"><b>${j.sh||j.u.split('．')[0].replace('（在生醫所上班）','')}</b><span>${j.md}　${left(j)}</span><i style="--w:${Math.max(2,Math.min(100,j.day/30*100))}%"></i></a>`).join('');
+const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const draw=()=>{
+ const f={fit:(a,b)=>a.k-b.k,date:(a,b)=>a.day-b.day||a.k-b.k,pay:(a,b)=>b.p-a.p||a.k-b.k}[sort];
+ const r=J.filter(j=>(!only||!done[j.id])&&(!fresh||j.nw)).sort(f);
+ $('list').innerHTML=r.map(j=>`<article class="job ${done[j.id]?'done':''}" id="${j.id}">
+ <div class="head"><div><span class="tier t${j.t}">${T[j.t]}</span>${j.nw?' <span class="tier nw">新增</span>':''}<h3>${j.n}</h3><p class="unit">${j.u}</p></div>
+ <div><p class="pay num">${j.pay}</p>${j.pn?`<p class="unit">${j.pn}</p>`:''}<p class="dl ${j.day<=5?'hot':''}">${j.d?j.md+' 截止，':''}${left(j)}</p></div></div>
+ <div class="col"><p>${j.w}</p><div><h4>符合的地方</h4>${li(j.y)}</div><div><h4>要留意或確認</h4>${li(j.q)}</div></div>
+ <div class="col"><div class="tip"><h4>自傳怎麼調整</h4><p>${j.tip}</p></div><div><h4>應備文件</h4><p>${j.doc}</p></div>${j.m||j.s?`<div><h4>投遞方式</h4><p>${j.m?`<span style="overflow-wrap:anywhere">${j.m}</span><br>信件主旨：`:''}${j.s}</p></div>`:''}</div>
+ <div class="act">${j.url?`<a href="${j.url}">看原公告</a>`:'<span>依您提供的甄選簡章整理</span>'}<button id="b-${j.id}" data-id="${j.id}" aria-pressed="${!!done[j.id]}">${done[j.id]?'已投遞，取消標記':'標記為已投遞'}</button></div></article>`).join('')||'<p class="none">目前沒有符合篩選的職缺。</p>';
+};
+draw();$('sort').hidden=false;
+$('sort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if('n' in b.dataset){fresh=!fresh;b.setAttribute('aria-pressed',fresh)}
+ else if('f' in b.dataset){only=!only;b.setAttribute('aria-pressed',only)}
+ else{sort=b.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ draw()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const i=b.dataset.id;done[i]?delete done[i]:done[i]=1;
+ try{localStorage.setItem('job-done',JSON.stringify(done))}catch(x){}draw();$('b-'+i)?.focus({preventScroll:true})});
+}
+</script>
+</body>
+</html>
