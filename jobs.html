@@ -57,12 +57,12 @@ textarea{width:100%;min-height:140px;padding:10px;border:1px solid var(--ink);ba
   <div class="tabs" role="tablist"><button id="t-rec" role="tab" aria-selected="true" type="button">推薦</button><button id="t-fav" role="tab" aria-selected="false" type="button">收藏</button><select id="sort" aria-label="排序"><option value="fit">最符合</option><option value="date">快截止</option><option value="pay">薪資高</option><option value="near">離家近</option></select></div>
   <div id="list"></div>
   <div class="more"><button class="big" id="more" type="button" hidden>再看 20 筆</button><button class="big" id="wide" type="button" hidden>也找一般公司</button></div>
-  <footer><p id="upd"></p><p>符合程度由程式依公告文字比對，投遞前請看原公告。距離是行政區之間的直線距離。履歷、條件和收藏只存在這台裝置。</p><p>學校、機關的約聘職缺也可以查<a href="https://web3.dgpa.gov.tw/want03front/AP/WANTF00001.aspx" target="_blank" rel="noopener">事求人</a>。</p></footer>
+  <footer><p id="upd"></p><p>符合程度由程式依公告文字比對，投遞前請看原公告。距離是行政區之間的直線距離。履歷、條件和收藏只存在這台裝置；只有你同意用 AI 讀手寫時，那張照片才會傳到 Cloudflare。</p><p>學校、機關的約聘職缺也可以查<a href="https://web3.dgpa.gov.tw/want03front/AP/WANTF00001.aspx" target="_blank" rel="noopener">事求人</a>。</p></footer>
 </main>
 <main class="w" id="set" hidden>
-  <h2>更新履歷</h2><p class="n">選一種方式放進來，會自動整理出條件。確認後按儲存。</p>
+  <h2>更新履歷</h2><p class="n">選一種方式放進來，會自動整理出條件。確認後按儲存。手寫照片會先問過你，才送去 AI 辨識。</p>
   <div class="src"><label>拍照或截圖<input id="fimg" type="file" accept="image/*"></label><label>上傳 Word<input id="fdoc" type="file" accept=".docx,.txt,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label></div>
-  <p class="msg" id="fmsg" role="status" hidden></p><img id="prev" alt="你上傳的履歷" hidden>
+  <p class="msg" id="fmsg" role="status" hidden></p><button class="big" id="ai" type="button" style="background:var(--red);color:light-dark(#fff,#15181b);border-color:var(--red)" hidden>同意，用 AI 讀手寫</button><img id="prev" alt="你上傳的履歷" hidden>
   <label class="n" for="txt">或直接貼上文字</label>
   <textarea id="txt" placeholder="把履歷或自傳貼在這裡"></textarea>
   <h2>我的條件</h2><p class="n">讀錯的地方可以直接改。</p>
@@ -302,18 +302,23 @@ function form(){$('pdeg').value=E.deg;$('pmaj').value=E.maj;$('pyr').value=E.yr|
 function grab(){Object.assign(E,{deg:+$('pdeg').value,maj:$('pmaj').value.trim(),yr:+$('pyr').value||0,eng:+$('peng').value,drv:+$('pdrv').value})}
 function parsed(from){const t=$('txt').value.trim();if(t.length<8)return;const r=readResume(t);E={...r};form();if(from)fmsg(from)}
 function view(s){$('main').hidden=s;$('set').hidden=!s;$('toset').textContent=s?'回推薦':'履歷設定';scrollTo(0,0)}
-$('toset').onclick=()=>{if(!$('set').hidden)return view(false);E={...P,fd:[...P.fd]};$('txt').value=P.text||'';$('prev').hidden=true;fmsg(P.def?'目前使用預設履歷：統計碩士、26 年大學系辦行政。':'');form();view(true)};
+$('toset').onclick=()=>{if(!$('set').hidden)return view(false);E={...P,fd:[...P.fd]};$('txt').value=P.text||'';$('prev').hidden=true;$('ai').hidden=true;fmsg(P.def?'目前使用預設履歷：統計碩士、26 年大學系辦行政。':'');form();view(true)};
 $('pfd').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;grab();const k=b.dataset.f;E.fd=E.fd.includes(k)?E.fd.filter(x=>x!==k):[...E.fd,k];form()};
 let tm;$('txt').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>parsed('已依文字整理出下面的條件，請確認。'),500)};
 $('fdoc').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('prev').hidden=true;if(/\.doc$/i.test(f.name))return fmsg('這是舊版 .doc，請在 Word 另存成 .docx 再上傳，或直接貼上文字。');
  try{fmsg('正在讀取…');$('txt').value=/\.txt$/i.test(f.name)?await f.text():await readDocx(await f.arrayBuffer());if($('txt').value.trim().length<8)throw 0;parsed('讀好了，已整理出下面的條件，請確認。')}catch(x){fmsg('這個檔案讀不出文字，請改用貼上文字。')}};
 const js=u=>new Promise((a,b)=>{const s=document.createElement('script');s.src=u;s.onload=a;s.onerror=b;document.head.append(s)});
-$('fimg').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const url=URL.createObjectURL(f);$('prev').src=url;$('prev').hidden=false;fmsg('正在辨識照片，第一次大約要 20 到 60 秒…');
- const hand='這張看起來是手寫，自動辨識讀不準。請在手機上長按照片選「轉為文字」（LINE、iPhone 照片、Google 智慧鏡頭都有），複製後貼到下面。';
+/* 手寫：徵得同意後，才把照片送到 Cloudflare AI 辨識 */
+const OCR='https://resume-ocr.brick-ainotbi.workers.dev/',alt='也可以在手機上長按照片選「轉為文字」，複製後貼到下面。';
+function askAI(){fmsg('這張看起來是手寫，要用 AI 辨識。照片會傳到 Cloudflare 處理，只用來辨識，我們不會保存。');$('ai').hidden=false}
+$('ai').onclick=async()=>{$('ai').hidden=true;fmsg('AI 正在讀手寫字，大約 10 到 40 秒…');try{const i=$('prev'),k=Math.min(1.5,1800/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=i.naturalWidth*k;c.height=i.naturalHeight*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+ const b=await new Promise(a=>c.toBlob(a,'image/jpeg',.85));const r=await fetch(OCR,{method:'POST',body:b,headers:{'Content-Type':'image/jpeg'}}),d=await r.json();
+ if(r.status===429)return fmsg('今天的 AI 辨識次數用完了，明天再試。'+alt);if(!d.text)throw 0;$('txt').value=d.text;parsed('AI 讀好了。手寫難免有錯字，請對照照片檢查，特別是姓名、年份和數字。')}catch(x){fmsg('AI 辨識現在沒有成功，請稍後再試。'+alt)}};
+$('fimg').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const url=URL.createObjectURL(f);$('prev').src=url;$('prev').hidden=false;$('ai').hidden=true;fmsg('正在辨識照片，第一次大約要 20 到 60 秒…');
  try{await $('prev').decode();const i=$('prev'),k=Math.min(2,2200/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=i.naturalWidth*k;c.height=i.naturalHeight*k;const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.25)';x.drawImage(i,0,0,c.width,c.height);
   if(!window.Tesseract)await js('https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js');const w=await Tesseract.createWorker('chi_tra',1,{logger:m=>{if(m.status==='recognizing text')fmsg(`正在辨識照片… ${Math.round(m.progress*100)}%`)}});const r=await w.recognize(c);w.terminate();
   const t=r.data.text.replace(/(?<=[\u4e00-\u9fff，。、；：（）])[ \t]+(?=[\u4e00-\u9fff，。、；：（）\d])/g,'').replace(/\n{2,}/g,'\n').trim();
-  if(r.data.confidence<60||t.length<20)return fmsg(hand);$('txt').value=t;parsed('照片讀好了，可能有少數錯字，請檢查文字和下面的條件。')}catch(x){fmsg('照片辨識沒有成功。'+hand.replace('這張看起來是手寫，自動辨識讀不準。',''))}};
+  if(r.data.confidence<70||t.length<20)return askAI(c);$('txt').value=t;parsed('照片讀好了，可能有少數錯字，請檢查文字和下面的條件。')}catch(x){const i=$('prev');if(!i.naturalWidth)return fmsg('這張照片打不開，請改用截圖或 JPG。');const k=Math.min(1,2000/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=i.naturalWidth*k;c.height=i.naturalHeight*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);askAI(c)}};
 $('psave').onclick=async()=>{grab();if(!E.fd.length)return fmsg('請至少點選一項做過或擅長的工作。'),scrollTo(0,0);delete E.def;E.text=$('txt').value.trim();P={...E};const ok=LS.set('jobs.me',P);view(false);tab='rec';open='';shown=20;if(!P.fd.includes('admin')){bot('正在依新履歷尋找工作…');await loadWide()}build();draw();bot(`履歷更新了，依你的條件推薦 ${count(S.conds)} 筆。`+(ok?'':'這個瀏覽器不能儲存，關掉後會恢復預設。'))};
 $('pcancel').onclick=()=>view(false);$('pdef').onclick=()=>{P=DEF;try{localStorage.removeItem('jobs.me')}catch(e){}view(false);build();draw();bot('已用回預設履歷。')};
 /* 事件 */
