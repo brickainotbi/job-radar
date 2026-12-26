@@ -3,7 +3,7 @@
 #   + 政大職涯平台 + 陽明交大、國北教大、北市大徵才公告 → 篩選、標註條件 → jobs-data.json
 # 事求人（web3.dgpa.gov.tw）不接受國外主機連線，GitHub 上抓不到，所以沒有納入。
 # 任何一個來源失敗時，保留上一次該來源還沒截止的職缺，不會讓網頁變空白。
-import html, json, re, socket, time, urllib.parse, urllib.request
+import html, json, re, socket, time, unicodedata, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
@@ -372,19 +372,22 @@ def taipei():
     base = 'https://job.gov.taipei/'
     page = get(base, tries=2, timeout=45).decode('utf-8', 'replace')
     rows = [x for x in table_rows(page) if len(x[0]) >= 6 and iso(x[0][0]) and iso(x[0][5])]
-    DBG['taipei'] = [len(page), len(rows), rows[0][2][:900] if rows else page[:1500], re.findall(r'<a[^>]*(?:Page|page)[^>]*>', page)[:8]]
+    k = page.find('function Show_File_Detail'); DBG['taipei'] = [len(rows), page[k:k + 700], re.findall(r'src="([^"]+\.js[^"]*)"', page)]
+    tpl = re.search(r'function Show_File_Detail\((\w+)\)\s*\{(.*?)\}', page, re.S)
     if not rows: raise RuntimeError('taipei no rows')
     out = []
     for c, links, raw in rows:
-        date, unit, grade, series, title, end = c[:6]
+        date, unit, grade, series, title, end = [unicodedata.normalize('NFKC', x) for x in c[:6]]
+        title = re.sub(r'\(新臺幣[^)]*\)', '', title)
         if series not in ('', '無') or re.search(r'委任|薦任|簡任', grade): continue
-        if re.search(BAD_TITLE, title) or not re.search(GOOD_TITLE, title) or re.search(r'身心障礙|原住民', title): continue
+        if re.search(BAD_TITLE, title) or not re.search(GOOD_TITLE, title) or re.search(r'身心障礙|原住民|訪視|心理|技佐|生活服務|工友', title): continue
         d = iso(end)
         if d < TODAY: continue
+        fid = (re.search(r'Show_File_Detail\((\d+)\)', raw) or ['', ''])[1]
         u = next((urllib.parse.urljoin(base, h) for h in links if not h.lower().startswith(('javascript', '#'))), base)
         n = [int(x.replace(',', '')) for x in re.findall(r'(?<!\d)\d{2},?\d{3}(?!\d)', grade)]; n = [x for x in n if 28000 <= x <= 90000]
         pay = f'{min(n):,}–{max(n):,} 元' if len(n) > 1 and max(n) > min(n) else f'{n[0]:,} 元' if n else '薪資看公告'
-        j = make('g' + format(zhash(unit + title + d), 'x'), '北市府', title, unit, district(unit) or '台北市', d, u, title + '\n' + grade, '約聘僱職缺，工作內容請看原公告。', orgs(unit) or ['gov'])
+        j = make('g' + format(zhash(unit + title + d), 'x'), '北市府', title, unit, district(unit) or ('台北市中正區' if '警察局' in unit else '台北市信義區' if re.search(r'^臺北市政府[^局處]{2,6}[局處]$', unit) else '台北市'), d, u, title + '\n' + grade, f'待遇：{grade}。工作內容請看原公告。' if grade else '工作內容請看原公告。', orgs(unit) or ['gov'])
         j['p'], j['pay'] = (min(n) if n else 0), pay
         j['y'] = ['公告沒有列職系，通常不需要公務人員資格'] + [x for x in j['y'] if '詳見公告' not in x][:3]
         if u == base: j['s'] = ''; j['q'] = ['到網站後用機關名稱找這筆職缺'] + j['q'][:3]
@@ -396,22 +399,23 @@ def npo():
     base, out, seen = 'https://www.npo.org.tw/', [], set()
     for n in range(1, 7):
         page = get(f'{base}fulltimelist.aspx?nowPage={n}&tid=144', tries=2, timeout=45).decode('utf-8', 'replace')
-        items = [(m[1], clean(m[2]), page[m.start():m.end() + 900]) for m in re.finditer(r'<a\b[^>]*href\s*=\s*["\']([^"\']*orgfulltime\.aspx[^"\']*)["\'][^>]*>(.*?)</a>', page, re.S | re.I)]
-        if n == 1:
-            k = page.find('orgfulltime'); DBG['npo'] = [len(page), len(items), page[max(0, k - 500):k + 900]]
+        items = []
+        for c, _, raw in table_rows(page):
+            h = re.search(r'''location\.href\s*=\s*['"]([^'"]*orgfulltime[^'"]+)''', html.unescape(raw))
+            if h and len(c) >= 5: items.append((h[1], c[2], c))
         new = 0
-        for h, t, near in items:
+        for h, t, c in items:
             h = urllib.parse.urljoin(base, html.unescape(h)); k = (re.search(r'serno=(\d+)', h) or ['', ''])[1]
             if not k or k in seen: continue
             seen.add(k); new += 1; t = re.sub(r'〔置頂〕', '', t).strip()
-            if len(t) < 2 or not good(t): continue
+            if len(t) < 2 or not good(t) or not re.search(r'[台臺新]北', c[4]): continue
             try: x = body(get(h, tries=2, timeout=45).decode('utf-8', 'replace'))
             except Exception as e: print('npo detail', k, e); continue
             time.sleep(.4)
             if 'npo_d' not in DBG: DBG['npo_d'] = x[:1800]
-            area = district(section(x, '工作地點|工作地區|地點', 80) or x)
-            if not area or re.search(RESERVED, t + '\n' + x[:3000]): continue
-            unit = (re.search(r'((?:財團法人|社團法人)[\u4e00-\u9fff（）()]{3,24})', x) or ['', '公益團體'])[1]
+            area = district(section(x, '工作地點|工作地區|地點', 80)) or district(c[4]) or '台北市'
+            if re.search(RESERVED, t + '\n' + x[:3000]): continue
+            unit = c[3]
             dl = deadline(x)
             if dl and dl < TODAY: continue
             out.append(make('p' + k, '公益資訊中心', t, unit, area, dl, h, x, org=['npo']))
@@ -425,7 +429,6 @@ def nccu():
     for n in range(0, 400, 20):
         page = get(f'{base}/job_list/{n}' if n else f'{base}/job', tries=2, timeout=45).decode('utf-8', 'replace')
         a = list(re.finditer(r'<a\b[^>]*href\s*=\s*["\'][^"\']*job/view/(\d+)["\'][^>]*>(.*?)</a>', page, re.S | re.I)); new = 0
-        if not n: DBG['nccu'] = [len(page), len(a), page[a[0].start() - 300:a[0].end() + 900] if a else page[:800]]
         for k, m in enumerate(a):
             if m[1] in ids: continue
             ids[m[1]] = clean(m[2] + ' ' + page[m.end():a[k + 1].start() if k + 1 < len(a) else m.end() + 800]); new += 1
@@ -441,17 +444,17 @@ def nccu():
         try: page = get(f'{base}/job/view/{i}', tries=2, timeout=45).decode('utf-8', 'replace')
         except Exception as e: print('nccu detail', i, e); continue
         time.sleep(.3); x = body(page)
-        if 'nccu_d' not in DBG: DBG['nccu_d'] = x[:1800]
         if '已停止招募' in x: continue
         f = lambda k: (re.search(k + r'\s*[：:]\s*([^\n]+)', x) or ['', ''])[1].strip()
         seen, unit = iso(f('刊登日期')), f('任職機構名稱')
         title = clean((re.search(r'<h[12][^>]*>(.*?)</h[12]>', page, re.S | re.I) or ['', ''])[1]) or t.split('\n')[0]
-        if not seen or seen < cut or not unit or not good(title): continue
+        if not seen or seen < cut or not unit or not good(title) or re.search(r'儲備|業務(專員|主管|管理師)|（AE）|\(AE\)|\bMA\b', title): continue
         end = re.search(r'(20\d\d-\d\d-\d\d)\s*截止', x); d = end[1] if end else ''
         area = district(f('工作地點'))
         if not area or (d and d < TODAY): continue
         j = make('c' + i, '政大職涯', title, unit, area, d, f'{base}/job/view/{i}', x, section(x, '工作內容'), orgs(unit) or ['co'])
-        p = salary(f('薪資待遇')); j['p'], j['pay'], j['pn'] = p
+        j['p'], j['pay'], j['pn'] = salary(f('薪資待遇'))
+        if j['p'] >= 90000: j['p'], j['pay'] = 0, '薪資看公告'
         out.append(j)
     return out
 
@@ -462,27 +465,27 @@ def notices(src, unit, area, pages, pat):
     for u in pages:
         page = get(u, tries=2, timeout=45).decode('utf-8', 'replace')
         a = list(re.finditer(r'<a\b([^>]*?href\s*=\s*["\']([^"\']*' + pat + r'[^"\']*)["\'][^>]*)>(.*?)</a>', page, re.S | re.I))
-        if u == base: DBG[src] = [len(page), len(a), page[a[2].start() - 300:a[2].end() + 500] if len(a) > 2 else page[:800]]
         for m in a:
             h = urllib.parse.urljoin(u, html.unescape(m[2]))
             if h in seen: continue
             seen.add(h)
             t = max(clean(m[3]), html.unescape((re.search(r'title\s*=\s*["\']([^"\']+)', m[1]) or ['', ''])[1]), key=len)
             t = re.sub(r'\s+', ' ', t)
-            if not re.search(r'徵|聘|職缺|求才', t) or not good(t): continue
+            if not re.search(r'徵|聘|職缺|求才', t) or not good(t) or re.search(r'實驗室|研究助理|研究所.{0,6}助理|生藥|儀器', t): continue
             near = clean(page[max(0, m.start() - 500):m.end() + 400]); ds = [iso(z) for z in re.findall(r'20\d\d[-/.]\d{1,2}[-/.]\d{1,2}', near)]
             if ds and max(ds) < cut: continue
             try: x = body(get(h, tries=2, timeout=45).decode('utf-8', 'replace'))
             except Exception as e: print(src, 'detail', e); continue
             time.sleep(.4); k = x.find(t[:12]); x = x[k:k + 5000] if k > 0 else x[:5000]
-            if src + '_d' not in DBG: DBG[src + '_d'] = x[:900]
             up = [iso(z) for z in re.findall(r'20\d\d[-/.]\d{1,2}[-/.]\d{1,2}', x)]
             d = deadline(x)
             if (d and d < TODAY) or (not d and up and max(up) < cut) or re.search(RESERVED, t + '\n' + x): continue
             where = section(x, '工作地點|上班地點|服務地點|工作地址', 90)
             ar = district(where) or ('' if re.search(r'新竹|桃園|台南|臺南|高雄|六家|光復校區', where or x) else area)
             if not ar: continue
-            t2 = re.sub(r'^[【\[]?(徵才公告|徵才|公告|徵人啟[示事]|事務[一二]組)[】\]]?\s*[｜|:：]?\s*', '', t)
+            d = d or next((all_dates(z)[-1][2] for z in re.findall(r'即日起[^\n]{0,24}止', x) if all_dates(z)), '')
+            if d and d < TODAY: continue
+            t2 = re.sub(r'^[【\[]?(徵才公告|徵才|公告|徵人啟[示事]|事務[一二]組)[】\]]?\s*[｜|:：]?\s*', '', t); t2 = re.sub(r'^(本校|' + unit + r')\s*(\(單位\))?\s*', '', t2)
             out.append(make('u' + format(zhash(h), 'x'), src, t2, unit, ar, d, h, x, org=['school', 'univ']))
     if not seen: raise RuntimeError(src + ' no links')
     return out
