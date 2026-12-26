@@ -33,6 +33,14 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tree .tq{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;margin:0 0 10px}
+.tree .tb{border-top:1px solid var(--line)}.tree .tb:last-of-type{border-bottom:1px solid var(--line)}
+.tree .tb summary{list-style:none;color:var(--ink);display:flex;justify-content:space-between;align-items:center;padding:14px 2px;font-weight:700;cursor:pointer}
+.tree .tb summary::-webkit-details-marker{display:none}.tree .tb summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .15s;margin-right:6px}.tree .tb[open] summary::after{transform:rotate(45deg)}
+.tree .tb summary em{font-style:normal;color:var(--acc);font-size:13px;margin-left:auto;margin-right:10px}
+.tree .tbody{padding:0 0 12px}.tree h4{margin:10px 0 6px;font-size:13px;color:var(--mute)}
+.tree .tkw{display:flex;flex-wrap:wrap;gap:6px}.tree .tk{font-size:14px}
+.tree .tall{border:1px solid var(--acc);color:var(--acc);background:none;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -70,7 +78,7 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
 .cat{display:grid;gap:2px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;cursor:pointer;min-height:56px}
 .cat small{font-size:12px;color:var(--mute);line-height:1.35}
 .cat[aria-pressed=true]{border-color:var(--acc);background:var(--accs)}.cat[aria-pressed=true] b::before{content:"✓ ";color:var(--acc)}
-.more{margin-top:10px;border:1px dashed var(--line);border-radius:12px;padding:0 12px}.more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:6px;font-weight:700;color:var(--acc)}.more summary::after{content:"＋";margin-left:auto}.more[open] summary::after{content:"－"}.more[open]{padding-bottom:12px}
+.more{margin-top:10px;border:1px dashed var(--line);border-radius:12px;padding:0 12px}.more>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:6px;font-weight:700;color:var(--acc)}.more>summary::after{content:"＋";margin-left:auto}.more[open]>summary::after{content:"－"}.more[open]{padding-bottom:12px}
 .strict{display:grid;gap:6px;margin-top:12px;font-size:14px}.strict label{display:flex;gap:8px;align-items:center}.strict input{width:20px;height:20px;accent-color:var(--acc)}
 .others{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .go{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:8px}
@@ -313,9 +321,12 @@ const wan=n=>(Math.round(n/1000)/10)+'萬';
 const CITIES=['台北市','新北市','新竹市','新竹縣'];
 const ORDER={'台北市':'大安 內湖 士林 文山 北投 中山 信義 松山 中正 萬華 大同 南港'.split(' ').map(x=>x+'區'),'新北市':'板橋 三重 中和 永和 新莊 新店 土城 蘆洲 汐止 樹林 淡水 三峽 林口 鶯歌 五股 泰山 瑞芳 八里 深坑 三芝 萬里 金山 貢寮 石門 雙溪 石碇 坪林 烏來 平溪'.split(' ').map(x=>x+'區'),'新竹市':['東區','北區','香山區'],'新竹縣':['竹北市','竹東鎮','湖口鄉','新豐鄉','新埔鎮','關西鎮','芎林鄉','寶山鄉','橫山鄉','北埔鄉','峨眉鄉','尖石鄉','五峰鄉']};
 const CATS=[['admin','行政人員／行政助理','行政',['行政']],['data','資料輸入／建檔','資料、Key in、建檔',['資料','輸入','建檔','KEY','Key','key','登打']],['doc','文書／檔案管理','文書、文件、檔案',['文書','檔案','文件','公文']],['ga','總務／庶務','總務、庶務、事務',['總務','庶務','事務']],['front','櫃台／總機／接待','櫃檯、總機、接待',['櫃台','櫃檯','總機','接待']],['sec','秘書／主管特助','秘書、特助、執行助理',['秘書','祕書','特助','執行助理','主管助理']],['sales','業務助理／內勤','業助、內勤、客服行政',['業務助理','業助','內勤','客服行政']],['acc','會計／財務助理','會計、出納、財務',['會計','出納','財務','帳務']],['hr','人事／人資助理','人資、人事',['人資','人事','招募']],['buy','採購助理','採購、進出貨',['採購']],['legal','法務助理','法務、律師事務所',['法務','律師']],['cs','客服人員','客服、電話客服',['客服']],['wh','倉管／物流助理','倉管、物流、出貨',['倉管','倉儲','物流']],['qc','品管／品保助理','品管、品保、檢驗',['品管','品保','檢驗']],['station','駐點／派駐／公部門','約用、駐點、機關',['駐點','派駐','約用','機關','法院','公所']]];
-const CATS104=[["j_any", "不拘（全部職類）", "所有職務類別", []], ["j_mgmt", "經營／人資類", "經理、主管、店長、人資", ["經理", "主管", "店長", "儲備幹部", "幹部", "人資", "人力資源", "招募", "HR", "管理師"]], ["j_admin", "行政／總務／法務類", "行政、總務、法務、秘書", ["行政", "總務", "法務", "秘書", "祕書", "文書", "櫃台", "櫃檯", "總機", "助理", "庶務", "事務員"]], ["j_fin", "財會／金融專業類", "會計、出納、財務、金融", ["會計", "出納", "財務", "稽核", "金融", "理專", "保險", "銀行", "帳務", "證券", "記帳"]], ["j_mkt", "行銷／企劃／專案管理類", "行銷、企劃、專案、PM", ["行銷", "企劃", "專案", "PM", "品牌", "社群", "廣告", "公關", "活動"]], ["j_sales", "客服／門市／業務／貿易類", "客服、門市、業務、國貿", ["客服", "門市", "業務", "銷售", "店員", "國貿", "貿易", "電銷", "櫃員", "收銀"]], ["j_food", "餐飲／旅遊／美容美髮類", "餐飲、旅遊、飯店、美容", ["餐", "廚", "咖啡", "吧檯", "服務員", "外場", "內場", "烘焙", "麵包", "旅遊", "導遊", "領隊", "旅行", "飯店", "旅館", "房務", "美容", "美髮", "美甲", "按摩", "芳療"]], ["j_it", "資訊軟體系統類", "工程師、軟體、網管、MIS", ["軟體", "程式", "資訊", "網管", "系統", "前端", "後端", "MIS", "IT", "資料庫", "韌體", "網路工程"]], ["j_rd", "研發相關類", "研發、研究、實驗", ["研發", "研究", "R&D", "實驗"]], ["j_mfg", "生產製造／品管／環衛類", "作業員、品管、環安、清潔", ["生產", "製造", "作業員", "品管", "品保", "環安", "工安", "清潔", "技術員", "包裝", "製程"]], ["j_op", "操作／技術／維修類", "維修、技師、水電、機電", ["維修", "技師", "技工", "水電", "機電", "保養", "操作員", "冷氣", "電工", "焊"]], ["j_log", "資材／物流／運輸類", "物流、倉管、司機、採購", ["物流", "倉管", "倉儲", "司機", "駕駛", "送貨", "運輸", "理貨", "揀貨", "採購", "配送", "快遞"]], ["j_build", "營建／製圖類", "工地、監工、土木、製圖", ["營建", "工地", "監工", "土木", "建築", "製圖", "繪圖", "CAD", "營造", "室內設計"]], ["j_art", "傳播藝術／設計類", "設計、美編、攝影、剪輯", ["設計", "美編", "攝影", "剪輯", "動畫", "視覺", "UI", "美術"]], ["j_media", "文字／傳媒工作類", "編輯、記者、文案、翻譯", ["編輯", "記者", "文案", "撰稿", "翻譯", "主播", "出版", "口譯"]], ["j_med", "醫療／保健服務類", "護理、藥師、照服、診所", ["護理", "護士", "醫師", "藥師", "藥局", "醫院", "診所", "照服", "照顧服務", "復健", "長照", "牙助", "醫檢", "放射"]], ["j_edu", "學術／教育／輔導類", "老師、講師、教保、課輔", ["教師", "老師", "講師", "助教", "教保", "補習", "輔導", "課輔", "幼兒園", "教育"]], ["j_guard", "軍警消／保全類", "保全、警衛、物業、總幹事", ["保全", "警衛", "管理員", "總幹事", "消防", "物業"]], ["j_other", "其他職類", "不屬於以上類別的職缺", []]];
-const J_KW=CATS104.flatMap(x=>x[3]);
-CATS.push(...CATS104);
+const TREE104=[["經營／人資類", [["經營管理主管", ["總經理", "副總經理", "廠長", "執行長", "營運長", "特別助理", "店長／賣場管理人員", "儲備幹部", "門市／店長／賣場主管", "經營管理主管"]], ["人力資源類人員", ["人力資源主管", "人力資源人員", "人力資源助理", "教育訓練人員", "招募人員", "薪資福利人員", "人力派遣人員", "獵人頭顧問"]]]], ["行政／總務／法務類", [["行政類人員", ["行政主管", "行政人員", "行政助理", "總機人員", "櫃檯接待人員", "秘書", "主管特別助理", "資料輸入人員", "文書處理人員", "圖書資料管理人員", "專案助理"]], ["總務類人員", ["總務主管", "總務人員", "總務助理", "物業管理人員", "社區管理員"]], ["法務／智財類人員", ["法務主管", "法務人員", "法務助理", "律師", "專利工程師", "智慧財產人員", "法律事務助理", "代書／地政士"]]]], ["財會／金融專業類", [["財務會計類人員", ["財務主管", "財務會計助理", "會計師", "會計人員", "會計助理", "出納人員", "成本會計", "稽核人員", "財務分析人員", "記帳人員", "稅務人員"]], ["金融專業人員", ["銀行櫃員", "理財專員", "授信／徵信人員", "外匯人員", "放款人員", "催收人員", "證券營業員", "投資研究員", "基金經理人", "精算人員", "保險業務", "保險理賠人員", "核保人員", "金融交易員", "風險管理人員"]]]], ["行銷／企劃／專案管理類", [["行銷類人員", ["行銷主管", "行銷企劃人員", "數位行銷人員", "社群行銷", "品牌行銷人員", "廣告企劃", "公關人員", "市場調查／分析人員", "電子商務人員", "網路行銷"]], ["產品企劃類人員", ["產品企劃主管", "產品企劃人員", "產品經理", "商品企劃", "採購企劃"]], ["專案管理類人員", ["專案管理主管", "專案經理", "專案助理", "活動企劃人員", "展覽企劃人員"]]]], ["客服／門市／業務／貿易類", [["客戶服務類人員", ["客服主管", "客服人員", "電話客服", "線上客服", "客戶服務助理", "售後服務人員"]], ["門市營業類人員", ["門市人員", "門市店長", "收銀人員", "專櫃人員", "展場銷售人員", "餐廳主管"]], ["業務銷售類人員", ["業務主管", "業務人員", "業務助理", "業務代表", "電話行銷人員", "房仲業務", "汽車銷售人員", "電信門市業務", "通路業務", "國外業務人員", "國內業務人員", "醫藥業務代表"]], ["貿易類人員", ["國貿人員", "國貿助理", "船務人員", "報關人員", "押匯人員", "進出口人員", "採購人員", "採購助理"]]]], ["餐飲／旅遊／美容美髮類", [["餐飲類人員", ["餐飲服務人員", "外場服務人員", "內場人員", "廚師", "中餐廚師", "西餐廚師", "日式廚師", "廚房助手", "麵包師", "烘焙助理", "飲料調製", "咖啡師", "吧檯人員", "洗碗人員", "餐飲主管"]], ["旅遊休閒類人員", ["旅遊業務", "領隊", "導遊", "票務人員", "旅館櫃檯", "飯店櫃檯", "房務人員", "訂房人員", "遊樂園工作人員", "休閒活動指導員"]], ["美容美髮類人員", ["美髮設計師", "美髮助理", "美容師", "美甲師", "美睫師", "按摩師", "芳療師", "造型師", "寵物美容"]]]], ["資訊軟體系統類", [["軟體／工程類人員", ["軟體工程師", "前端工程師", "後端工程師", "全端工程師", "Android工程師", "iOS工程師", "韌體工程師", "遊戲程式設計師", "演算法工程師", "AI工程師", "軟體測試人員", "網站程式設計師"]], ["MIS／網管類人員", ["MIS程式設計師", "網路管理工程師", "系統工程師", "資料庫管理人員", "資訊安全工程師", "雲端工程師", "資訊助理人員", "電腦系統分析師", "技術支援工程師"]], ["資料分析類人員", ["數據分析師", "資料科學家", "資料工程師", "BI工程師"]]]], ["研發相關類", [["研發類人員", ["研發主管", "研發工程師", "研發助理", "生技研發", "化工研發", "材料研發", "食品研發", "產品研發", "實驗室人員", "研究助理"]]]], ["生產製造／品管／環衛類", [["生產管理類人員", ["生產管理主管", "生產管理人員", "物料管理人員", "生產技術員", "作業員", "包裝人員", "製程工程師", "生產線組長"]], ["品管／檢驗類人員", ["品管主管", "品管人員", "品保人員", "品管助理", "檢驗人員", "QA工程師", "QC人員"]], ["環境衛生類人員", ["工安人員", "環安衛人員", "環保工程師", "清潔人員", "廢棄物處理人員"]]]], ["操作／技術／維修類", [["操作類人員", ["機台操作員", "CNC操作", "堆高機操作員", "印刷操作", "包裝機操作"]], ["技術類人員", ["技術員", "電機技術員", "電子技術員", "焊接技術員", "鈑金技術員", "水電工", "冷凍空調技術員", "木工"]], ["維修類人員", ["維修技術員", "機械維修", "汽車維修技師", "機車維修", "設備維修", "家電維修", "電梯維修"]]]], ["資材／物流／運輸類", [["倉儲物流類人員", ["倉管人員", "物流人員", "理貨人員", "揀貨人員", "配送人員", "倉儲主管", "物管人員"]], ["運輸交通類人員", ["司機", "駕駛", "大貨車司機", "送貨員", "外送員", "計程車司機", "遊覽車司機", "快遞人員", "航空地勤", "空服員"]]]], ["營建／製圖類", [["營建規劃類人員", ["建築師", "建築設計", "工地主任", "監工", "土木工程師", "結構工程師", "營建工程人員", "估算人員", "工務人員"]], ["製圖類人員", ["CAD製圖人員", "繪圖人員", "室內設計師", "景觀設計師", "測量人員"]]]], ["傳播藝術／設計類", [["設計類人員", ["平面設計", "美術設計", "視覺設計", "UI設計師", "UX設計師", "網頁設計", "包裝設計", "產品設計", "服裝設計", "動畫設計", "3D設計", "插畫家", "美編"]], ["傳播藝術類人員", ["攝影師", "攝影助理", "影片剪輯", "後製人員", "導演", "演員", "配音員", "音樂創作", "燈光音響", "舞台技術"]]]], ["文字／傳媒工作類", [["文字工作類人員", ["文字編輯", "文案企劃", "撰稿人員", "翻譯", "口譯", "校對"]], ["傳媒工作類人員", ["記者", "採訪人員", "主播", "節目企劃", "出版編輯", "廣播人員", "直播主"]]]], ["醫療／保健服務類", [["醫療專業類人員", ["醫師", "牙醫師", "中醫師", "藥師", "護理師", "專科護理師", "醫事檢驗師", "醫事放射師", "物理治療師", "職能治療師", "呼吸治療師", "營養師", "心理師", "獸醫師"]], ["醫療／保健服務人員", ["護佐", "照顧服務員", "居家照顧服務員", "牙醫助理", "診所助理", "醫院行政", "藥局助理", "批價掛號人員", "長照人員", "健身教練"]]]], ["學術／教育／輔導類", [["學術研究類人員", ["研究人員", "大學教授", "研究助理"]], ["教育輔導類人員", ["教師", "代課老師", "幼教老師", "教保員", "課輔老師", "補習班老師", "英文老師", "安親班老師", "才藝老師", "社工", "輔導人員", "教育行政人員", "補習班導師"]]]], ["軍警消／保全類", [["軍警消防類人員", ["軍人", "警察", "消防人員", "海巡人員"]], ["保全警衛類人員", ["保全人員", "警衛", "大樓管理員", "駐衛警", "保全主管", "物業管理員"]]]], ["其他職類", [["農林漁牧類人員", ["農業技術人員", "園藝人員", "畜牧人員", "漁業人員"]], ["其他類人員", ["志工", "宗教人員", "其他"]]]]];
+const J_OLD=['j_mgmt','j_admin','j_fin','j_mkt','j_sales','j_food','j_it','j_rd','j_mfg','j_op','j_log','j_build','j_art','j_media','j_med','j_edu','j_guard','j_other'];
+const KID={},KBIG={};TREE104.forEach(([a,ms],ai)=>ms.forEach(([m,xs],mi)=>xs.forEach((x,xi)=>{const id=`k${ai}_${mi}_${xi}`;KBIG[id]=ai;
+  const kw=[...new Set(x.split('／').map(t=>t.replace(/(人員|類)$/,'')).filter(t=>t.length>=2))];CATS.push([id,x,m,kw]);(KID[ai]=KID[ai]||[]).push(id)})));
+CATS.push(['j_any','不拘（全部職類）','所有職務類別',[]]);
+const ADMIN_BIG=1;let treeOpen=new Set(),treeQ='';
 const PRESET=[];const BASIC=['admin','doc','ga','station'];const SRCS=['就業通','104','1111','518','yes123','Indeed','官網'];
 const DEF={v:3,cats:['admin','doc','ga','station'],src:SRCS.slice(),days:365,strictShift:false,strictExp:false,keywords:[],regions:{'台北市':['*'],'新北市':['*']},salMin:33000,salMax:35000,tolerance:2000,jobType:'全職',shift:'日班',holiday:'週休二日',expYears:2,manage:'不需負擔',travel:'無需出差',start:'一個月內',exclude:['工讀','兼職','時薪','美編'],months:12};
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -323,7 +334,7 @@ function norm(o){o=o&&typeof o==='object'?o:{};const s=clone(DEF);
   const arr=a=>Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()).slice(0,40):null;
   const n=(v,d,lo=0,hi=1e7)=>Number.isFinite(+v)&&v!==''&&v!==null?Math.min(hi,Math.max(lo,+v)):d;
   s.keywords=arr(o.keywords)||s.keywords;if(!o.v||o.v<3)s.keywords=s.keywords.filter(k=>!['行政','資料','文書','內勤','助理','駐點','總務','檔案','資料輸入','庶務'].includes(k));
-  const ca=arr(o.cats);if(ca)s.cats=ca.filter(c=>CATS.some(x=>x[0]===c));const sr=arr(o.src);if(sr&&sr.length)s.src=sr.filter(x=>SRCS.includes(x));
+  const ca=arr(o.cats);if(ca)s.cats=[...new Set(ca.flatMap(c=>{const k=J_OLD.indexOf(c);return k>=0?KID[k]:[c]}))].filter(c=>CATS.some(x=>x[0]===c));const sr=arr(o.src);if(sr&&sr.length)s.src=sr.filter(x=>SRCS.includes(x));
   s.days=n(o.days,o.months?Math.min(365,o.months*30):s.days,1,365);s.strictShift=!!o.strictShift;s.strictExp=!!o.strictExp;s.exclude=arr(o.exclude)||s.exclude;
   if(o.regions&&typeof o.regions==='object'){const r={};for(const c of CITIES){const a=arr(o.regions[c]);if(a&&a.length)r[c]=a}s.regions=r}
   else if(Array.isArray(o.locations)){const r={};for(const c of CITIES)if(o.locations.some(l=>String(l).includes(c)))r[c]=['*'];if(Object.keys(r).length)s.regions=r}
@@ -366,8 +377,7 @@ const text=j=>[j.title,j.company,j.note,(j.tags||[]).join(' ')].join(' ');
 function match(j){const t=text(j),p=parseArea(j.area),r=S.regions[p.c];
   if(!r)return false;if(p.d&&!r.includes('*')&&!r.includes(p.d))return false;
   if(!S.cats.includes('j_any')){const kws=[...S.cats.flatMap(c=>(CATS.find(x=>x[0]===c)||[0,0,0,[]])[3]),...S.keywords];
-    const other=S.cats.includes('j_other')&&!J_KW.some(k=>j.title&&String(j.title).includes(k));
-    if((kws.length||S.cats.includes('j_other'))&&!other&&!kws.some(k=>t.includes(k)))return false}
+    if(kws.length&&!kws.some(k=>t.includes(k)))return false}
   if(S.src.length&&S.src.length<SRCS.length&&!S.src.includes(String(j.source)))return false;
   if(S.strictShift&&!/日班/.test(t))return false;
   if(S.strictExp){const e=t.match(/(\d+)\s*年以上/);if(e&&+e[1]>S.expYears)return false}
@@ -443,7 +453,15 @@ function renderList(){renderHead();if($('#results').hidden)return;
 function drawSetup(){
   const cb=([id,n,h])=>`<button type="button" class="cat" data-cat="${id}" aria-pressed="${S.cats.includes(id)}"><b>${n}</b><small>${h}</small></button>`;
   $('#cats').innerHTML=BASIC.map(id=>CATS.find(x=>x[0]===id)).map(cb).join('');
-  $('#cats2').innerHTML='<p class="h" style="grid-column:1/-1;margin:4px 0 0"><b>行政相關細項</b></p>'+CATS.filter(x=>!BASIC.includes(x[0])&&!x[0].startsWith('j_')).map(cb).join('')+'<p class="h" style="grid-column:1/-1;margin:14px 0 0"><b>所有職務大類</b>（分類參考 104 人力銀行）</p>'+CATS104.map(cb).join('');
+  const chip=id=>{const x=CATS.find(c=>c[0]===id);return `<button type="button" class="chip tk" data-cat="${id}" aria-pressed="${S.cats.includes(id)}">${esc(x[1])}</button>`};
+  $('#cats2').innerHTML='<p class="h" style="grid-column:1/-1;margin:4px 0 0"><b>行政相關細項</b></p>'+CATS.filter(x=>!BASIC.includes(x[0])&&!/^[jk]/.test(x[0])).map(cb).join('')
+   +`<div class="tree" style="grid-column:1/-1"><p class="h" style="margin:14px 0 6px"><b>所有職務類別</b>（分類參考 104 人力銀行，可複選）</p>
+   <input class="tq" id="treeQ" type="search" placeholder="搜尋職務類別，例如：會計、司機、設計" value="${esc(treeQ)}">
+   <div class="tkw">${chip('j_any')}</div>`
+   +TREE104.map(([a,ms],ai)=>{const ids=KID[ai],n=ids.filter(id=>S.cats.includes(id)).length;
+     const mm=ms.map(([m,xs],mi)=>{return `<div class="tm"><h4>${esc(m)}</h4><div class="tkw">${xs.map((x,xi)=>chip(`k${ai}_${mi}_${xi}`)).join('')}</div></div>`}).join('');
+     return `<details class="tb" data-big="${ai}" ${treeOpen.has(ai)?'open':''}><summary><span>${esc(a)}</span>${n?`<em>已選 ${n}</em>`:''}</summary><div class="tbody"><button type="button" class="tall" data-all="${ai}">${n===ids.length?'取消全選':'全選此類'}</button>${mm}</div></details>`}).join('')
+   +'<p class="h" id="treeNone" hidden>找不到符合的類別，可改用下方「其他關鍵字」。</p></div>';applyTreeQ();
   const na=S.cats.filter(c=>!BASIC.includes(c)).length;$('#moreSum').textContent='更多職務類別'+(na?`（已選 ${na} 項）`:'');
   $('#kw').innerHTML=S.keywords.map((k,i)=>`<span class="chip" aria-pressed="false">${esc(k)}<button type="button" class="x" data-kwx="${i}" aria-label="刪除 ${esc(k)}">✕</button></span>`).join('')||'<span class="q" style="font-size:13px">（無）</span>';
   $('#srcSel').innerHTML=SRCS.map(x=>`<button type="button" class="chip" data-src="${x}" aria-pressed="${S.src.includes(x)}">${x}</button>`).join('');
@@ -453,7 +471,15 @@ function drawSetup(){
   $('#salMin').value=S.salMin;$('#salMax').value=S.salMax;$('#tol').value=S.tolerance;$('#expYears').value=String([0,1,2,3,5,10].reduce((a,b)=>S.expYears>=b?b:a,0));
   for(const k of ['jobType','shift','holiday'])$('#'+k).value=S[k];
   $('#regSum').textContent=regionText()}
-$('#setup').addEventListener('click',e=>{let b=e.target.closest('[data-cat]');if(b){const k=b.dataset.cat,i=S.cats.indexOf(k);i<0?S.cats.push(k):S.cats.splice(i,1);drawSetup();return}
+$('#setup').addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.tb')&&!treeQ.trim()){const k=+d.dataset.big;d.open?treeOpen.add(k):treeOpen.delete(k)}},true);
+function applyTreeQ(){const q=treeQ.trim();let any=false;
+  document.querySelectorAll('#cats2 .tb').forEach(d=>{const big=d.querySelector('summary span').textContent;let n=0;
+    d.querySelectorAll('.tm').forEach(m=>{const mid=m.querySelector('h4').textContent;let k=0;m.querySelectorAll('.tk').forEach(c=>{const v=!q||c.textContent.includes(q)||mid.includes(q)||big.includes(q);c.hidden=!v;if(v)k++});m.hidden=!k;n+=k});
+    d.hidden=!n;if(n)any=true;if(q)d.open=!!n;else d.open=treeOpen.has(+d.dataset.big)});
+  const no=$('#treeNone');if(no)no.hidden=!q||any}
+$('#setup').addEventListener('input',e=>{if(e.target.id==='treeQ'){treeQ=e.target.value;applyTreeQ()}});
+$('#setup').addEventListener('click',e=>{const al=e.target.closest('[data-all]');if(al){const ids=KID[+al.dataset.all],on=ids.every(id=>S.cats.includes(id));S.cats=on?S.cats.filter(c=>!ids.includes(c)):[...new Set([...S.cats,...ids])];treeOpen.add(+al.dataset.all);drawSetup();return}
+ let b=e.target.closest('[data-cat]');if(b){const k=b.dataset.cat,i=S.cats.indexOf(k);i<0?S.cats.push(k):S.cats.splice(i,1);drawSetup();return}
   b=e.target.closest('[data-kwx]');if(b){S.keywords.splice(+b.dataset.kwx,1);drawSetup();return}
   b=e.target.closest('[data-src]');if(b){const k=b.dataset.src,i=S.src.indexOf(k);i<0?S.src.push(k):S.src.splice(i,1);if(!S.src.length)S.src=SRCS.slice();drawSetup();return}
   b=e.target.closest('[data-sq]');if(b){const [a,c]=b.dataset.sq.split(',').map(Number);S.salMin=a;S.salMax=c;drawSetup()}});
@@ -602,7 +628,7 @@ Promise.allSettled([getJ('feed.json'),getJ('extra.json')]).then(([f,e])=>{
   others=dedupe([...ex,...snap.filter(j=>j.source!=='就業通')]);
   setJobs(dedupe([...snap,...ex]),d.updatedAt||null);goLive();
 });
-const wantAll=()=>S.cats.some(c=>c.startsWith('j_')&&c!=='j_admin');let liveAll=null,liveRun=0;
+const wantAll=()=>S.cats.some(c=>c==='j_any'||(c in KBIG&&KBIG[c]!==ADMIN_BIG));let liveAll=null,liveRun=0;
 function goLive(){
   if(!/^https:/.test(LIVE)){return}
   const all=wantAll(),run=++liveRun;liveAll=all;
