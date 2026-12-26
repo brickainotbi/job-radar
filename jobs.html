@@ -31,6 +31,9 @@ header button{min-height:34px;padding:0 12px;border:1px solid #6b757d;background
 .sb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 14px 16px}.sb h3{font-size:15px;padding:13px 0 6px}.sb h3 span{font-weight:400;font-size:13px;color:var(--soft);padding-left:8px}
 .op{display:flex;flex-wrap:wrap;gap:6px}.op button{min-height:44px;padding:0 12px 0 10px;border:1px solid var(--line);background:var(--bg);font-size:14.5px;display:flex;align-items:center;gap:7px}.op .o1{border-radius:22px}.op i{width:16px;height:16px;flex:none;border:1.5px solid var(--soft);font:700 12px/13px sans-serif;text-align:center}.op .o1 i{border-radius:50%}
 .op [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.op [aria-pressed=true] i{border-color:var(--bg)}.op [aria-pressed=true] i::before{content:"✓"}
+.op .x[aria-pressed=true]{background:var(--bg);color:var(--red);border-color:var(--red);text-decoration:line-through}.op .x i{border-color:var(--red)!important}.op .x[aria-pressed=true] i::before{content:"×"}
+.sg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);margin-bottom:8px}.sg button{min-height:42px;border:0;background:transparent;font-weight:700}.sg [aria-pressed=true]{background:var(--ink);color:var(--bg)}.sg [data-v="om:noorg"][aria-pressed=true]{background:var(--red);color:light-dark(#fff,#15181b)}
+.un{display:flex;margin-top:8px}.un input{flex:1;min-height:44px;border:1px solid var(--ink);border-right:0;background:var(--bg);padding:0 10px;font-size:16px;border-radius:0}.un button{min-height:44px;padding:0 16px;border:0;background:var(--ink);color:var(--bg);font-weight:700}
 .sf{flex:none;display:flex;gap:8px;padding:10px 14px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}.sf button{min-height:48px}#sho{flex:1;border:0;background:var(--red);color:light-dark(#fff,#15181b);font-size:16px;font-weight:700}#sho:disabled{background:var(--fill);color:var(--soft)}
 .home{display:flex;gap:6px;align-items:center;font-size:14px;padding-top:8px}.home select{flex:1;min-height:40px;font-size:16px;background:var(--bg);border:1px solid var(--ink)}.home button{min-height:40px;padding:0 14px;border:0;background:var(--ink);color:var(--bg)}
 .tabs{display:flex;align-items:center;border-bottom:2px solid var(--ink)}
@@ -120,7 +123,7 @@ const FIELD=[
  ['legal','法務',/法務|法律|律師|合約/],['log','倉管物流',/倉管|倉儲|物流|理貨|司機|送貨/],['food','餐飲',/餐飲|廚|烘焙|咖啡|外場|內場/],['proc','採購',/採購|請購/],
  ['trans','語言翻譯',/翻譯|口譯|編譯/],['lib','圖書',/圖書|編目|館員/],['media','影音編輯',/影音|剪輯|攝影|編輯|記者/],['eng','工程技術',/機械|電機|土木|建築|水電|機電|技術員|製造/]];
 const FK=Object.fromEntries(FIELD.map(x=>[x[0],x[1]]));
-const ORG=[['sinica',/中研院|中央研究院/,'中研院'],['univ',/大學|大專/,'大學'],['school',/學校|國小|國中|高中|小學|中學|校園/,'學校'],['hosp',/醫院|診所/,'醫院'],['npo',/基金會|協會|學會|社福|ngo|npo/i,'基金會協會'],['gov',/公家|政府|機關|公部門|區公所|公所/,'政府機關']];
+const ORG=[['sinica',/中研院|中央研究院/,'中研院'],['univ',/大學|大專/,'大學'],['school',/學校|國小|國中|高中|小學|中學|校園/,'學校'],['hosp',/醫院|診所/,'醫院'],['npo',/基金會|協會|學會|社福|ngo|npo/i,'基金會協會'],['gov',/公家|政府|機關|公部門|區公所|公所/,'政府機關'],['kid',/幼兒園|幼稚園|托嬰/,'幼兒園托嬰'],['cram',/補習班/,'補習班'],['inst',/研究機構|智庫/,'研究機構'],['fin',/銀行業?$|銀行保險|保險公司|證券|金融業/,'銀行保險'],['law',/事務所$/,'會計法律事務所'],['cult',/出版社|文化業|博物館|美術館/,'出版文化'],['tech',/科技公司|科技業|電子業/,'科技業'],['shop',/餐飲業|飯店|百貨|零售/,'零售餐飲飯店'],['svc',/保全|物業/,'保全清潔物業'],['hr',/派遣|人力公司/,'人力派遣'],['co',/其他公司/,'其他公司']];
 const NEG=/不要|不想|不用|不會|不能|不敢|不喜歡|不擅長|不太|不行|不好|不熟|不懂|不碰|不做|不接受|不考慮|別|沒有|沒辦法|沒駕照|排除|討厭|怕|少一?點|少碰|太多|拿掉|去掉|避開|很差|很爛|很弱|太難|太遠|受不了|除了|以外/;
 const REL=/沒關係|都可以|也可以|也行|都行|無所謂|不介意|不限|隨便|不重要|不管|不用管|可以接受|沒差|取消|放寬|還可以|還行|不錯|沒問題/;
 const cn=s=>{const D={零:0,一:1,二:2,兩:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9};return s.replace(/([一二兩三四五六七八九])萬([一二三四五六七八九])?/g,(m,a,b)=>D[a]*10000+(b?D[b]*1000:0)+'元')};
@@ -169,6 +172,9 @@ function parse(text,ctx){
   if(/週休二日|周休二日|正常上下班|準時下班|朝九晚五|固定休|見紅就休/.test(c)&&!neg){out.push({op:'set',id:'shift',f:'shift',max:0},...(/準時|正常/.test(c)?[{op:'set',id:'ot',f:'ot',max:0}]:[]));hit=true}
   if(/輕鬆|不要太累|太累|簡單一?點|單純/.test(c)){out.push({op:'set',id:'shift',f:'shift',max:0},{op:'set',id:'heavy',f:'heavy',max:0},{op:'set',id:'trip',f:'trip',max:0});hit=true;continue}
   if(/約聘|約僱/.test(c)&&neg){out.push({op:'set',id:'short',f:'short',max:0,note:'這類職缺大多是約聘，所以我只拿掉短期和職務代理'});hit=true}
+  /* 指名某個單位，例如「不要伊甸基金會」 */
+  {const u=c.replace(new RegExp(NEG.source,'g'),'').replace(/^(請|幫我|麻煩|我|想要|想找|想去|想|要|找|去|只要|只看|只想|只|看|希望|在|到|是|有|做|的|看到)+/,'').trim(),m=u.match(/^([\u4e00-\u9fff]{2,16}?)(大學|基金會|協會|學會|醫院|國小|國中|高中|銀行|公所|事務所|公司)$/);
+   if(!rel&&m&&!/^(公立|私立|國立|市立|社福|大型|小型|一般|其他|私人|民間|科技|人力|保險|會計|律師|派遣|物業|保全|外商|傳統)+$/.test(m[1])&&!/[和跟或、]/.test(m[1])){out.push({op:'kw',v:u,neg});continue}}
   /* 工作類別：說「想做、想找、…類」時，用職類找 */
   if(!neg&&!rel&&!hit){const L=FIELD.filter(x=>x[2].test(c)&&!(x[0]==='admin'&&/研究助理/.test(c))).map(x=>x[0]);if(L.length&&!/(很|還|都|也)?會(?!計)|擅長|拿手/.test(c)){out.push({op:'set',id:'fd',list:L,add:/也|還|或/.test(c)||out.some(o=>o.id==='fd')});continue}}
   /* 工作內容 */
@@ -217,7 +223,8 @@ if(typeof module!=='undefined')Object.assign(module.exports,{readResume,readDocx
 <script>
 {
 const RAW='https://raw.githubusercontent.com/brickainotbi/job-radar/main/jobs-data.json',WK='https://job-radar.brick-ainotbi.workers.dev';
-const ON={sinica:'中研院',univ:'大學',school:'學校',hosp:'醫院',npo:'基金會協會',gov:'政府機關'},G=['','很符合','符合','可以看看'];
+const KIND=[['sinica','中研院',/中研院|中央研究院/],['univ','大學',/大學(?!.*醫院)|學院$|科大/],['k12','中小學',/國小|國中|高中|高職|高商|高工|中學|小學|(?<!大)學校/],['kid','幼兒園托嬰',/幼兒園|幼稚園|托嬰/],['cram','補習班',/補習班|補教/],['inst','研究機構',/^(?!中央|.*中研院).*(研究院|研究所|發展中心|策進會)/],['npo','基金會協會',/基金會|協會|學會|公會|社團法人/],['gov','政府機關',/^(?!.*(公司|中研院|財團|醫院|研究院|大學|事務所)).*((公所|政府|議會|委員會|分局|[署局處])$|^(勞動|交通|教育|衛生福利|經濟|文化|內政)部)/],['hosp','醫院診所',/醫院|診所/],['fin','銀行保險',/銀行|保險|證券|金控|人壽|產險|投信|期貨/],['law','會計法律事務所',/事務所/],['cult','出版文化',/出版|書局|書店|文化|美術館|博物館|圖書|藝術|傳播|廣播|電視|雜誌/],['tech','科技業',/科技|資訊|電子|軟體|電腦|半導體|光電|數位|網路/],['shop','零售餐飲飯店',/餐飲|食品|飯店|酒店|餐廳|小吃|百貨|超商|餐旅|全聯|家具|商貿/],['svc','保全清潔物業',/保全|清潔|物業|公寓大廈/],['hr','人力派遣',/人力|派遣|勞動合作社|勞務/]];
+const ON={...Object.fromEntries(KIND.map(x=>[x[0],x[1]])),school:'學校',co:'其他公司'},G=['','很符合','符合','可以看看'];
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 /* 預設履歷：只放條件，不放姓名與個人資料 */
@@ -234,6 +241,12 @@ const hk=k=>k?k.slice(0,2)+'市'+k.slice(2)+'區':'';
 /* 舊版自動帶入的「只有行政區」換成預設地址，只做一次 */
 if(addr===null||LS.get('jobs.av',0)<2&&/^(台北|新北)市..區$/.test(addr))addr=ADDR;LS.set('jobs.av',2);LS.set('jobs.addr',addr);home=dist(addr);
 const km=j=>{const a=GEO[home],b=GEO[(j.area||'').replace(/^(台北|新北)市/,'$1').replace(/區$/,'')];if(!a||!b)return null;return Math.hypot((a[0]-b[0])*100.8,(a[1]-b[1])*110.9)};
+/* 單位類型與單位名稱 */
+const ko=j=>{if(j._k)return j._k;const o=j.org||[],k=new Set(o);for(const[id,,x]of KIND)if(x.test(j.u||''))k.add(id);if(o.includes('sinica')||k.has('sinica'))['inst','univ','gov'].forEach(x=>k.delete(x));if(k.has('school')&&!k.has('univ'))k.add('k12');if(k.has('univ')||k.has('k12'))k.add('school');if(!k.size)k.add('co');return j._k=k};
+const AL={台大:'台灣大學',師大:'台灣師範大學',台師大:'台灣師範大學',北教大:'台北教育大學',國北教:'台北教育大學',北市大:'台北市立大學',政大:'政治大學',北藝大:'台北藝術大學',陽明交大:'陽明交通大學',北科大:'台北科技大學',台科大:'台灣科技大學',輔大:'輔仁大學',中央研究院:'中研院',中經院:'中華經濟研究院',工研院:'工業技術研究院',資策會:'資訊工業策進會',長庚:'長庚',伊甸:'伊甸'};
+const nm=v=>String(v||'').replace(/臺/g,'台').replace(/\s+/g,''),uq=v=>AL[nm(v)]||nm(v),um=(j,v)=>nm(j.u).includes(uq(v));
+const unitName=v=>!!AL[nm(v)]||/(大學|公司|學院|醫院|研究院|基金會|協會|學會|銀行|公所|國小|國中|高中|事務所|集團)$/.test(v);
+const LOC=['sinica','univ','school','k12','npo','gov','inst'],needW=C=>!!(C.fd||C.uin||C.org?.list.some(k=>!LOC.includes(k))||Object.keys(C).some(k=>k.startsWith('k+')));
 const FN=Object.fromEntries(FEAT.map(x=>[x.f,x.n])),DG=['高中職','大學','碩士','博士'];
 const text=j=>j._t??(j._t=[j.n,j.u,j.w,j.r,j.area,j.cat,...(j.y||[]),...(j.q||[])].join(' '));
 const jf=j=>{if(j._f)return j._f;const t=[j.n,j.cat].join(' '),g=j.tg||{},f=FIELD.filter(x=>x[2].test(t)).map(x=>x[0]);if(g.stat===2)f.push('stat');if(g.acct===2)f.push('acct');if(g.social===2)f.push('mkt');if(!j.wide&&!f.length)f.push('admin');let z=[...new Set(f)];if(/機械|機構|電路|軟體|結構|韌體|水電|工務/.test(t))z=z.filter(k=>k!=='design');if(j.wide&&!/行政|秘書|總務|庶務|文書|內勤|事務|幹事/.test(j.n))z=z.filter(k=>k!=='admin');return j._f=z};
@@ -256,18 +269,19 @@ function score(j){
  if(j.p>=40000)s+=1;
  j.sc2=s;j.g=s>=9?1:s>=5?2:3;j.why=y.length?y.slice(0,4):['條件較少，詳見公告'];j.warn=q.length?q.slice(0,4):['完整條件以原公告為準']}
 const extra=()=>P.def?[]:P.fd.filter(k=>k!=='admin'&&k!=='stat');
-function build(){const seen=new Set(base.map(j=>j.n+j.u));const X=extra(),W=S.wide||X.length||!P.def&&!P.fd.includes('admin')||S.conds.fd||Object.keys(S.conds).some(k=>k.startsWith('k+'));J=[...base,...(W?wide.filter(j=>!seen.has(j.n+j.u)):[])];J.forEach(score);if(X.length&&!S.wide&&!Object.keys(S.conds).some(k=>k==='fd'||k.startsWith('k+')))J=J.filter(j=>!j.wide||jf(j).some(k=>X.includes(k)));J=J.filter(j=>!j.wide||j.sc2>=2||(S.conds.fd&&S.conds.fd.list.some(k=>jf(j).includes(k)))||Object.keys(S.conds).some(k=>k.startsWith('k+')))}
+function build(){const seen=new Set(base.map(j=>j.n+j.u));const X=extra(),W=S.wide||X.length||!P.def&&!P.fd.includes('admin')||needW(S.conds);J=[...base,...(W?wide.filter(j=>!seen.has(j.n+j.u)):[])];J.forEach(score);if(X.length&&!S.wide&&!needW(S.conds))J=J.filter(j=>!j.wide||jf(j).some(k=>X.includes(k)));J=J.filter(j=>!j.wide||j.sc2>=2||S.conds.uin?.list.some(v=>um(j,v))||(S.conds.fd&&S.conds.fd.list.some(k=>jf(j).includes(k)))||Object.keys(S.conds).some(k=>k.startsWith('k+')))}
 function label(id,c){
  if(id==='near')return`離${home?home.slice(2):'家'} ${c.km} 公里內`;if(id==='pay')return`月薪 ${c.v.toLocaleString()} 以上`;if(id==='dl')return c.hi?`${c.hi} 天內截止`:`還有 ${c.lo} 天以上`;
- if(id==='area')return'只看'+c.list.join('、');if(id==='noarea')return'不看'+c.list.join('、');if(id==='org')return'只看'+c.list.map(o=>ON[o]).join('、');if(id==='noorg')return'不看'+c.list.map(o=>ON[o]).join('、');
+ if(id==='area')return'只看'+c.list.join('、');if(id==='noarea')return'不看'+c.list.join('、');if(id==='org')return'只看'+c.list.map(o=>ON[o]).join('、');if(id==='noorg')return'排除'+c.list.map(o=>ON[o]).join('、');if(id==='uin')return'只看'+c.list.join('、');if(id==='uno')return'排除'+c.list.join('、');
  if(id==='fd')return'想做'+c.list.map(k=>FK[k]).join('、');if(id.startsWith('k+'))return`要有「${c.v}」`;if(id.startsWith('k-'))return`不要「${c.v}」`;
  if(c.min)return'要有'+FN[c.f];return c.max?`不要太多${FN[c.f]}`:c.f==='drive'?'不用開車':'不要'+FN[c.f]}
 function fits(j,id,c){
  if(id==='near'){const d=km(j);return!home||d===null||d<=c.km}if(id==='pay')return!j.p||j.p>=c.v;if(id==='dl')return c.hi?j.day<=c.hi:j.day>=c.lo;
- if(id==='area')return c.list.some(x=>j.area.includes(x));if(id==='noarea')return!c.list.some(x=>j.area.includes(x));if(id==='org')return c.list.some(x=>j.org.includes(x));if(id==='noorg')return!c.list.some(x=>j.org.includes(x));
+ if(id==='area')return c.list.some(x=>j.area.includes(x));if(id==='noarea')return!c.list.some(x=>j.area.includes(x));if(id==='org')return c.list.some(x=>ko(j).has(x));if(id==='noorg')return!c.list.some(x=>ko(j).has(x));if(id==='uin')return c.list.some(v=>um(j,v));if(id==='uno')return!c.list.some(v=>um(j,v));
  if(id==='fd')return c.list.some(k=>jf(j).includes(k));if(id.startsWith('k+'))return text(j).includes(c.v);if(id.startsWith('k-'))return!text(j).includes(c.v);
  const v=(j.tg||{})[c.f]||0;return c.min?v>=c.min:v<=c.max}
-const pass=(j,cs=S.conds)=>Object.entries(cs).every(([id,c])=>fits(j,id,c)),count=cs=>J.filter(j=>pass(j,cs)).length;
+/* 「只看」的單位類型和單位名稱，符合其中一個就算 */
+const pass=(j,cs=S.conds)=>Object.entries(cs).every(([id,c])=>fits(j,id,c)||(id==='org'&&cs.uin&&fits(j,'uin',cs.uin))||(id==='uin'&&cs.org&&fits(j,'org',cs.org))),count=cs=>J.filter(j=>pass(j,cs)).length;
 const bot=(t,u)=>{$('bot').textContent=t;$('bot').hidden=!t;if(u&&H.length){const b=document.createElement('button');b.type='button';b.textContent='上一步';b.onclick=undo;$('bot').append(b)}};
 const save=()=>{LS.set('jobs.cond',S);LS.set('jobs.hist',H);LS.set('jobs.home',home);LS.set('jobs.addr',addr)},push=x=>{H.push(x||JSON.stringify(S));if(H.length>30)H.shift()};
 function undo(){if(!H.length)return bot('已經是最原本的樣子了。');S=JSON.parse(H.pop());shown=20;save();build();draw();bot(`退回了，現在 ${count(S.conds)} 筆。`,1)}
@@ -279,10 +293,11 @@ async function handle(q){
   if(o.op==='home'){if(home!==o.v)addr=hk(o.v);home=o.v;did.push('家設在'+o.v.slice(2)+'區')}
   else if(o.op==='set'){const{op,id,add,note,...c}=o;if(c.list&&add&&S.conds[id])c.list=[...new Set([...S.conds[id].list,...c.list])];S.conds[id]=c;
    const opp={area:'noarea',noarea:'area',org:'noorg',noorg:'org'}[id];if(opp&&S.conds[opp]){S.conds[opp].list=S.conds[opp].list.filter(x=>!c.list.includes(x));if(!S.conds[opp].list.length)delete S.conds[opp]}
-   if(note)msg.push(note);if(id==='near'){S.sort='near';if(!home)ask=true}if(id==='fd')want=true;did.push(label(id,c))}
+   if(note)msg.push(note);if(id==='near'){S.sort='near';if(!home)ask=true}if(id==='fd'||id==='org')want=needW(S.conds);did.push(label(id,c))}
   else if(o.op==='allow'){const no='no'+o.id;if(S.conds[no]){S.conds[no].list=S.conds[no].list.filter(x=>!o.list.includes(x));if(!S.conds[no].list.length)delete S.conds[no]}if(S.conds[o.id])S.conds[o.id].list=[...new Set([...S.conds[o.id].list,...o.list])];did.push(o.list.map(x=>ON[x]||x).join('、')+'也列進來')}
   else if(o.op==='del'){if(S.conds[o.id]){did.push('拿掉「'+label(o.id,S.conds[o.id])+'」');delete S.conds[o.id];if(o.id==='near'&&S.sort==='near')S.sort='fit'}}
   else if(o.op==='sort'){S.sort=o.v;did.push(o.v==='pay'?'薪資高的在前':'快截止的在前')}
+  else if(o.op==='kw'&&unitName(o.v)&&(o.neg||wst===2||[...base,...wide].some(j=>um(j,o.v))||(bot('正在找這個單位…'),await loadWide(),true))){const id=o.neg?'uno':'uin',ot=o.neg?'uin':'uno';if(S.conds[ot]){S.conds[ot].list=S.conds[ot].list.filter(x=>x!==o.v);if(!S.conds[ot].list.length)delete S.conds[ot]}S.conds[id]={list:[...new Set([...(S.conds[id]?.list||[]),o.v])]};did.push((o.neg?'排除':'只看')+o.v)}
   else if(o.op==='kw'){if(!o.neg&&!J.some(j=>text(j).includes(o.v))&&wst<2){bot('這類工作比較少見，正在擴大尋找…');await loadWide()}
    if([...base,...wide].some(j=>text(j).includes(o.v))){const id=(o.neg?'k-':'k+')+o.v;S.conds[id]={v:o.v};did.push(label(id,S.conds[id]))}else msg.push(`目前沒有提到「${o.v}」的職缺，先略過`)}
   else if(o.op==='huh')msg.push(`「${o.v}」我聽不太懂，試試「離家近」「不要會計」「想做美術設計」`)}
@@ -323,9 +338,11 @@ async function load(){draw();let d=null;const v='?t='+Math.floor(Date.now()/3e5)
  d=d||LS.get('jobs.last',null);if(!d){$('upd').textContent='讀不到職缺資料，請檢查網路後重新整理。';$('list').innerHTML='<p class="none">讀不到職缺資料，請重新整理。</p>';return}LS.set('jobs.last',d);
  base=d.jobs.map(j=>{const o={...j,org:j.org||[]};if(j.d){const[a,b,c]=j.d.split('-').map(Number);o.day=Math.round((new Date(a,b-1,c)-today)/864e5);o.md=b+'/'+c}else{o.day=1e6;o.md=''}return o}).filter(j=>j.day>=0);
  const u=new Date(d.updatedAt),p=n=>String(n).padStart(2,'0');$('upd').textContent=`職缺每天早上自動更新，上次 ${u.getMonth()+1}/${u.getDate()} ${p(u.getHours())}:${p(u.getMinutes())}。`+((Date.now()-u)/36e5>50?'已超過兩天沒更新，請以原公告為準。':'');
- if(!P.fd.includes('admin')&&!P.def||extra().length||S.conds.fd||S.wide)await loadWide();build();draw()}
+ if(!P.fd.includes('admin')&&!P.def||extra().length||needW(S.conds)||S.wide)await loadWide();build();draw()}
 /* 選條件面板：先改草稿 C2，按套用才生效；和口語輸入共用同一份條件 */
-let C2={},so2='fit',more2=false;
+let C2={},so2='fit',more2=false,om='org';
+const opp=k=>({org:'noorg',noorg:'org',uin:'uno',uno:'uin'})[k],rm=(id,x)=>{if(C2[id]){C2[id].list=C2[id].list.filter(y=>y!==x);if(!C2[id].list.length)delete C2[id]}};
+function addU(){const i=$('uname'),v=i?i.value.trim():'';if(!v)return false;const id=om==='org'?'uin':'uno';rm(opp(id),v);C2[id]={list:[...new Set([...(C2[id]?.list||[]),v])]};i.value='';return true}
 const NO=[['shift','輪班假日'],['short','短期'],['ot','常加班'],['trip','出差'],['sales','跑業務'],['drive','要開車'],['stat','太多統計',1],['acct','太多會計報帳',1],['eng','太多英文',1],['phone','客服櫃台']];
 const TOP=['admin','acct','stat','hr','edu','cs','mkt','design'];
 function sheet(){
@@ -333,20 +350,24 @@ function sheet(){
  const dv=C2.dl?(C2.dl.hi?'h'+C2.dl.hi:'l'+C2.dl.lo):'',DL=['','h7','l14'];if(dv&&!DL.includes(dv))DL.push(dv);
  const G=[['通勤距離',one('near',C2.near?.km||0,[0,3,5,8,12,20],x=>x+' 公里內')],['最低月薪',one('pay',C2.pay?.v||0,[0,35000,38000,40000,45000,50000],x=>x.toLocaleString())],
   ['截止時間',DL.map(x=>['dl:'+x,!x?'不限':x[0]==='h'?x.slice(1)+' 天內截止':'還有 '+x.slice(1)+' 天以上',dv===x,1])],
-  ['不想要',NO.map(([k,n])=>['no:'+k,n,C2[k]?.max!=null])],['單位',Object.entries(ON).map(([k,n])=>['org:'+k,n,!!C2.org?.list.includes(k)])],
-  ['排序',Object.entries(SN).map(([k,n])=>['so:'+k,n,so2===k,1])],['想做',[...FIELD.filter(x=>more2||TOP.includes(x[0])||C2.fd?.list.includes(x[0])).map(x=>['fd:'+x[0],x[1],!!C2.fd?.list.includes(x[0])]),['more:',more2?'收起':'更多…',null]]]];
- $('sb').innerHTML=G.map(([n,L])=>`<h3>${n}<span>${L[0][3]?'選一個':'可以選很多個'}</span></h3><div class="op" role="group" aria-label="${n}">`+L.map(([v,t,on,o])=>on===null?`<button type="button" data-v="${v}">${t}</button>`:`<button type="button" class="${o?'o1':''}" data-v="${v}" aria-pressed="${on}"><i aria-hidden="true"></i>${t}</button>`).join('')+'</div>').join('');
- const keep=S.conds;S.conds=C2;build();const n=count(C2);S.conds=keep;build();const far=C2.fd&&wst<2;
+  ['不想要',NO.map(([k,n])=>['no:'+k,n,C2[k]?.max!=null])],['單位',null],
+  ['想做',[...FIELD.filter(x=>more2||TOP.includes(x[0])||C2.fd?.list.includes(x[0])).map(x=>['fd:'+x[0],x[1],!!C2.fd?.list.includes(x[0])]),['more:',more2?'收起':'更多…',null]]],['排序',Object.entries(SN).map(([k,n])=>['so:'+k,n,so2===k,1])]];
+ const no=om==='noorg',all=[...base,...wide],ub=(v,t,k,x)=>{const a1=k==='org'?C2.org:C2.uin,b1=k==='org'?C2.noorg:C2.uno,y=a1?.list.includes(x),z=b1?.list.includes(x);return`<button type="button" data-v="${esc(v)}" class="${z?'x':''}" aria-pressed="${!!(y||z)}" aria-label="${esc(t)}${y?'，只看':z?'，排除':''}"><i aria-hidden="true"></i>${esc(t)}</button>`};
+ const names=[...new Set([...(C2.uin?.list||[]),...(C2.uno?.list||[])])];
+ const units=`<h3>單位<span>可以選很多個</span></h3><div class="sg" role="group" aria-label="點選單位時要做什麼"><button type="button" data-v="om:org" aria-pressed="${!no}">只看這些</button><button type="button" data-v="om:noorg" aria-pressed="${no}">排除這些</button></div><div class="op" role="group" aria-label="單位">`+[...KIND.map(x=>[x[0],x[1]]),['co','其他公司']].map(([k,t])=>ub('org:'+k,t,'org',k)).join('')+names.map(v=>ub('un:'+v,`${v}（${all.filter(j=>um(j,v)).length} 筆）`,'uin',v)).join('')+`</div><form class="un" id="uf"><input id="uname" type="text" autocomplete="off" maxlength="30" enterkeyhint="done" list="ul" aria-label="${no?'要排除的單位名稱':'只看的單位名稱'}" placeholder="${no?'排除某個單位，例如：台大':'只看某個單位，例如：台大'}"><button type="submit">加入</button><datalist id="ul">${[...new Set(base.map(j=>j.u))].map(u=>`<option value="${esc(u)}">`).join('')}</datalist></form>`;
+ $('sb').innerHTML=G.map(([n,L])=>!L?units:`<h3>${n}<span>${L[0][3]?'選一個':'可以選很多個'}</span></h3><div class="op" role="group" aria-label="${n}">`+L.map(([v,t,on,o])=>on===null?`<button type="button" data-v="${v}">${t}</button>`:`<button type="button" class="${o?'o1':''}" data-v="${v}" aria-pressed="${on}"><i aria-hidden="true"></i>${t}</button>`).join('')+'</div>').join('');
+ const keep=S.conds;S.conds=C2;build();const n=count(C2);S.conds=keep;build();const far=needW(C2)&&wst<2;
  $('sho').disabled=!n&&!far;$('sho').textContent=far?'套用條件':n?`看 ${n} 筆工作`:'沒有符合的，請少選一些'}
-$('pick').onclick=()=>{C2=JSON.parse(JSON.stringify(S.conds));so2=S.sort;more2=false;sheet();$('sheet').showModal();$('sb').scrollTop=0};
+$('pick').onclick=()=>{C2=JSON.parse(JSON.stringify(S.conds));so2=S.sort;more2=false;om=C2.noorg&&!C2.org||C2.uno&&!C2.uin&&!C2.org?'noorg':'org';for(const k of['org','noorg'])if(C2[k]?.list.includes('school'))C2[k].list=[...new Set([...C2[k].list.filter(x=>x!=='school'),'univ','k12'])];sheet();$('sheet').showModal();$('sb').scrollTop=0};
 $('shx').onclick=()=>$('sheet').close();$('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').close()};$('shr').onclick=()=>{C2={};so2='fit';sheet()};
-$('sb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[k,v]=b.dataset.v.split(':'),tog=(id,x)=>{const L=C2[id]?.list||[],N=L.includes(x)?L.filter(y=>y!==x):[...L,x];if(N.length)C2[id]={list:N};else delete C2[id]};
- if(k==='more')more2=!more2;else if(k==='so')so2=v;else if(k==='near'){if(+v){C2.near={km:+v};if(so2==='fit')so2='near'}else{delete C2.near;if(so2==='near')so2='fit'}}else if(k==='pay')+v?C2.pay={v:+v}:delete C2.pay;else if(k==='dl')v?C2.dl=v[0]==='h'?{hi:+v.slice(1)}:{lo:+v.slice(1)}:delete C2.dl;
+$('sb').onsubmit=e=>{e.preventDefault();if(addU()){sheet();$('uname').focus({preventScroll:true})}};$('sb').addEventListener('input',e=>{if(e.target.id==='uname'&&e.target.value.trim()){$('sho').disabled=false;$('sho').textContent='套用條件'}});
+$('sb').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const[k,v]=[b.dataset.v.slice(0,b.dataset.v.indexOf(':')),b.dataset.v.slice(b.dataset.v.indexOf(':')+1)],tog=(id,x)=>{const L=C2[id]?.list||[],N=L.includes(x)?L.filter(y=>y!==x):[...L,x];if(N.length)C2[id]={list:N};else delete C2[id]};
+ if(k==='more')more2=!more2;else if(k==='om')om=v;else if(k==='org'||k==='un'){const id=k==='org'?om:om==='org'?'uin':'uno',had=C2[id]?.list.includes(v);rm(opp(id),v);had?rm(id,v):C2[id]={list:[...(C2[id]?.list||[]),v]}}else if(k==='so')so2=v;else if(k==='near'){if(+v){C2.near={km:+v};if(so2==='fit')so2='near'}else{delete C2.near;if(so2==='near')so2='fit'}}else if(k==='pay')+v?C2.pay={v:+v}:delete C2.pay;else if(k==='dl')v?C2.dl=v[0]==='h'?{hi:+v.slice(1)}:{lo:+v.slice(1)}:delete C2.dl;
  else if(k==='no'){if(C2[v]?.max!=null)delete C2[v];else{C2[v]={f:v,max:NO.find(x=>x[0]===v)[2]||0};delete C2['w-'+v]}}
- else{tog(k,v);if(k==='org'&&C2.noorg){C2.noorg.list=C2.noorg.list.filter(x=>x!==v);if(!C2.noorg.list.length)delete C2.noorg}}
- sheet();$('sb').querySelector(`[data-v="${b.dataset.v}"]`)?.focus({preventScroll:true})};
-$('sho').onclick=async()=>{$('sheet').close();const snap=JSON.stringify(S);S.conds=C2;S.sort=so2;if(JSON.stringify(S)!==snap)push(snap);tab='rec';shown=20;open='';$('home').hidden=!(C2.near&&!home);build();
- if(C2.fd&&count(S.conds)<8&&wst<2){bot('正在擴大尋找這類工作…');await loadWide();build()}save();draw();const n=count(S.conds);bot(`條件更新了，現在 ${n} 筆。`+(C2.near&&!home?'請選你住的區，才能算距離。':''),JSON.stringify(S)!==snap)};
+ else tog(k,v);
+ sheet();[...$('sb').querySelectorAll('[data-v]')].find(x=>x.dataset.v===b.dataset.v)?.focus({preventScroll:true})};
+$('sho').onclick=async()=>{addU();$('sheet').close();const snap=JSON.stringify(S);S.conds=C2;S.sort=so2;if(JSON.stringify(S)!==snap)push(snap);tab='rec';shown=20;open='';$('home').hidden=!(C2.near&&!home);build();
+ if(needW(C2)&&count(S.conds)<8&&wst<2){bot('正在擴大尋找…');await loadWide();build()}save();draw();const n=count(S.conds);bot(`條件更新了，現在 ${n} 筆。`+(C2.near&&!home?'請選你住的區，才能算距離。':''),JSON.stringify(S)!==snap)};
 /* 履歷設定 */
 let E={...DEF};const fmsg=t=>{$('fmsg').textContent=t;$('fmsg').hidden=!t};
 let adding=false;
@@ -391,7 +412,7 @@ $('eg').innerHTML=EG.map(x=>`<button type="button">${x}</button>`).join('');$('e
 $('say').onfocus=()=>{$('eg').hidden=!!$('say').value};$('say').oninput=()=>{$('eg').hidden=!!$('say').value};$('ask').addEventListener('focusout',e=>{if(!$('eg').contains(e.relatedTarget))$('eg').hidden=true});
 $('more').onclick=()=>{shown+=20;draw()};$('wide').onclick=async()=>{$('wide').textContent='正在尋找…';const n=J.length;await loadWide();if(wst===2){push();S.wide=1;save()}build();draw();$('wide').textContent='也找一般公司';bot(wst===2?`加入一般公司職缺，多了 ${J.length-n} 筆。`:'現在連不上一般公司的職缺來源，請稍後再試。')};
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{o,s,d}=b.dataset;if(o){open=open===o?'':o;draw()}
- if(s){if(fav[s])delete fav[s];else{const{_t,_f,...j}=draw.r.find(j=>j.id===s);fav[s]={...j,at:Date.now()}}LS.set('jobs.fav',fav);draw()}if(d){done[d]?delete done[d]:done[d]=1;LS.set('job-done',done);draw()}};
+ if(s){if(fav[s])delete fav[s];else{const{_t,_f,_k,...j}=draw.r.find(j=>j.id===s);fav[s]={...j,at:Date.now()}}LS.set('jobs.fav',fav);draw()}if(d){done[d]?delete done[d]:done[d]=1;LS.set('job-done',done);draw()}};
 load();
 }
 
