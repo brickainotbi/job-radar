@@ -43,7 +43,7 @@ header button{min-height:34px;padding:0 12px;border:1px solid #6b757d;background
 .hd{border:0;background:transparent;text-align:left;padding:9px 0;width:100%}
 .t{font-size:16px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .s{display:block;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.k{display:flex;flex-wrap:wrap;gap:0 10px;font-size:13.5px}.k .hot,.k .new,.g1{color:var(--red);font-weight:700}.g{font-weight:700}
+.k{display:flex;flex-wrap:wrap;gap:0 10px;font-size:13.5px}.sr{margin-left:auto;color:var(--soft);font-size:12.5px}.k .hot,.k .new,.g1{color:var(--red);font-weight:700}.g{font-weight:700}
 .star{border:0;background:transparent;font-size:25px;line-height:1;color:var(--soft);height:48px;width:44px;padding:0}.star[aria-pressed=true]{color:var(--red)}
 .d{padding:0 0 13px;font-size:14.5px;grid-column:1/-1}.d h3{font-size:13.5px;margin:9px 0 1px}.d ul{padding-left:1.15em}.d p{overflow-wrap:anywhere}
 .act{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.act a,.act button,.big{min-height:40px;padding:7px 14px;border:1px solid var(--ink);background:transparent;font-size:14.5px;font-weight:700;text-decoration:none}.act a,.act .p{background:var(--ink);color:var(--bg)}
@@ -72,8 +72,8 @@ textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--ink);bac
   <div class="tabs" role="tablist"><button id="t-rec" role="tab" aria-selected="true" type="button">推薦</button><button id="t-fav" role="tab" aria-selected="false" type="button">收藏</button><button id="pick" type="button" aria-haspopup="dialog">選條件</button></div>
   <div class="row" id="chips" aria-label="目前條件" hidden></div>
   <div id="list"></div>
-  <div class="more"><button class="big" id="more" type="button" hidden>再看 20 筆</button><button class="big" id="wide" type="button" hidden>也找一般公司</button></div>
-  <footer><p id="upd"></p><p>符合程度由程式依公告文字比對，投遞前請看原公告。距離是行政區之間的直線距離。地址、履歷、條件和收藏只存在這台裝置；按「查通勤路線」時，地址會帶到 Google 地圖；只有你同意用 AI 讀手寫時，那張照片才會傳到 Cloudflare。</p><p>學校、機關的約聘職缺也可以查<a href="https://web3.dgpa.gov.tw/want03front/AP/WANTF00001.aspx" target="_blank" rel="noopener">事求人</a>。</p></footer>
+  <div class="more"><button class="big" id="more" type="button" hidden>再看 20 筆</button></div>
+  <footer><p id="srcs"></p><p id="upd"></p><p>符合程度由程式依公告文字比對，投遞前請看原公告。距離是行政區之間的直線距離。地址、履歷、條件和收藏只存在這台裝置；按「查通勤路線」時，地址會帶到 Google 地圖；只有你同意用 AI 讀手寫時，那張照片才會傳到 Cloudflare。</p><p>學校、機關的約聘職缺也可以查<a href="https://web3.dgpa.gov.tw/want03front/AP/WANTF00001.aspx" target="_blank" rel="noopener">事求人</a>。</p></footer>
 </main>
 <main class="w" id="set" hidden>
   <h2>更新履歷</h2>
@@ -87,7 +87,7 @@ textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--ink);bac
   <label><span>工作幾年</span><input id="pyr" type="number" min="0" max="60" inputmode="numeric" placeholder="0"></label>
   <label><span>英文</span><select id="peng"><option value="-1">履歷沒寫</option><option value="0">不太行</option><option value="1">普通</option><option value="2">流利</option></select></label>
   <label><span>開車</span><select id="pdrv"><option value="0">不會或沒寫</option><option value="1">會，有駕照</option></select></label></div>
-  <h2>擅長的工作</h2><p class="n">推薦會把這幾類排前面。加了行政、統計以外的類別，也會一起找一般公司的職缺。</p>
+  <h2>擅長的工作</h2><p class="n">推薦會把這幾類排前面。可以加很多類，例如會計、美術設計。</p>
   <div class="pick" id="pfd"></div><div class="pick pm" id="pmore" hidden></div>
   <button class="lk" id="pdef" type="button">履歷改回預設</button>
   <div class="bar"><p class="msg" id="pwarn" role="alert" hidden>請至少選一類擅長的工作。</p><div class="act"><button class="p" id="psave" type="button">儲存</button><button id="pcancel" type="button">取消</button></div></div>
@@ -231,7 +231,7 @@ const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){re
 const DEF={def:1,deg:2,maj:'統計',yr:26,eng:-1,drv:0,sch:1,fd:['admin','stat'],text:''};
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 let base=[],wide=[],J=[],P=LS.get('jobs.me',null)||DEF,S=LS.get('jobs.cond',null)||{},H=LS.get('jobs.hist',[]),addr=LS.get('jobs.addr',null),home=LS.get('jobs.home',''),fav=LS.get('jobs.fav',{}),done=LS.get('job-done',{}),tab='rec',open='',shown=20,wst=0;
-S={conds:S.conds||{},sort:S.sort||'fit',wide:S.wide};
+S={conds:S.conds||{},sort:S.sort||'fit'};
 for(const k in S.conds)if(k.startsWith('w-')&&FK[k.slice(2)]&&k!=='w-stat')delete S.conds[k];
 /* 地址：預設值依站主指定；使用者改過的地址只存在自己的裝置，也可用 #home= 連結帶入 */
 const ADDR='台北市松山區光復北路220號',tidy=s=>String(s||'').replace(/臺/g,'台').replace(/^\d{3,6}\s*/,'').replace(/\s+/g,'').slice(0,60);
@@ -266,10 +266,13 @@ function score(j){
  if(g.stat===2&&!P.fd.includes('stat')){s-=2;q.push('會用到統計或資料分析')}
  if(g.drive&&!P.drv){s-=3;q.push('提到駕照或開車')}
  if(g.short){s-=2;q.push('短期或職務代理，先問聘期')}if(g.shift){s-=1;q.push('可能輪班或假日出勤')}if(g.trip)q.push('可能要出差');if(g.heavy&&!j.wide){s-=2;q.push('可能有體力工作')}if(g.it&&!P.fd.includes('it')){s-=2;q.push('要處理資訊系統')}if(g.sales&&!P.fd.includes('sales')){s-=2;q.push('有業績或募款性質')}if(g.care&&!P.fd.includes('care')){s-=1;q.push('包含照顧或輔導工作')}
- if(j.p>=40000)s+=1;
+ if(j.p>=40000)s+=1;else if(j.p&&j.p<32000)s-=1;
+ if(j.src==='北市府'){s+=1;y.push('沒有列職系，通常不需要公務人員資格');q.unshift('原公告會開徵才網首頁，用機關名稱就能找到這筆')}
  j.sc2=s;j.g=s>=9?1:s>=5?2:3;j.why=y.length?y.slice(0,4):['條件較少，詳見公告'];j.warn=q.length?q.slice(0,4):['完整條件以原公告為準']}
 const extra=()=>P.def?[]:P.fd.filter(k=>k!=='admin'&&k!=='stat');
-function build(){const seen=new Set(base.map(j=>j.n+j.u));const X=extra(),W=S.wide||X.length||!P.def&&!P.fd.includes('admin')||needW(S.conds);J=[...base,...(W?wide.filter(j=>!seen.has(j.n+j.u)):[])];J.forEach(score);if(X.length&&!S.wide&&!needW(S.conds))J=J.filter(j=>!j.wide||jf(j).some(k=>X.includes(k)));J=J.filter(j=>!j.wide||j.sc2>=2||S.conds.uin?.list.some(v=>um(j,v))||(S.conds.fd&&S.conds.fd.list.some(k=>jf(j).includes(k)))||Object.keys(S.conds).some(k=>k.startsWith('k+')))}
+const sn=j=>j.src==='精選'?(/^中研院/.test(j.u)?'中研院':'學校公告'):j.src||'';
+const nk=j=>nm(j.n+j.u).replace(/[（）()【】\[\]「」]/g,'');
+function build(){const seen=new Set(base.map(nk));J=[...base,...wide.filter(j=>!seen.has(nk(j)))];J.forEach(score);J=J.filter(j=>!j.wide||j.sc2>=2||S.conds.uin?.list.some(v=>um(j,v))||(S.conds.fd&&S.conds.fd.list.some(k=>jf(j).includes(k)))||Object.keys(S.conds).some(k=>k.startsWith('k+')))}
 function label(id,c){
  if(id==='near')return`離${home?home.slice(2):'家'} ${c.km} 公里內`;if(id==='pay')return`月薪 ${c.v.toLocaleString()} 以上`;if(id==='dl')return c.hi?`${c.hi} 天內截止`:`還有 ${c.lo} 天以上`;
  if(id==='area')return'只看'+c.list.join('、');if(id==='noarea')return'不看'+c.list.join('、');if(id==='org')return'只看'+c.list.map(o=>ON[o]).join('、');if(id==='noorg')return'排除'+c.list.map(o=>ON[o]).join('、');if(id==='uin')return'只看'+c.list.join('、');if(id==='uno')return'排除'+c.list.join('、');
@@ -285,7 +288,7 @@ const pass=(j,cs=S.conds)=>Object.entries(cs).every(([id,c])=>fits(j,id,c)||(id=
 const bot=(t,u)=>{$('bot').textContent=t;$('bot').hidden=!t;if(u&&H.length){const b=document.createElement('button');b.type='button';b.textContent='上一步';b.onclick=undo;$('bot').append(b)}};
 const save=()=>{LS.set('jobs.cond',S);LS.set('jobs.hist',H);LS.set('jobs.home',home);LS.set('jobs.addr',addr)},push=x=>{H.push(x||JSON.stringify(S));if(H.length>30)H.shift()};
 function undo(){if(!H.length)return bot('已經是最原本的樣子了。');S=JSON.parse(H.pop());shown=20;save();build();draw();bot(`退回了，現在 ${count(S.conds)} 筆。`,1)}
-function reset(){if(Object.keys(S.conds).length||S.sort!=='fit'||S.wide){push();S={conds:{},sort:'fit'}}shown=20;save();build();draw();bot(`條件都清掉了，依履歷推薦 ${J.length} 筆。`,1)}
+function reset(){if(Object.keys(S.conds).length||S.sort!=='fit'){push();S={conds:{},sort:'fit'}}shown=20;save();build();draw();bot(`條件都清掉了，依履歷推薦 ${J.length} 筆。`,1)}
 async function handle(q){
  tab='rec';const ops=parse(q,{near:S.conds.near?.km,pay:S.conds.pay?.v});if(ops[0]?.op==='reset')return reset();if(ops[0]?.op==='undo')return undo();
  const before=count(S.conds),snap=JSON.stringify(S),did=[],msg=[];let ask=false,want=false;
@@ -311,34 +314,36 @@ const dl=j=>!j.d?(j.wide||j.src==='就業通'?'徵到為止':'額滿為止'):j.d
 const isNew=j=>j.first&&(today-new Date(j.first.replace(/-/g,'/')))/864e5<=3;
 const li=a=>'<ul>'+(a||[]).map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
 function row(j){const d=km(j),o=open===j.id,gone=tab==='fav'&&(j.day<0||j.gone);
- return`<article class="job" id="j-${esc(j.id)}"><button class="hd" type="button" data-o="${esc(j.id)}" aria-expanded="${o}"><span class="t">${esc(j.n)}</span><span class="s">${esc(j.u)}．${esc((j.area||'').replace(/^台北市(?=.)/,''))}${d!==null?`．約 ${Math.max(1,Math.round(d))} 公里`:''}</span><span class="k"><span class="g g${j.g}">${gone?(j.day<0?'已截止':'已下架'):G[j.g]||''}</span><span>${esc(j.pay)}</span>${gone?'':`<span class="${j.day<=5?'hot':''}">${dl(j)}</span>`}${isNew(j)?'<span class="new">新</span>':''}${done[j.id]?'<span>已投遞</span>':''}</span></button><button class="star" type="button" data-s="${esc(j.id)}" aria-pressed="${!!fav[j.id]}" aria-label="${fav[j.id]?'取消收藏':'收藏'}">${fav[j.id]?'★':'☆'}</button>${o?`<div class="d"><p>${esc(j.w)}</p><h3>為什麼推薦</h3>${li(j.why)}<h3>要確認</h3>${li(j.warn)}${j.tip&&P.def?`<h3>自傳怎麼調整</h3><p>${esc(j.tip)}</p>`:''}${j.doc?`<h3>應備文件</h3><p>${esc(j.doc)}</p>`:''}${j.m||j.s?`<h3>投遞方式</h3><p>${esc(j.m)}${j.m&&j.s?'<br>主旨：':''}${esc(j.s)}</p>`:''}<div class="act">${/^https:/.test(j.url)?`<a href="${esc(j.url)}" target="_blank" rel="noopener">看原公告</a>`:''}${addr?`<a class="q" href="https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=${encodeURIComponent(addr)}&destination=${encodeURIComponent((j.area||'')+' '+j.u)}" target="_blank" rel="noopener">查通勤路線</a>`:''}<button type="button" data-d="${esc(j.id)}">${done[j.id]?'取消已投遞':'標記已投遞'}</button></div></div>`:''}</article>`}
+ return`<article class="job" id="j-${esc(j.id)}"><button class="hd" type="button" data-o="${esc(j.id)}" aria-expanded="${o}"><span class="t">${esc(j.n)}</span><span class="s">${esc(j.u)}．${esc((j.area||'').replace(/^台北市(?=.)/,''))}${d!==null?`．約 ${Math.max(1,Math.round(d))} 公里`:''}</span><span class="k"><span class="g g${j.g}">${gone?(j.day<0?'已截止':'已下架'):G[j.g]||''}</span><span>${esc(j.pay)}</span>${gone?'':`<span class="${j.day<=5?'hot':''}">${dl(j)}</span>`}${isNew(j)?'<span class="new">新</span>':''}<span class="sr">${esc(sn(j))}</span>${done[j.id]?'<span>已投遞</span>':''}</span></button><button class="star" type="button" data-s="${esc(j.id)}" aria-pressed="${!!fav[j.id]}" aria-label="${fav[j.id]?'取消收藏':'收藏'}">${fav[j.id]?'★':'☆'}</button>${o?`<div class="d"><p>${esc(j.w)}</p><h3>為什麼推薦</h3>${li(j.why)}<h3>要確認</h3>${li(j.warn)}${j.tip&&P.def?`<h3>自傳怎麼調整</h3><p>${esc(j.tip)}</p>`:''}${j.doc?`<h3>應備文件</h3><p>${esc(j.doc)}</p>`:''}${j.m||j.s?`<h3>投遞方式</h3><p>${esc(j.m)}${j.m&&j.s?'<br>主旨：':''}${esc(j.s)}</p>`:''}<div class="act">${/^https:/.test(j.url)?`<a href="${esc(j.url)}" target="_blank" rel="noopener">看原公告</a>`:''}${addr?`<a class="q" href="https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=${encodeURIComponent(addr)}&destination=${encodeURIComponent((j.area||'')+' '+j.u)}" target="_blank" rel="noopener">查通勤路線</a>`:''}<button type="button" data-d="${esc(j.id)}">${done[j.id]?'取消已投遞':'標記已投遞'}</button></div></div>`:''}</article>`}
 const EG=['離家近一點','不要那麼多統計','我不會開車','英文不好','薪水 4 萬以上','只要學校','不要假日上班','不要短期的'];
 const SN={fit:'最符合',near:'離家近',pay:'薪資高',date:'快截止'};
 function draw(){
  $('me').innerHTML=`<b>${P.def?'預設履歷':'我的履歷'}</b>　${esc([(P.maj?P.maj.split('、')[0]:'')+DG[P.deg],P.fd.slice(0,3).map(k=>FK[k]).join('、'),P.yr?P.yr+' 年經歷':'',home?'住'+home.slice(2):''].filter(Boolean).join('．'))}`;
  const cs=Object.entries(S.conds),ok=J.filter(j=>pass(j)),F=Object.values(fav);
  const so=S.sort!=='fit'&&!(S.sort==='near'&&S.conds.near),nc=cs.length;
- $('chips').innerHTML=cs.map(([id,c])=>`<button class="c" type="button" data-c="${esc(id)}" aria-label="拿掉條件：${esc(label(id,c))}">${esc(label(id,c))}</button>`).join('')+(so?`<button class="c" type="button" data-x="sort">${SN[S.sort]}的在前</button>`:'')+(S.wide?'<button class="c" type="button" data-x="wide">含一般公司</button>':'')+(nc||so||S.wide?'<button class="u" type="button" data-x="reset">全部清除</button>':'');
- $('chips').hidden=tab!=='rec'||!(nc||so||S.wide);$('pick').innerHTML='選條件'+(nc?`<b>${nc}</b>`:'');
+ $('chips').innerHTML=cs.map(([id,c])=>`<button class="c" type="button" data-c="${esc(id)}" aria-label="拿掉條件：${esc(label(id,c))}">${esc(label(id,c))}</button>`).join('')+(so?`<button class="c" type="button" data-x="sort">${SN[S.sort]}的在前</button>`:'')+(nc||so?'<button class="u" type="button" data-x="reset">全部清除</button>':'');
+ $('chips').hidden=tab!=='rec'||!(nc||so);$('pick').innerHTML='選條件'+(nc?`<b>${nc}</b>`:'');
  $('t-rec').textContent='推薦 '+(base.length?ok.length:'');$('t-fav').textContent='收藏 '+(F.length||'');
  $('t-rec').setAttribute('aria-selected',tab==='rec');$('t-fav').setAttribute('aria-selected',tab==='fav');
  let r=ok;if(tab==='fav'){const by=new Map([...base,...wide].map(j=>[j.id,j]));r=F.map(s=>{const l=by.get(s.id),day=s.d?Math.round((new Date(s.d.replace(/-/g,'/'))-today)/864e5):1e6,x=l||{...s,day,gone:base.length&&!s.wide};if(!l)score(x);return x})}
  const fit=(a,b)=>a.g-b.g||b.sc2-a.sc2||(km(a)??99)-(km(b)??99)||a.day-b.day;r=[...r].sort({fit,date:(a,b)=>a.day-b.day||fit(a,b),pay:(a,b)=>b.p-a.p||fit(a,b),near:(a,b)=>(km(a)??999)-(km(b)??999)||fit(a,b)}[S.sort]||fit);
  $('list').innerHTML=r.slice(0,shown).map(row).join('')||`<p class="none">${tab==='fav'?'還沒有收藏。看到有興趣的工作，按右邊的 ☆ 就會留在這裡，截止或下架也會標示。':base.length?'沒有符合的職缺，請拿掉一些條件。':'正在讀取職缺…'}</p>`;
- $('more').hidden=r.length<=shown;$('wide').hidden=tab!=='rec'||!!S.wide||!base.length;draw.r=r}
+ $('more').hidden=r.length<=shown;draw.r=r}
 /* 一般公司職缺：透過既有的轉接服務讀就業通與人力銀行 */
-const ZIP=['100','103','104','105','106','108','110','111','112','114','115','116','220','221','231','234','235','236','241','242','247'];
+const ZIP=['100','103','104','105','106','108','110','111','112','114','115','116','220','221','222','231','234','235','236','237','238','239','241','242','243','244','247','248','249','251'];
 function norm(x){const o=[];const u=x.company||'';if(/大學|學院|專科/.test(u)&&!/醫院/.test(u))o.push('school','univ');else if(/國小|國中|高中|學校|中學|小學/.test(u))o.push('school');if(/醫院|診所/.test(u))o.push('hosp');if(/基金會|協會|學會/.test(u))o.push('npo');
  const t=x.title+' '+(x.note||''),tg={};for(const[k,r]of[['shift',/輪班|夜班|晚班|大夜|排班|假日/],['drive',/司機|駕駛|駕照/],['short',/短期|代理|臨時/],['sales',/業務|銷售|門市/],['phone',/客服|櫃[台檯]|接待|總機/],['heavy',/倉|搬|清潔|作業員/]])if(r.test(t))tg[k]=1;if(/英文|英語|外語|日文/.test(t))tg.eng=2;if(/會計|出納|稅務/.test(t))tg.acct=2;if(/設計|美編|社群|剪輯/.test(t))tg.social=2;
  return{id:'w'+(x.url||x.title+u).replace(/\W/g,'').slice(-22),src:x.source,wide:1,n:x.title,u,area:(x.area||'').replace(/臺/g,'台'),p:x.min||0,pay:x.min?x.min.toLocaleString()+(x.max>x.min?'–'+x.max.toLocaleString()+' 元':' 元起'):'薪資看公告',d:'',day:1e6,md:'',url:x.url,w:[x.note,x.c2].filter(Boolean).join('；'),cat:[x.c1,x.c2].filter(Boolean).join(' '),r:'',doc:'',m:'',org:o,tg}}
-async function loadWide(){if(wst===2)return;wst=1;const got=[],q=['/banks',...ZIP.map(z=>`/ws?zip=${z}&all=1`)];
+let wp=null;const loadWide=()=>wst===2?Promise.resolve():wp||(wp=fetchWide().finally(()=>{wp=null}));
+async function fetchWide(){wst=1;const got=[],q=['/banks',...ZIP.map(z=>`/ws?zip=${z}&all=1`)];
  await Promise.all([0,1,2,3,4].map(async()=>{while(q.length){const u=q.shift();try{const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);const r=await fetch(WK+u,{signal:c.signal});clearTimeout(t);if(r.ok)got.push(...((await r.json()).jobs||[]))}catch(e){}}}));
  const m=new Map();for(const x of got){if(!/^(台北市|新北市|臺北市)/.test(x.area||'')||!x.title)continue;const j=norm(x);if(!m.has(j.n+j.u))m.set(j.n+j.u,j)}wide=[...m.values()];wst=wide.length?2:0}
 async function load(){draw();let d=null;const v='?t='+Math.floor(Date.now()/3e5);for(const u of[RAW+v,'jobs-data.json'+v]){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){d=await r.json();break}}catch(e){}}
  d=d||LS.get('jobs.last',null);if(!d){$('upd').textContent='讀不到職缺資料，請檢查網路後重新整理。';$('list').innerHTML='<p class="none">讀不到職缺資料，請重新整理。</p>';return}LS.set('jobs.last',d);
  base=d.jobs.map(j=>{const o={...j,org:j.org||[]};if(j.d){const[a,b,c]=j.d.split('-').map(Number);o.day=Math.round((new Date(a,b-1,c)-today)/864e5);o.md=b+'/'+c}else{o.day=1e6;o.md=''}return o}).filter(j=>j.day>=0);
  const u=new Date(d.updatedAt),p=n=>String(n).padStart(2,'0');$('upd').textContent=`職缺每天早上自動更新，上次 ${u.getMonth()+1}/${u.getDate()} ${p(u.getHours())}:${p(u.getMinutes())}。`+((Date.now()-u)/36e5>50?'已超過兩天沒更新，請以原公告為準。':'');
- if(!P.fd.includes('admin')&&!P.def||extra().length||needW(S.conds)||S.wide)await loadWide();build();draw()}
+ build();draw();src();const b0=$('bot').textContent;if(!b0)bot('正在加入就業通、104 等更多職缺…');await loadWide();build();if(!b0&&/^正在加入/.test($('bot').textContent))bot(wst===2?'':'其他求職網站暫時連不上，先顯示學校和機關的職缺。');draw();src()}
+function src(){const c={};for(const j of[...base,...wide]){const k=sn(j);c[k]=(c[k]||0)+1}$('srcs').textContent=`目前收錄 ${(base.length+wide.length).toLocaleString()} 筆雙北職缺：`+Object.entries(c).sort((x,y)=>y[1]-x[1]).map(([k,n])=>k+' '+n.toLocaleString()).join('、')+'。推薦只列出跟你履歷相關的。'}
 /* 選條件面板：先改草稿 C2，按套用才生效；和口語輸入共用同一份條件 */
 let C2={},so2='fit',more2=false,om='org';
 const opp=k=>({org:'noorg',noorg:'org',uin:'uno',uno:'uin'})[k],rm=(id,x)=>{if(C2[id]){C2[id].list=C2[id].list.filter(y=>y!==x);if(!C2[id].list.length)delete C2[id]}};
@@ -406,11 +411,11 @@ $('pcancel').onclick=()=>view(false);$('pdef').onclick=()=>{P=DEF;try{localStora
 $('hsel').innerHTML=['台北','新北'].map(c=>`<optgroup label="${c}市">`+Object.keys(GEO).filter(k=>k.startsWith(c)).map(k=>`<option value="${k}">${k.slice(2)}區</option>`).join('')+'</optgroup>').join('');
 $('hok').onclick=()=>{home=$('hsel').value;addr=hk(home);$('home').hidden=true;S.sort='near';save();draw();bot(`好，從${home.slice(2)}區算，有 ${count(S.conds)} 筆，近的在前。可以說「再近一點」或「遠一點沒關係」。`)};
 $('ask').onsubmit=e=>{e.preventDefault();const q=$('say').value.trim();if(!q)return;$('say').value='';$('say').blur();handle(q)};
-$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{c,x}=b.dataset;if(x==='reset')return reset();push();if(x){x==='sort'?S.sort='fit':delete S.wide;save();build();draw();return bot(`改好了，現在 ${count(S.conds)} 筆。`,1)}const l=label(c,S.conds[c]);delete S.conds[c];if(c==='near'&&S.sort==='near')S.sort='fit';shown=20;save();build();draw();bot(`拿掉「${l}」，現在 ${count(S.conds)} 筆。`,1)};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{c,x}=b.dataset;if(x==='reset')return reset();push();if(x){S.sort='fit';save();build();draw();return bot(`改好了，現在 ${count(S.conds)} 筆。`,1)}const l=label(c,S.conds[c]);delete S.conds[c];if(c==='near'&&S.sort==='near')S.sort='fit';shown=20;save();build();draw();bot(`拿掉「${l}」，現在 ${count(S.conds)} 筆。`,1)};
 $('t-rec').onclick=()=>{tab='rec';shown=20;draw()};$('t-fav').onclick=()=>{tab='fav';shown=20;draw()};
 $('eg').innerHTML=EG.map(x=>`<button type="button">${x}</button>`).join('');$('eg').onpointerdown=e=>e.preventDefault();$('eg').onclick=e=>{const b=e.target.closest('button');if(b){$('say').value='';$('say').blur();$('eg').hidden=true;handle(b.textContent)}};
 $('say').onfocus=()=>{$('eg').hidden=!!$('say').value};$('say').oninput=()=>{$('eg').hidden=!!$('say').value};$('ask').addEventListener('focusout',e=>{if(!$('eg').contains(e.relatedTarget))$('eg').hidden=true});
-$('more').onclick=()=>{shown+=20;draw()};$('wide').onclick=async()=>{$('wide').textContent='正在尋找…';const n=J.length;await loadWide();if(wst===2){push();S.wide=1;save()}build();draw();$('wide').textContent='也找一般公司';bot(wst===2?`加入一般公司職缺，多了 ${J.length-n} 筆。`:'現在連不上一般公司的職缺來源，請稍後再試。')};
+$('more').onclick=()=>{shown+=20;draw()};
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{o,s,d}=b.dataset;if(o){open=open===o?'':o;draw()}
  if(s){if(fav[s])delete fav[s];else{const{_t,_f,_k,...j}=draw.r.find(j=>j.id===s);fav[s]={...j,at:Date.now()}}LS.set('jobs.fav',fav);draw()}if(d){done[d]?delete done[d]:done[d]=1;LS.set('job-done',done);draw()}};
 load();
