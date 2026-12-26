@@ -1,5 +1,6 @@
 # 行政職缺推薦（jobs.html）每日更新：
-#   中研院人才招募網 + 事求人開放資料 + 台灣就業通開放資料 → 篩選、標註條件 → jobs-data.json
+#   中研院人才招募網 + 國科會求才訊息 + 台灣就業通開放資料 → 篩選、標註條件 → jobs-data.json
+# 事求人（web3.dgpa.gov.tw）不接受國外主機連線，GitHub 上抓不到，所以沒有納入。
 # 任何一個來源失敗時，保留上一次該來源還沒截止的職缺，不會讓網頁變空白。
 import html, json, re, socket, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -10,7 +11,6 @@ NOW = datetime.now(TZ)
 TODAY = NOW.strftime('%Y-%m-%d')
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; job-radar; +https://brickainotbi.github.io/job-radar/jobs.html)'}
 SINICA = 'https://www.sinica.edu.tw'
-DGPA = 'https://web3.dgpa.gov.tw/WANT03FRONT/AP/WANTF00003.aspx'
 DISTRICTS = '中正 大同 中山 松山 大安 萬華 信義 士林 北投 內湖 南港 文山'.split()
 
 
@@ -176,8 +176,10 @@ def sinica():
     pick = []
     for i, r in rows.items():
         a = r['n'] + ' ' + r['w']
-        if re.search(r'博士後|研究員|研究學者|工讀|兼任|實習|工程師|資安|資訊|技轉|南部院區|Position|Postdoc|Faculty|勞務承攬|助教', r['n'], re.I): continue
+        if re.search(r'博士後|研究員|研究學者|獸醫|學生|技術師|工讀|兼任|實習|工程師|資安|資訊|技轉|南部院區|Position|Postdoc|Faculty|勞務承攬|助教', r['n'], re.I): continue
         if re.search(r'細胞培養|小鼠|分子生物|Western|PCR|電力|空調|高壓電|顯微|田野採集|蛋白質|合成', r['w'], re.I): continue
+        lab = re.search(r'細胞與個體|分子生物|基因體|生物醫學|生物多樣性|生物化學|生醫轉譯|化學研究所|植物|農業|物理|原子|地球|天文|環境變遷', r['unit'])
+        if lab and not re.search(r'行政|會計|人事|秘書|圖書|總務|出納|專案管理', r['n']): continue
         if not re.search(r'行政|會計|人事|秘書|圖書|總務|庶務|出納|專案管理|調查|經費', a): continue
         pick.append((i, r))
     out = []
@@ -206,59 +208,6 @@ def sinica_detail(i):
     for k, v in re.findall(r'<span[^>]*>\s*([^<]{2,12}?)\s*</span>\s*<p[^>]*>(.*?)</p>', page, re.S | re.I): f.setdefault(clean(k), clean(v))
     if not any('工作內容' in k for k in f): raise RuntimeError('layout changed')
     return f
-
-
-# ---------- 事求人（行政院人事行政總處開放資料） ----------
-def dgpa_xml():
-    raw = get(DGPA + '?GETJOB=Y', tries=2, timeout=40)
-    t = raw.decode('utf-8-sig', 'replace')
-    if '<ROW' in t.upper(): return t
-    page = get(DGPA).decode('utf-8', 'replace')          # 備援：模擬按下頁面上的「職缺 Open Data(XML)」按鈕
-    form = {m[1]: html.unescape(m[2]) for m in re.finditer(r'<input type="hidden" name="([^"]+)"[^>]*?value="([^"]*)"', page)}
-    b = re.search(r'<input type="submit" name="([^"]+)" value="([^"]*XML[^"]*)"', page)
-    if b: form[b[1]] = html.unescape(b[2])
-    return get(DGPA, urllib.parse.urlencode(form).encode(), timeout=180).decode('utf-8-sig', 'replace')
-
-
-def dgpa():
-    t = dgpa_xml()
-    recs = [{m[1].upper(): clean(re.sub(r'^\s*<!\[CDATA\[|\]\]>\s*$', '', m[2])) for m in re.finditer(r'<([A-Za-z_0-9]+)>(.*?)</\1>', b, re.S)}
-            for b in re.findall(r'<ROW[^>]*>(.*?)</ROW>', t, re.S | re.I)]
-    print('dgpa rows:', len(recs), 'len', len(t), flush=True)
-    if recs: print('dgpa fields:', {k: v[:60] for k, v in recs[0].items()}, flush=True)
-    if len(recs) < 100: raise RuntimeError('dgpa too few')
-    kinds = {}
-    for r in recs: kinds[r.get('PERSON_KIND', '')] = kinds.get(r.get('PERSON_KIND', ''), 0) + 1
-    print('dgpa kinds:', kinds, flush=True)
-    out = []
-    for r in recs:
-        g = lambda *k: next((r[x] for x in k if r.get(x)), '')
-        title, org, kind = g('TITLE'), g('ORG_NAME'), g('PERSON_KIND')
-        place = g('WORK_PLACE_TYPE', 'WORK_PLACE'); addr = g('WORK_ADDRESS')
-        area = district(addr) if re.search(r'[臺台]北|新北|區', addr) else ''
-        if not area:
-            area = district(place) or district(org)
-        if not re.match(r'台北市|新北市', area) or (place and not re.search(r'[臺台]北市|新北市', place)): continue
-        if not re.search(r'約聘|約僱|聘用|其他|專案|臨時|計畫|契約|職務代理|專任助理', kind) : continue
-        if re.search(BAD_TITLE, title) or not re.search(GOOD_TITLE, title): continue
-        work, qual, how = g('WORK_ITEM'), g('WORK_QUALITY', 'QUALIFICATION'), g('CONTACT_METHOD', 'CONTACT')
-        a = '\n'.join([title, work, qual, how])
-        if re.search(RESERVED, title + '\n' + qual + '\n' + g('SPECIAL_CONDITION')): continue
-        if re.search(r'(護理師|社會工作師|社工師|心理師|教師|技師|建築師|律師|獸醫師|技術士)[^。\n]{0,6}(證書|執照|證照)', qual) and not re.search(r'尤佳|優先', qual): continue
-        if not re.search(r'行政|文書|公文|資料|會議|經費|核銷|業務|計畫', work + title): continue
-        d = roc(g('DATE_TO')) or (g('DATE_TO')[:10].replace('/', '-') if re.match(r'20\d\d', g('DATE_TO')) else '')
-        if d and d < TODAY: continue
-        url = g('VIEW_URL', 'URL_LINK', 'URL')
-        if not url.startswith('http'): url = 'https://web3.dgpa.gov.tw/want03front/AP/WANTF00001.aspx'
-        p, pay, pn = salary(a)
-        if p and p < 33000: continue
-        key = re.sub(r'\W', '', f"{org}{title}{g('DATE_FROM')}{d}")
-        j = {'id': 'g' + format(abs(zhash(key + work[:40])), 'x'), 'src': '事求人', 'n': title + (f'（{kind}）' if kind not in title and len(kind) < 8 and kind != '其他人員' else ''), 'u': org, 'area': area,
-             'p': p, 'pay': pay, 'pn': pn, 'd': d, 'url': url, 'w': short(work, 130), 'doc': '', 'm': (re.search(r'[\w.+-]+@[\w.-]+\w', g('CONTACT_EMAIL', 'EMAIL') or how) or [''])[0]}
-        j['org'] = orgs(org) or ['gov']
-        j['tg'] = tags(title, work, qual, how + '\n' + kind)
-        out.append(judge(j, title, work, qual, how))
-    return out
 
 
 def zhash(s):
@@ -293,7 +242,7 @@ def deadline(t):
 
 def nstc():
     links = {}
-    for n in range(1, 7):
+    for n in range(1, 16):
         u = f'{NSTC}/division/list/ba3d22f3-96fd-4adf-a078-91a05b8f0166?pageNum={n}&view_mode=listView&l=ch'
         page = html.unescape(get(u, tries=2, timeout=45).decode('utf-8', 'replace'))
         a = list(re.finditer(r'<a\b[^>]*href=["\']([^"\']*folksonomy/detail/[0-9a-f-]{30,}[^"\']*)["\'][^>]*>(.*?)</a>', page, re.S | re.I))
@@ -312,7 +261,8 @@ def nstc():
         except Exception as e: print('nstc detail', i, e); continue
         time.sleep(.5)
         x = clean(re.sub(r'<(script|style|header|footer|nav)\b.*?</\1>', '', page, flags=re.S | re.I))
-        k = x.rfind(t[:16]); x = x[k:] if k > 0 else x
+        h = re.sub(r'^\s*20\d\d[-/]\d\d?[-/]\d\d?\s*', '', t)[:16]
+        k = x.rfind(h); x = x[k:] if k > 0 else x
         x = re.split(r'相關連結|106214|國科會logo|更新日期\s*[:：]', x)[0]
         up = re.search(r'(?:發佈日期|更新日期)\s*[:：]\s*(20\d\d)[-/](\d\d?)[-/](\d\d?)', clean(page))
         seen = f'{up[1]}-{int(up[2]):02d}-{int(up[3]):02d}' if up else TODAY
@@ -324,6 +274,7 @@ def nstc():
         org = re.search(r'((?:國立|私立|臺北市立|台北市立|財團法人)?[\u4e00-\u9fff]{2,10}?(?:大學|研究院|基金會|學院|中心|醫院))', t)
         p, pay, pn = salary(x)
         work = (re.search(r'工作(?:內容|項目|說明|職掌)[^\n：:]{0,6}[：:】\]]*\s*(.{10,400}?)(?=\n?[^\n]{0,6}(?:資格|徵求條件|應徵條件|條件|待遇|薪資|工作地點|應徵方式)|$)', x, re.S) or ['', x])[1]
+        t = re.sub(r'^\s*20\d\d[-/]\d\d?[-/]\d\d?\s*', '', t)
         title = re.sub(r'^NSTC-求才訊息-', '', t)
         if org and title.startswith(org[1]): title = title[len(org[1]):].strip(' －-_【】') or title
         title = re.sub(r'^(誠徵|徵求|徵聘|招募|徵)\s*', '', title)
@@ -373,7 +324,7 @@ def main():
     cur = json.load(open('curated-jobs.json', encoding='utf-8'))
     first = {j['id']: j.get('first', '') for j in old['jobs']}
     src, jobs, rows = [], [], None
-    for name, fn in (('中研院', sinica), ('國科會', nstc), ('事求人', dgpa), ('就業通', twjobs)):
+    for name, fn in (('中研院', sinica), ('國科會', nstc), ('就業通', twjobs)):
         try:
             got = fn()
             if name == '中研院': rows, got = got
@@ -385,7 +336,6 @@ def main():
             src.append({'n': name, 'ok': False, 'c': len(got), 'at': last})
         print(name, 'matched:', len(got), flush=True); jobs += got
     have = {c['sid'] for c in cur if c.get('sid')}
-    dup = [c['dup'] for c in cur if c.get('dup')]
     keep = []
     for c in cur:                                        # 精選：每天確認是否還在徵、截止日有沒有改
         if c.get('sid') and rows is not None:
@@ -393,9 +343,9 @@ def main():
             c['d'] = rows[c['sid']]['d'] or c['d']
         if c.get('until', '9999') < TODAY: continue
         keep.append(c)
-    jobs = keep + [j for j in jobs if j.get('sid') not in have and not (j['src'] == '事求人' and any(x in j['u'] for x in dup) and '專案' in j['n'])]
+    jobs = keep + [j for j in jobs if j.get('sid') not in have]
     jobs = [j for j in jobs if not j['d'] or j['d'] >= TODAY]
-    lim, cnt, res = {'事求人': 120, '就業通': 40, '中研院': 60, '國科會': 60}, {}, []
+    lim, cnt, res = {'就業通': 40, '中研院': 60, '國科會': 60}, {}, []
     for j in sorted(jobs, key=lambda j: (j['t'], -(j.get('sc') or 99), j['d'] or '9999')):
         cnt[j['src']] = cnt.get(j['src'], 0) + 1
         if cnt[j['src']] > lim.get(j['src'], 999): continue
