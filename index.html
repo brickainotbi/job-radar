@@ -90,18 +90,19 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
 </style>
 <main id="setup" hidden>
  <div class="wrap">
-  <h1>先確認求職條件，再開始找工作</h1>
-  <p class="sub">預設值已幫你填好，檢查一下就能開始。設定完成後才會篩選並排入網路搜尋。</p>
+  <h1>設定求職條件</h1>
+  <p class="sub">預設已填好，確認後按下方按鈕開始。</p>
 
-  <section class="step"><h2><span class="num">1</span>職務類別</h2><p class="h">可複選，分類參考 104 人力銀行的「行政／總務／法務類」與相關助理職務。</p>
-   <div class="catg" id="cats"></div>
-   <details class="more" id="moreCats"><summary id="moreSum">更多職務類別</summary><p class="h" style="margin:8px 0">進階選項：其他行政相關職務與非行政類工作，可複選。</p><div class="catg" id="cats2"></div></details>
+  <section class="step"><h2><span class="num">1</span>職務類別</h2><p class="h">點選想找的職務，可複選。</p>
+   <p class="h sub2">常用行政職務</p>
+   <div class="chips catc" id="cats"></div>
+   <details class="more" id="moreCats"><summary id="moreSum">所有職務類別（參考 104 分類）</summary><div id="cats2"></div></details>
    <p class="h" style="margin:12px 0 6px">其他關鍵字（職稱或公司含這些字也列入）</p>
    <div class="chips" id="kw"></div>
    <form class="add" id="kwAdd"><input placeholder="例如：品保、物流" aria-label="新增關鍵字"><button class="btn">新增</button></form>
   </section>
 
-  <section class="step"><h2><span class="num">2</span>薪資待遇（月薪）</h2><p class="h">薪資上限達到「期望下限 − 容許差距」的職缺都會列入。快速選：</p><div class="chips" id="salQuick" style="margin-bottom:10px"></div>
+  <section class="step"><h2><span class="num">2</span>薪資待遇（月薪）</h2><p class="h">選一個範圍，或自己輸入。</p><div class="chips" id="salQuick" style="margin-bottom:10px"></div>
    <div class="sal">
     <label class="f">期望月薪下限<input type="number" id="salMin" step="500" min="0" inputmode="numeric"></label>
     <label class="f">期望月薪上限<input type="number" id="salMax" step="500" min="0" inputmode="numeric"></label>
@@ -109,7 +110,7 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
    </div>
   </section>
 
-  <section class="step"><h2><span class="num">3</span>就職地區</h2><p class="h">先選縣市，再選行政區；選「不限」代表整個縣市。</p>
+  <section class="step"><h2><span class="num">3</span>就職地區</h2><p class="h">先選縣市，再選行政區。</p>
    <button class="regbtn" id="openReg" type="button"><span id="regSum">台北市（不限）</span><span>變更 ›</span></button>
   </section>
 
@@ -221,17 +222,21 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
  <div class="wrap">
   <div class="rhead">
    <h1 id="rTitle">—</h1>
-   <button class="cond" id="edit" type="button"><span id="sum"></span><b>修改條件 ›</b></button>
-   <p class="queued" id="queued"></p>
-   <details class="srcbox"><summary>職缺來源（<span id="srcn">0</span> 個網站）</summary><div class="srcs" id="srcs"></div></details>
+   <p class="rsub" id="rSub"></p>
+   <div class="condl"><div class="cchips" id="sum"></div><button class="btn sm" id="edit" type="button">修改條件</button></div>
   </div>
-  <form class="qbox" id="qform" role="search"><input id="q" type="search" placeholder="搜尋職稱、公司或行政區" aria-label="搜尋職缺" enterkeyhint="search"><button class="btn" type="submit">搜尋</button></form>
-  <div class="bar2">
-   <div class="r1"><div class="seg" role="group" aria-label="檢視方式"><button data-v="list" aria-pressed="true">列表</button><button data-v="map" aria-pressed="false">地圖</button></div>
-   <button class="locbtn" id="locBtn" type="button"><i class="pinico"></i><span id="locTxt">設定我的位置</span></button></div>
-   <div class="sorts dch" id="dchips" role="group" aria-label="距離範圍" hidden></div>
-   <div class="sorts" role="group" aria-label="排序"><span>排序</span><button data-s="max" aria-pressed="true">薪資高</button><button data-s="dist" aria-pressed="false">通勤近</button><button data-s="date" aria-pressed="false">最新</button></div>
+  <div class="tools">
+   <div class="seg" role="group" aria-label="檢視方式"><button data-v="list" aria-pressed="true">列表</button><button data-v="map" aria-pressed="false">地圖</button></div>
+   <button class="locbtn" id="locBtn" type="button"><i class="pinico"></i><span id="locTxt">設定我的位置</span></button>
   </div>
+  <form class="qbox" id="qform" role="search"><input id="q" type="search" placeholder="🔍 搜尋職稱、公司或行政區" aria-label="搜尋職缺" enterkeyhint="search"></form>
+  <div class="fbar">
+   <label class="fsel"><span class="sr">排序</span><select id="sortSel" aria-label="排序"><option value="max">薪資高→低</option><option value="dist">通勤近→遠</option><option value="date">最新刊登</option></select></label>
+   <label class="fsel" id="kmWrap" hidden><span class="sr">距離</span><select id="kmSel" aria-label="距離範圍"><option value="0">距離不限</option><option value="1">1 公里內</option><option value="3">3 公里內</option><option value="5">5 公里內</option><option value="10">10 公里內</option></select></label>
+   <div class="mfil" id="mfil"></div>
+  </div>
+  <div class="sorts" hidden><button data-s="max"></button><button data-s="dist"></button><button data-s="date"></button></div>
+  <div id="dchips" hidden></div>
  </div>
 
 <style>
@@ -264,7 +269,7 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
 .row.dim{opacity:.5}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.pay{text-align:left;order:-1;grid-row:2}.who{grid-row:1}.pay .num{font-size:22px}}.lcount{font-size:13px;margin:0;padding:4px 0;border-bottom:2px solid var(--ink)}
 </style>
- <div class="wrap" id="listView"><div class="newban" id="newban" hidden></div><div class="dstat" id="dstat"></div><div class="mfil" id="mfil"></div><p class="lcount q" id="lcount"></p><div class="list" id="rows"></div><p class="q" style="font-size:13px">薪資條：淡紅底＝你的期望月薪範圍；朱紅條＝起薪已超過期望上限；漸淡＝「以上」未標上限。距離為直線距離：職缺有寫捷運站就用車站位置，否則用行政區中心點。標記只有你自己看得到。</p></div>
+ <div class="wrap" id="listView"><div id="newban" hidden></div><details class="dbox"><summary>各區薪資行情</summary><div class="dstat" id="dstat"></div></details><p class="lcount q" id="lcount" hidden></p><div class="list" id="rows"></div></div>
 
 <style>
 .mapbox{position:relative;user-select:none;-webkit-user-select:none;height:min(72vh,680px);background:light-dark(#dfe9ef,#0d1418);overflow:hidden;touch-action:none;border-block:1px solid var(--line)}
@@ -414,13 +419,22 @@ function jobLink(j){const u=safe(j.url);if(u&&(isDirect(u)||j.source==='官網')
   return m[src]?{u:m[src]+k,t:'到 '+src+' 搜尋此職缺',d:false}:{u:'https://www.google.com/search?q='+k,t:'Google 搜尋此職缺',d:false}}
 const gmap=j=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(j.company+' '+j.area);
 
-function rowHTML(j){const [c,t]=level(j),a=pct(+j.min||LO),op=!j.max,b=op?Math.min(100,a+8):pct(+j.max),u=safe(j.url),dk=distOf(j),st=jobStation(j),mk=markOf(j),k=keyOf(j);
-  const r0=pct(S.salMin),r1=pct(S.salMax);
-  return `<div class="row${mk==='不考慮'?' dim':''}"><div class="who"><b>${isNewFor(j)?'<span class="new">新</span>':''}${esc(j.title)}</b><div class="m">${esc(j.company)}・${esc(j.area)}${st?`・近捷運${esc(st.n)}站`:''}</div>${dk!=null?(()=>{const cm=commute(j);return `<div class="dline"><span class="dist">${dk<0.3?'就在附近':`通勤約 ${cm.min} 分`}</span><span class="q">（${esc(cm.how)}・直線 ${dk.toFixed(1)} 公里・估算）</span></div>`})():''}${j._bm?(()=>{const p=payOf(j),r=Math.round((p/j._bm.m-1)*100);return `<div class="bm"><span class="${r>=5?'up':r<=-5?'dn':'eq'}">${r>=5?'高於':r<=-5?'低於':'接近'}行情${Math.abs(r)>=5?' '+Math.abs(r)+'%':''}</span><span class="q">同類「${esc(j._bm.cat)}」${esc(j._bm.scope)}中位 ${wan(j._bm.m)}（${j._bm.n} 筆）</span></div>`})():''}</div>
-  <div class="pay"><span class="num">${esc(payText(j))}</span><span class="tag ${c}">${t}</span></div>
-  <div class="bar" aria-hidden="true"><i class="rf" style="left:${r0}%;width:${Math.max(.8,r1-r0)}%"></i><i class="rg${c==='h'?' hi':''}${op?' op':''}" style="left:${a}%;width:${Math.max(1.2,b-a)}%"></i></div>
-  <div class="meta">${checks(j).map(([k,v])=>`<span class="${k}">${esc(v)}</span>`).join('')}${j.srcs&&j.srcs.length>1?`<span class="multi">多平台刊登 ×${j.srcs.length}</span>`:''}<span class="q">${(j.srcs&&j.srcs.length>1?j.srcs:[{s:j.source}]).map(x=>esc(x.s)).join('、')}・${esc(j.seen)}</span>
-  <label class="mk"><span class="sr">標記</span><select data-mk="${esc(k)}" class="${mk?'set':''}"><option value="">＋標記</option>${MARKS.map(m=>`<option${m===mk?' selected':''}>${m}</option>`).join('')}</select></label><span class="links">${(()=>{const L=jobLink(j);return `<a href="${esc(L.u)}" target="_blank" rel="noopener noreferrer" class="${L.d?'go':'srch'}">${L.t} ↗</a>`})()}${(j.srcs||[]).slice(1).map(x=>{const L=jobLink({...j,url:x.u,source:x.s});return `<a href="${esc(L.u)}" target="_blank" rel="noopener noreferrer" class="${L.d?'go':'srch'}">${esc(x.s)} ↗</a>`}).join('')}<a href="${esc(gmap(j))}" target="_blank" rel="noopener">Google 地圖 ↗</a></span></div></div>`}
+function rowHTML(j){const [c,t]=level(j),u=safe(j.url),dk=distOf(j),mk=markOf(j),k=keyOf(j),L=jobLink(j);
+  const tags=[];
+  if(j._bm){const r=Math.round((payOf(j)/j._bm.m-1)*100);tags.push(`<span class="tg ${r>=5?'up':r<=-5?'dn':'eq'}" title="同類「${esc(j._bm.cat)}」${esc(j._bm.scope)}月薪中位 ${wan(j._bm.m)}（${j._bm.n} 筆）">${r>=5?'高於行情 '+r+'%':r<=-5?'低於行情 '+(-r)+'%':'行情內'}</span>`)}
+  if(dk!=null){const cm=commute(j);tags.push(`<span class="tg cm" title="${esc(cm.how)}・直線 ${dk.toFixed(1)} 公里（估算）">${dk<0.3?'就在附近':'通勤 '+cm.min+' 分'}</span>`)}
+  for(const [kk,v] of checks(j))if(kk!=='q')tags.push(`<span class="tg ${kk==='warn'?'wn':'ok'}">${esc(v)}</span>`);
+  const alt=(j.srcs||[]).slice(1);
+  const dt=/^\d{4}-\d{2}-\d{2}/.test(String(j.seen))?String(j.seen).slice(5,10).replace('-','/'):'';
+  return `<article class="card${mk==='不考慮'?' dim':''}">
+  <h3>${isNewFor(j)?'<span class="new">新</span>':''}${esc(j.title)}</h3>
+  <p class="co">${esc(j.company)}<span>・${esc(parseArea(j.area).d||j.area)}</span></p>
+  <p class="pay"><b class="num">${esc(payText(j))}</b><span class="lv ${c}">${t}</span></p>
+  ${tags.length?`<div class="tgs">${tags.join('')}</div>`:''}
+  <div class="foot"><span class="src">${esc((j.srcs&&j.srcs.length>1?j.srcs:[{s:j.source}]).map(x=>x.s).join('・'))}${dt?' ・'+dt:''}${alt.length?` ${alt.map(x=>{const A=jobLink({...j,url:x.u,source:x.s});return `<a href="${esc(A.u)}" target="_blank" rel="noopener noreferrer">${esc(x.s)}↗</a>`}).join(' ')}`:''}</span>
+   <label class="mk"><span class="sr">標記</span><select data-mk="${esc(k)}" class="${mk?'set':''}"><option value="">☆ 標記</option>${MARKS.map(m=>`<option${m===mk?' selected':''}>${m}</option>`).join('')}</select></label>
+   <a class="go${L.d?'':' srch'}" href="${esc(L.u)}" target="_blank" rel="noopener noreferrer">${L.d?'查看職缺':'搜尋職缺'} ↗</a></div>
+  </article>`}
 
 function filtered(){return (F.jobs||[]).filter(match)}
 function inRange(j){if(!maxKm||!loc)return true;const d=distOf(j);return d!=null&&d<=maxKm}
@@ -431,31 +445,32 @@ let seenTimer=null;
 function scheduleSeen(all){if(seenTimer||!stLoaded||!all.length)return;seenTimer=setTimeout(()=>{const set=new Set(ST.seen);let ch=false;for(const j of (F.jobs||[]))if(!set.has(keyOf(j))){set.add(keyOf(j));ch=true}if(ch){ST.seen=[...set];saveState()}},6000)}
 document.addEventListener('change',async e=>{const s=e.target.closest('select[data-mk]');if(s){const k=s.dataset.mk;if(s.value)ST.marks[k]=s.value;else delete ST.marks[k];await saveState();renderList();return}
   if(e.target.id==='hideNo'){hideNo=e.target.checked;renderList()}});
-document.addEventListener('click',e=>{const k=e.target.closest('[data-km]');if(k){maxKm=+k.dataset.km;try{localStorage.setItem('jobradar.km',maxKm)}catch(x){}renderList();if(view==='map')drawMarks();return}const b=e.target.closest('[data-mf]');if(b){mf=b.dataset.mf;renderList();return}if(e.target.closest('#onlyNew')){onlyNew=!onlyNew;renderList()}});
+document.addEventListener('click',e=>{const k=e.target.closest('[data-km]');if(k){maxKm=+k.dataset.km;try{localStorage.setItem('jobradar.km',maxKm)}catch(x){}renderList();if(view==='map')drawMarks();return}const b=e.target.closest('[data-mf]');if(b){if(b.dataset.mf==='new'){onlyNew=!onlyNew;mf='all'}else{mf=b.dataset.mf;onlyNew=false}renderList();return}if(e.target.closest('#onlyNew')){onlyNew=!onlyNew;renderList()}});
 function sorted(list){const s=sortMode;return list.slice().sort((a,b)=>{if(s==='dist'){const x=commute(a)?.min,y=commute(b)?.min;if(x!=null||y!=null)return (x??1e9)-(y??1e9)}if(s==='date')return (pd(b.seen)||0)-(pd(a.seen)||0);return (+(b.max||b.min)||0)-(+(a.max||a.min)||0)})}
 
 function regionText(){return CITIES.filter(c=>S.regions[c]).map(c=>S.regions[c].includes('*')?c+'（不限）':c+'：'+S.regions[c].join('、')).join('；')||'未選擇'}
 function renderHead(){const ts=F.updatedAt?new Date(F.updatedAt):null;
   $('#upd').textContent=ts&&!isNaN(ts)?ts.toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})+'（台北）':(loaded?'尚無資料':'讀取中…');
-  if($('#srcn'))$('#srcn').textContent=(F.sources||[]).length;
-  $('#srcs').innerHTML=(F.sources||[]).filter(s=>safe(s.url)).map(s=>`<a href="${esc(safe(s.url))}" target="_blank" rel="noopener">${esc(s.name)} ↗</a>`).join('')}
+}
 function renderList(){renderHead();if($('#results').hidden)return;
   const all=filtered(),hi=all.filter(j=>(+j.min||0)>S.salMax).length;
   const nw=all.filter(isNewFor),nwHi=nw.filter(j=>(+j.min||0)>S.salMax);
-  $('#newban').hidden=!(prevSeen&&nw.length);
+  $('#newban').hidden=true;
   if(prevSeen&&nw.length)$('#newban').innerHTML=`<b>自上次查看後新增 <span class="num">${nw.length}</span> 筆</b>${nwHi.length?`，其中 <b class="hot">${nwHi.length} 筆起薪高於期望上限</b>（${nwHi.slice(0,3).map(j=>esc(j.company.replace(/股份有限公司|有限公司/g,''))+' '+esc(fmt(j.min))).join('、')}）`:''}<button class="btn" id="onlyNew" aria-pressed="${onlyNew}">${onlyNew?'顯示全部':'只看新職缺'}</button>`;
   const cnt={};for(const j of all){const m=markOf(j);if(m)cnt[m]=(cnt[m]||0)+1}
-  $('#mfil').innerHTML=[['all','全部'],...MARKS.slice(0,3).map(m=>[m,m])].map(([v,l])=>`<button class="chip" data-mf="${v}" aria-pressed="${mf===v}">${l}${v!=='all'&&cnt[v]?` ${cnt[v]}`:''}</button>`).join('')+`<label class="hide"><input type="checkbox" id="hideNo" ${hideNo?'checked':''}> 隱藏「不考慮」${cnt['不考慮']?`（${cnt['不考慮']}）`:''}</label>`;
-  const dch=$('#dchips');dch.hidden=!loc;if(loc)dch.innerHTML='<span>距離</span>'+[0,1,3,5,10].map(k=>`<button data-km="${k}" aria-pressed="${maxKm===k}">${k?k+' 公里內':'不限'}</button>`).join('');
-  let vis=all.filter(j=>inRange(j)&&(mf==='all'||markOf(j)===mf)&&!(hideNo&&markOf(j)==='不考慮')&&(!onlyNew||isNewFor(j)));
-  const list=sorted(vis);$('#lcount').textContent=`顯示 ${list.length} 筆・依${{max:'薪資上限高→低',dist:'離你的距離近→遠',date:'資料時間新→舊'}[sortMode]}排序`;
-  const ds=distStats(all);$('#dstat').innerHTML=ds.length?'<span class="q">各區行情（區內職缺月薪上限中位數）</span>'+ds.map(d=>`<span class="ds${d.med>S.salMax?' hi':''}"><b>${esc(d.d)}</b> <span class="num">${esc(wan(d.med))}</span><small>${d.n}筆</small></span>`).join(''):'';
-  $('#rTitle').innerHTML=`找到 <span class="num">${all.length}</span> 筆符合的職缺，<span class="num">${hi}</span> 筆起薪高於期望上限`;
+  const fl=[['all','全部',all.filter(j=>markOf(j)!=='不考慮').length],...(prevSeen&&nw.length?[['new','新職缺',nw.length]]:[]),...MARKS.map(m=>[m,m,cnt[m]||0]).filter(x=>x[2])];
+  $('#mfil').innerHTML=fl.map(([v,l,n])=>`<button class="chip${v==='new'?' hot':''}" data-mf="${v}" aria-pressed="${(v==='new'?onlyNew:(!onlyNew&&mf===v))}">${l} ${n}</button>`).join('');
+  $('#kmWrap').hidden=!loc;$('#kmSel').value=String(maxKm);$('#sortSel').value=sortMode;$('#sortSel').querySelector('[value=dist]').disabled=!loc;
+  let vis=all.filter(j=>inRange(j)&&(onlyNew?isNewFor(j)&&markOf(j)!=='不考慮':mf==='all'?markOf(j)!=='不考慮':markOf(j)===mf));
+  const list=sorted(vis);$('#lcount').textContent=`共 ${list.length} 筆`;
+  const ds=distStats(all);$('#dstat').innerHTML=ds.length?'<p class="q" style="width:100%;margin:0 0 6px">區內職缺月薪上限中位數</p>'+ds.map(d=>`<span class="ds${d.med>S.salMax?' hi':''}"><b>${esc(d.d)}</b> <span class="num">${esc(wan(d.med))}</span><small>${d.n}筆</small></span>`).join(''):'';
+  $('#rTitle').innerHTML=`<span class="num">${all.length}</span> 筆職缺符合條件`;$('#rSub').innerHTML=hi?`其中 <b class="hot">${hi} 筆</b>起薪就高於你的期望上限`:'';
   const dl={1:'本日',3:'三日內',7:'一週內',14:'兩週內',30:'一個月內',90:'三個月內',180:'半年內',365:'一年內'}[S.days]||S.days+'天內';
-  $('#sum').textContent=[`${wan(S.salMin)}–${wan(S.salMax)}`,regionText(),[...S.cats.map(c=>(CATS.find(x=>x[0]===c)||[0,''])[1].split('／')[0]),...S.keywords].join('、'),`${S.shift}・${S.holiday}`,dl+'更新'].join('｜');
-  $('#queued').textContent='職缺每天 07:49、12:49、18:49 自動更新；你的條件、位置和標記只存在這台手機或電腦。';
+  const nc=S.cats.includes('j_any')?'全部職類':S.cats.length+S.keywords.length+' 個職類';
+  $('#sum').innerHTML=[`${wan(S.salMin)}–${wan(S.salMax)}`,regionText().replace(/；/g,'、'),nc,[S.shift,S.holiday].filter(x=>x!=='不拘').join('・'),dl].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('');
+  
   const b=(F.benchmarks||[]).map(x=>`${x.label} 中位數 ${fmt(x.median)}`).join('；');
-  $('#foot').textContent=(b?'行情參考（104 薪資情報）：'+b+'。':'')+'職缺資料由每日自動搜尋整理，投遞前請以原職缺頁為準。';
+  $('#foot').innerHTML='台灣就業通職缺於開啟網頁時即時更新，104、1111、518、yes123 每日自動搜尋一次。你的條件、位置和標記只存在這台手機或電腦。投遞前請以原職缺頁為準。'+((F.sources||[]).length?'<br>職缺來源：'+(F.sources||[]).filter(x=>safe(x.url)).map(x=>`<a href="${esc(safe(x.url))}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join('、'):'');
   if(sortMode==='dist'&&!loc)$('#rows').innerHTML='<div class="empty">還沒設定你的位置。<button class="btn" data-openloc>設定我的位置</button></div>'+list.map(rowHTML).join('');
   else $('#rows').innerHTML=list.length?list.map(rowHTML).join(''):(all.length?'<div class="empty">這個標記篩選下沒有職缺。</div>':'<div class="empty">目前條件下沒有職缺。可以按「修改條件」放寬地區、關鍵字或容許差距。</div>');
   scheduleSeen(all)
@@ -463,18 +478,17 @@ function renderList(){renderHead();if($('#results').hidden)return;
 
 /* ---------- setup form ---------- */
 function drawSetup(){
-  const cb=([id,n,h])=>`<button type="button" class="cat" data-cat="${id}" aria-pressed="${S.cats.includes(id)}"><b>${n}</b><small>${h}</small></button>`;
-  $('#cats').innerHTML=BASIC.map(id=>CATS.find(x=>x[0]===id)).map(cb).join('');
+  const cb=([id,n,h])=>`<button type="button" class="chip" data-cat="${id}" aria-pressed="${S.cats.includes(id)}">${n}</button>`;
+  $('#cats').innerHTML=[...BASIC.map(id=>CATS.find(x=>x[0]===id)),...CATS.filter(x=>!BASIC.includes(x[0])&&!/^[jk]/.test(x[0]))].map(cb).join('');
   const chip=id=>{const x=CATS.find(c=>c[0]===id);return `<button type="button" class="chip tk" data-cat="${id}" aria-pressed="${S.cats.includes(id)}">${esc(x[1])}</button>`};
-  $('#cats2').innerHTML='<p class="h" style="grid-column:1/-1;margin:4px 0 0"><b>行政相關細項</b></p>'+CATS.filter(x=>!BASIC.includes(x[0])&&!/^[jk]/.test(x[0])).map(cb).join('')
-   +`<div class="tree" style="grid-column:1/-1"><p class="h" style="margin:14px 0 6px"><b>所有職務類別</b>（分類參考 104 人力銀行，可複選）</p>
+  $('#cats2').innerHTML=`<div class="tree">
    <input class="tq" id="treeQ" type="search" placeholder="搜尋職務類別，例如：會計、司機、設計" value="${esc(treeQ)}">
    <div class="tkw">${chip('j_any')}</div>`
    +TREE104.map(([a,ms],ai)=>{const ids=KID[ai],n=ids.filter(id=>S.cats.includes(id)).length;
      const mm=ms.map(([m,xs],mi)=>{return `<div class="tm"><h4>${esc(m)}</h4><div class="tkw">${xs.map((x,xi)=>chip(`k${ai}_${mi}_${xi}`)).join('')}</div></div>`}).join('');
      return `<details class="tb" data-big="${ai}" ${treeOpen.has(ai)?'open':''}><summary><span>${esc(a)}</span>${n?`<em>已選 ${n}</em>`:''}</summary><div class="tbody"><button type="button" class="tall" data-all="${ai}">${n===ids.length?'取消全選':'全選此類'}</button>${mm}</div></details>`}).join('')
    +'<p class="h" id="treeNone" hidden>找不到符合的類別，可改用下方「其他關鍵字」。</p></div>';applyTreeQ();
-  const na=S.cats.filter(c=>!BASIC.includes(c)).length;$('#moreSum').textContent='更多職務類別'+(na?`（已選 ${na} 項）`:'');
+  const na=S.cats.filter(c=>/^[jk]/.test(c)).length;$('#moreSum').textContent='所有職務類別（參考 104 分類）'+(na?`・已選 ${na}`:'');
   $('#kw').innerHTML=S.keywords.map((k,i)=>`<span class="chip" aria-pressed="false">${esc(k)}<button type="button" class="x" data-kwx="${i}" aria-label="刪除 ${esc(k)}">✕</button></span>`).join('')||'<span class="q" style="font-size:13px">（無）</span>';
   $('#srcSel').innerHTML=SRCS.map(x=>`<button type="button" class="chip" data-src="${x}" aria-pressed="${S.src.includes(x)}">${x}</button>`).join('');
   $('#salQuick').innerHTML=[[30000,35000],[33000,35000],[35000,40000],[40000,45000],[45000,60000]].map(([a,b])=>`<button type="button" class="chip" data-sq="${a},${b}" aria-pressed="${S.salMin===a&&S.salMax===b}">${a/1000}K–${b/1000}K</button>`).join('');
@@ -536,6 +550,8 @@ $('#goBtn').addEventListener('click',async()=>{
 /* ---------- view switch ---------- */
 $$('.seg button').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#listView').hidden=view!=='list';$('#mapView').hidden=view!=='map';if(view==='map')drawMap()}));
 {const qi=$('#q');let qt=null;qi.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{qtext=qi.value.trim();renderList();if(view==='map')drawMarks()},250)});$('#qform').addEventListener('submit',e=>{e.preventDefault();qtext=qi.value.trim();qi.blur();renderList();if(view==='map')drawMarks()})}
+$('#sortSel').addEventListener('change',e=>{const v=e.target.value;if(v==='dist'&&!loc){e.target.value=sortMode;openLoc();return}sortMode=v;renderList()});
+$('#kmSel').addEventListener('change',e=>{maxKm=+e.target.value;try{localStorage.setItem('jobradar.km',maxKm)}catch(x){}renderList();if(view==='map')drawMarks()});
 $$('.sorts button').forEach(b=>b.addEventListener('click',()=>{sortMode=b.dataset.s;$$('.sorts button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(sortMode==='dist'&&!loc)openLoc();renderList()}));
 /* location sheet */
 function openLoc(){renderLoc();$('#addrMsg').textContent='';$('#gpsMsg').textContent='';$('#stIn').value='';drawSt('');$('#locSheet').hidden=false;setTimeout(()=>$('#addrIn').focus(),50)}
@@ -683,5 +699,41 @@ function goLive(){
 }
 }
 </script>
+<style>
+/* ---- 2026-12 介面整理 ---- */
+.catc{gap:8px}.catc .chip{font-size:15px}.sub2{margin:10px 0 8px;font-weight:700;color:var(--ink)}
+#moreCats{margin-top:14px}
+.rhead h1{font-size:clamp(26px,7vw,34px);line-height:1.2;margin:18px 0 4px}
+.rsub{margin:0 0 10px;color:var(--mute);font-size:15px}.rsub .hot{color:var(--acc)}
+.condl{display:flex;gap:10px;align-items:flex-start;margin:6px 0 14px}
+.cchips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.cchips span{font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn.sm{min-height:34px;padding:0 12px;font-size:14px;flex:none}
+.tools{display:flex;gap:8px;align-items:center;margin:4px 0 10px}.tools .locbtn{flex:1;min-width:0}
+.qbox{display:block;margin:0 0 10px}.qbox input{width:100%}
+.fbar{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;border-bottom:2px solid var(--ink)}
+.fbar>*{flex:none}.fbar .mfil{display:flex;gap:6px;padding:0;flex-wrap:nowrap}
+.fsel select{min-height:36px;border:1px solid var(--ink);border-radius:99px;background:var(--bg);color:var(--ink);padding:0 10px;font:inherit;font-size:14px;font-weight:700}
+.mfil .chip{min-height:36px;font-size:14px;white-space:nowrap}.mfil .chip.hot{border-color:var(--acc);color:var(--acc)}.mfil .chip.hot[aria-pressed=true]{background:var(--acc);color:#fff}
+.dbox{margin:8px 0 0;font-size:14px}.dbox summary{cursor:pointer;color:var(--mute);padding:6px 0}.dbox .dstat{flex-wrap:wrap;overflow:visible}
+.lcount{border:0;padding:6px 0 0}
+.card{padding:16px 0;border-bottom:1px solid var(--line)}
+.card h3{font-size:17px;line-height:1.4;margin:0}
+.card .co{margin:3px 0 0;font-size:14px;color:var(--mute)}
+.card .pay{margin:8px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.card .pay .num{font-size:22px;line-height:1.1}
+.card .lv{font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;border:1px solid currentColor}.lv.h{color:var(--acc)}.lv.u{color:var(--ink)}.lv.n{color:var(--mute)}
+.tgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tg{font-size:13px;line-height:1;padding:6px 8px;border-radius:6px;background:var(--card);color:var(--ink)}
+.tg.up{background:#e3f6ec;color:#0a7a4c;font-weight:700}.tg.dn{background:#fdece4;color:#b3400c;font-weight:700}.tg.eq{color:var(--mute)}
+.tg.cm{background:#e8f0fe;color:#1a56c4;font-weight:700}.tg.wn{background:#fdece4;color:#b3400c}
+@media (prefers-color-scheme:dark){.tg.up{background:#10301f;color:#5fd39a}.tg.dn,.tg.wn{background:#3a1a10;color:#ff9b73}.tg.cm{background:#132545;color:#8ab4ff}}
+.card .foot{display:flex;align-items:center;gap:8px;margin-top:12px}
+.card .src{flex:1;min-width:0;font-size:12px;color:var(--mute)}.card .src a{color:var(--mute);margin-left:4px}
+.card .mk select{min-height:36px}
+.card a.go{flex:none;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border-radius:99px;white-space:nowrap}
+.card a.go.srch{background:none;color:var(--ink);border:1px solid var(--ink)}
+.card.dim{opacity:.5}
+.card .new{font-size:12px;vertical-align:2px}
+</style>
 </body>
 </html>
