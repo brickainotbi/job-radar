@@ -45,7 +45,7 @@ function pick(r, all) {
   const note = [g('WKTIME'), ['', '無', '不拘'].includes(exp) ? '經歷不拘' : '經歷' + exp, /駐/.test(title) ? '駐點' : ''].filter(Boolean).join('；').slice(0, 40);
   const st = [...new Set([...(title + ' ' + g('JOB_DETAIL')).matchAll(/([一-鿿\/0-9A-Za-z]{1,8})站/g)].map(x => x[1]))].slice(0, 8);
   const m = area.match(/^(台北市|新北市|新竹市|新竹縣)\S{1,3}?[區市鎮鄉]/);
-  return { title, company, area: m ? m[0] : area, min: lo, max: hi && hi >= lo ? hi : null, source: '就業通', seen, note, url, st };
+  return { title, company, area: m ? m[0] : area, min: lo, max: hi && hi >= lo ? hi : null, source: '就業通', seen, note, url, st, c1: g('CJOB_NAME1'), c2: g('CJOB_NAME2') };
 }
 
 // ---- 其他人力銀行：透過 Tavily 搜尋（免費額度），不直接連線人力銀行網站 ----
@@ -168,7 +168,7 @@ export default {
     if (u.pathname === '/banks') return banks(env, ctx);
     const zip = u.searchParams.get('zip'), all = u.searchParams.get('all') === '1';
     if (u.pathname !== '/ws' || !ZIPS.has(zip)) return new Response('{"error":"bad request"}', { status: 400, headers: CORS });
-    const cache = caches.default, key = new Request('https://cache.job-radar/ws' + (all ? '-all/' : '/') + zip);
+    const cache = caches.default, key = new Request('https://cache.job-radar/ws2' + (all ? '-all/' : '/') + zip);
     const hit = await cache.match(key);
     if (hit) return hit;
     let xml = '';
