@@ -9,6 +9,7 @@ from datetime import datetime, timedelta, timezone
 TZ = timezone(timedelta(hours=8))
 NOW = datetime.now(TZ)
 TODAY = NOW.strftime('%Y-%m-%d')
+BASE = '2026-12-26'                     # 啟用日當天就有的職缺不算「新增」
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; job-radar; +https://brickainotbi.github.io/job-radar/jobs.html)'}
 SINICA = 'https://www.sinica.edu.tw'
 DISTRICTS = '中正 大同 中山 松山 大安 萬華 信義 士林 北投 內湖 南港 文山'.split()
@@ -196,7 +197,7 @@ def sinica():
         j = {'id': 's' + i, 'sid': i, 'src': '中研院', 'n': title, 'u': '中研院' + unit.replace('中央研究院', ''), 'area': '台北市南港區',
              'p': p, 'pay': pay, 'pn': pn, 'd': g('截止日期')[:10] or r['d'], 'url': f'{SINICA}/recruitment_content/53/{i}',
              'w': short(g('工作內容') or r['w'], 130), 'doc': short(g('應備文件'), 110),
-             'm': (re.search(r'[\w.+-]+@[\w.-]+\w', g('電子信箱')) or [''])[0], 'org': ['sinica']}
+             'm': (re.search(r'[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', g('電子信箱')) or [''])[0], 'org': ['sinica']}
         j['tg'] = tags(title, g('工作內容') or r['w'], g('應徵資格'), extra)
         out.append(judge(j, title, g('工作內容') or r['w'], g('應徵資格'), extra))
     return rows, out
@@ -240,6 +241,10 @@ def deadline(t):
     return ''
 
 
+CAMPUS = {'政治大學': '文山區', '師範大學': '大安區', '灣大學': '大安區', '臺北教育大學': '大安區', '臺北科技大學': '大安區', '臺灣科技大學': '大安區', '台灣科技大學': '大安區', '陽明': '北投區',
+          '東吳': '士林區', '文化大學': '士林區', '銘傳': '士林區', '實踐': '中山區', '大同大學': '中山區', '世新': '文山區', '臺北護理': '北投區', '臺北藝術': '北投區', '臺北醫學': '信義區', '臺北市立大學': '中正區'}
+
+
 def nstc():
     links = {}
     for n in range(1, 16):
@@ -256,7 +261,8 @@ def nstc():
     out, cut = [], (NOW - timedelta(days=60)).strftime('%Y-%m-%d')
     for i, t in links.items():
         if not re.search(r'專任助理(?!教授)|計畫助理|行政|專員|助理.{0,3}名|專案人員|計畫人員|研究助理', t): continue
-        if re.search(r'教授|教師|博士後|講師|兼任|實驗室|生技|生醫|醫學|細胞|化學|物理|材料|機械|電機|藥|護理|生命科學|農|獸醫|海洋|資工|工程', t): continue
+        if re.search(r'中央研究院|中研院', t): continue      # 由中研院招募網提供，避免重複
+        if re.search(r'工讀|學生|教授|教師|博士後|講師|兼任|實驗室|生技|生醫|醫學|細胞|化學|物理|材料|機械|電機|藥|護理|生命科學|農|獸醫|海洋|資工|工程', t): continue
         try: page = html.unescape(get(f'{NSTC}/folksonomy/detail/{i}?l=ch', tries=2, timeout=45).decode('utf-8', 'replace'))
         except Exception as e: print('nstc detail', i, e); continue
         time.sleep(.5)
@@ -270,6 +276,8 @@ def nstc():
         if (d and d < TODAY) or (not d and seen < cut): continue
         area = district(x) or district(t)
         if not area and re.search(r'臺灣大學|台灣大學|臺北|台北|政治大學|師範大學|陽明|東吳|世新|實踐|中研院|中央研究院|文化大學|銘傳', t): area = '台北市'
+        if area == '台北市':
+            area += next((v for k, v in CAMPUS.items() if k in t), '')
         if not re.match('台北市|新北市', area): continue
         org = re.search(r'((?:國立|私立|臺北市立|台北市立|財團法人)?[\u4e00-\u9fff]{2,10}?(?:大學|研究院|基金會|學院|中心|醫院))', t)
         p, pay, pn = salary(x)
@@ -279,7 +287,7 @@ def nstc():
         if org and title.startswith(org[1]): title = title[len(org[1]):].strip(' －-_【】') or title
         title = re.sub(r'^(誠徵|徵求|徵聘|招募|徵)\s*', '', title)
         j = {'id': 'n' + i[:12], 'src': '國科會', 'n': short(title, 46), 'u': org[1] if org else '大學或研究單位', 'area': area, 'p': p, 'pay': pay, 'pn': pn, 'd': d,
-             'url': f'{NSTC}/folksonomy/detail/{i}?l=ch', 'w': short(work, 130), 'doc': '', 'm': (re.search(r'[\w.+-]+@[\w.-]+\w', x) or [''])[0]}
+             'url': f'{NSTC}/folksonomy/detail/{i}?l=ch', 'w': short(work, 130), 'doc': '', 'm': (re.search(r'[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', x) or [''])[0]}
         j['org'] = orgs(t + (org[1] if org else '')) or ['school', 'univ']
         j['tg'] = tags(title, x, x)
         out.append(judge(j, title, x, x, ''))
@@ -350,6 +358,8 @@ def main():
         cnt[j['src']] = cnt.get(j['src'], 0) + 1
         if cnt[j['src']] > lim.get(j['src'], 999): continue
         j['first'] = first.get(j['id'], TODAY if old.get('base') else '')
+        if j['first'] <= BASE: j['first'] = ''
+        j['n'] = re.sub(r'[（(][^（()）]*https?://[^）)]*[）)]|https?://\S+', '', j['n']).strip(' *')
         res.append(j)
     if len(res) < 10: raise SystemExit('太少職缺，保留舊資料')
     json.dump({'base': 1, 'updatedAt': NOW.isoformat(timespec='minutes'), 'sources': src, 'jobs': res}, open('jobs-data.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
