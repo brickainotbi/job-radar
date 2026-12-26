@@ -220,21 +220,21 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
 </style>
 <main id="results" hidden>
  <div class="wrap">
-  <div class="rhead">
-   <h1 id="rTitle">—</h1>
-   <p class="rsub" id="rSub"></p>
-   <div class="condl"><div class="cchips" id="sum"></div><button class="btn sm" id="edit" type="button">修改條件</button></div>
+  <div class="legacy" hidden>
+   <h1 id="rTitle0"></h1><p id="rSub"></p><div id="sum"></div><button id="edit" type="button"></button>
+   <div class="seg" role="group"><button data-v="list" aria-pressed="true">列表</button><button data-v="map" aria-pressed="false">地圖</button></div>
+   <select id="sortSel"><option value="max"></option><option value="dist"></option><option value="date"></option></select>
+   <label id="kmWrap"><select id="kmSel"><option value="0"></option><option value="1"></option><option value="3"></option><option value="5"></option><option value="10"></option></select></label>
   </div>
-  <div class="tools">
-   <div class="seg" role="group" aria-label="檢視方式"><button data-v="list" aria-pressed="true">列表</button><button data-v="map" aria-pressed="false">地圖</button></div>
-   <button class="locbtn" id="locBtn" type="button"><i class="pinico"></i><span id="locTxt">設定我的位置</span></button>
-  </div>
-  <form class="qbox" id="qform" role="search"><input id="q" type="search" placeholder="🔍 搜尋職稱、公司或行政區" aria-label="搜尋職缺" enterkeyhint="search"></form>
-  <div class="fbar">
-   <label class="fsel"><span class="sr">排序</span><select id="sortSel" aria-label="排序"><option value="max">薪資高→低</option><option value="dist">通勤近→遠</option><option value="date">最新刊登</option></select></label>
-   <label class="fsel" id="kmWrap" hidden><span class="sr">距離</span><select id="kmSel" aria-label="距離範圍"><option value="0">距離不限</option><option value="1">1 公里內</option><option value="3">3 公里內</option><option value="5">5 公里內</option><option value="10">10 公里內</option></select></label>
-   <div class="mfil" id="mfil"></div>
-  </div>
+ </div>
+ <div class="appbar">
+  <div class="ab1"><form class="qbox2" id="qform" role="search"><input id="q" type="search" placeholder="搜尋職稱、公司或行政區" aria-label="搜尋職缺" enterkeyhint="search"></form>
+   <button class="locb" id="locBtn" type="button" aria-label="設定我的位置"><span class="pe">📍</span><span id="locTxt" class="sr">設定我的位置</span></button></div>
+  <div class="ab2" id="fchips"></div>
+ </div>
+ <div class="wrap">
+  <div class="info"><span id="rTitle"></span><span id="rUpd" class="q"></span></div>
+  <div class="mfil" id="mfil"></div>
   <div class="sorts" hidden><button data-s="max"></button><button data-s="dist"></button><button data-s="date"></button></div>
   <div id="dchips" hidden></div>
  </div>
@@ -319,6 +319,8 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<button class="fab" id="fab" type="button" hidden>🗺 地圖</button>
+<div class="sheet" id="pickSheet" hidden role="dialog" aria-modal="true"><div class="panel"><div class="ph"><span id="pickT"></span><button id="closePick" aria-label="關閉">✕</button></div><div class="pbody" id="pickB"></div></div></div>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -452,6 +454,32 @@ function regionText(){return CITIES.filter(c=>S.regions[c]).map(c=>S.regions[c].
 function renderHead(){const ts=F.updatedAt?new Date(F.updatedAt):null;
   $('#upd').textContent=ts&&!isNaN(ts)?ts.toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})+'（台北）':(loaded?'尚無資料':'讀取中…');
 }
+
+const SORTN={max:'薪資',dist:'距離',date:'最新'};
+function renderFChips(){const nc=S.cats.includes('j_any')?'全部職類':`職類 ${S.cats.length+S.keywords.length}`;
+  const rc=Object.keys(S.regions||{}).length,rg=Object.entries(S.regions||{}).map(([c,d])=>c.replace(/市|縣/,'')+(d&&d.length?` ${d.length} 區`:'')).join('・')||'地區';
+  const cond=[S.shift,S.holiday].filter(x=>x!=='不拘').join('・')||'工作條件';
+  $('#fchips').innerHTML=[['sort',`排序：${SORTN[sortMode]}${loc&&maxKm?` ${maxKm}km內`:''}`,true],['sal',`${wan(S.salMin)}–${wan(S.salMax)}`],['reg',rg.length>12?rc+' 個縣市':rg],['cat',nc],['cond',cond]]
+   .map(([k,l,on])=>`<button type="button" class="fc${on?' on':''}" data-fc="${k}">${esc(l)} ▾</button>`).join('')}
+function openPick(t,html){$('#pickT').textContent=t;$('#pickB').innerHTML=html;$('#pickSheet').hidden=false}
+function closePick(){$('#pickSheet').hidden=true}
+$('#closePick').addEventListener('click',closePick);$('#pickSheet').addEventListener('click',e=>{if(e.target.id==='pickSheet')closePick()});
+function sortSheet(){const o=(v,l,d)=>`<button type="button" class="opt" data-ps="${v}" aria-pressed="${sortMode===v}"><b>${l}</b><small>${d}</small></button>`;
+  openPick('排序方式',o('max','薪資高 → 低','依月薪上限排序')+o('dist','距離近 → 遠',loc?`依通勤時間，從「${esc(meName())}」出發`:'需要先設定你的位置')+o('date','最新刊登','依職缺更新日期')
+   +(loc?`<p class="h" style="margin:16px 0 8px">只看多遠以內</p><div class="chips">${[0,1,3,5,10].map(k=>`<button type="button" class="chip" data-pk="${k}" aria-pressed="${maxKm===k}">${k?k+' 公里內':'不限'}</button>`).join('')}</div>`:''))}
+function salSheet(){openPick('期望月薪',`<div class="chips">${[[30000,35000],[33000,35000],[35000,40000],[40000,45000],[45000,60000],[50000,70000]].map(([a,b])=>`<button type="button" class="chip" data-psal="${a},${b}" aria-pressed="${S.salMin===a&&S.salMax===b}">${wan(a)}–${wan(b)}</button>`).join('')}</div><p class="h" style="margin-top:14px">要自訂金額或容許差距，請到「修改全部條件」。</p><button type="button" class="btn" data-pgo="2" style="margin-top:8px">修改全部條件</button>`)}
+function goStep(n){closePick();drawSetup();show('setup');const sec=$$('#setup .step')[n-1];if(sec)setTimeout(()=>sec.scrollIntoView({block:'start'}),30)}
+$('#fchips').addEventListener('click',e=>{const b=e.target.closest('[data-fc]');if(!b)return;const k=b.dataset.fc;
+  if(k==='sort')sortSheet();else if(k==='sal')salSheet();else goStep({reg:3,cat:1,cond:4}[k])});
+$('#pickB').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.ps){const v=t.dataset.ps;if(v==='dist'&&!loc){closePick();openLoc();return}sortMode=v;closePick();renderList();return}
+  if(t.dataset.pk!=null){maxKm=+t.dataset.pk;try{localStorage.setItem('jobradar.km',maxKm)}catch(x){}closePick();renderList();if(view==='map')drawMarks();return}
+  if(t.dataset.psal){const [a,b]=t.dataset.psal.split(',').map(Number);S.salMin=a;S.salMax=b;try{localStorage.setItem('jobradar.settings',JSON.stringify(S))}catch(x){}closePick();renderList();if(view==='map')drawMarks();return}
+  if(t.dataset.pgo)goStep(+t.dataset.pgo)});
+$('#fab').addEventListener('click',()=>{const to=view==='map'?'list':'map';const b=document.querySelector(`.seg [data-v="${to}"]`);if(b)b.click();syncFab()});
+function syncFab(){$('#fab').textContent=view==='map'?'☰ 列表':'🗺 地圖';$('#fab').hidden=$('#results').hidden}
+const _mir=()=>{const n=$('#dbnote').textContent.trim();$('#rUpd').textContent=n||('更新 '+$('#upd').textContent.replace(/（台北）/,''))};
+new MutationObserver(_mir).observe($('#dbnote'),{childList:true,characterData:true,subtree:true});new MutationObserver(_mir).observe($('#upd'),{childList:true,characterData:true,subtree:true});
 function renderList(){renderHead();if($('#results').hidden)return;
   const all=filtered(),hi=all.filter(j=>(+j.min||0)>S.salMax).length;
   const nw=all.filter(isNewFor),nwHi=nw.filter(j=>(+j.min||0)>S.salMax);
@@ -464,7 +492,7 @@ function renderList(){renderHead();if($('#results').hidden)return;
   let vis=all.filter(j=>inRange(j)&&(onlyNew?isNewFor(j)&&markOf(j)!=='不考慮':mf==='all'?markOf(j)!=='不考慮':markOf(j)===mf));
   const list=sorted(vis);$('#lcount').textContent=`共 ${list.length} 筆`;
   const ds=distStats(all);$('#dstat').innerHTML=ds.length?'<p class="q" style="width:100%;margin:0 0 6px">區內職缺月薪上限中位數</p>'+ds.map(d=>`<span class="ds${d.med>S.salMax?' hi':''}"><b>${esc(d.d)}</b> <span class="num">${esc(wan(d.med))}</span><small>${d.n}筆</small></span>`).join(''):'';
-  $('#rTitle').innerHTML=`<span class="num">${all.length}</span> 筆職缺符合條件`;$('#rSub').innerHTML=hi?`其中 <b class="hot">${hi} 筆</b>起薪就高於你的期望上限`:'';
+  $('#rTitle').innerHTML=`<b class="hot">${all.length}</b> 筆${hi?`・<b class="hot">${hi}</b> 筆高於期望`:''}`;renderFChips();$('#rSub').innerHTML=hi?`其中 <b class="hot">${hi} 筆</b>起薪就高於你的期望上限`:'';
   const dl={1:'本日',3:'三日內',7:'一週內',14:'兩週內',30:'一個月內',90:'三個月內',180:'半年內',365:'一年內'}[S.days]||S.days+'天內';
   const nc=S.cats.includes('j_any')?'全部職類':S.cats.length+S.keywords.length+' 個職類';
   $('#sum').innerHTML=[`${wan(S.salMin)}–${wan(S.salMax)}`,regionText().replace(/；/g,'、'),nc,[S.shift,S.holiday].filter(x=>x!=='不拘').join('・'),dl].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('');
@@ -536,7 +564,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden
 $('#okReg').addEventListener('click',()=>{S.regions=Object.keys(draft).length?draft:{'台北市':['*']};drawSetup();closeSheet()});
 
 /* ---------- screens ---------- */
-function show(id){for(const s of ['setup','searching','results'])$('#'+s).hidden=s!==id;window.scrollTo(0,0)}
+function show(id){for(const s of ['setup','searching','results'])$('#'+s).hidden=s!==id;document.body.classList.toggle('inres',id==='results');window.scrollTo(0,0);if(typeof syncFab==='function')syncFab()}
 $('#edit').addEventListener('click',()=>{drawSetup();show('setup')});
 $('#goBtn').addEventListener('click',async()=>{
   S.confirmedAt=new Date().toISOString();show('searching');if(liveAll!==null&&wantAll()!==liveAll)setTimeout(goLive,0);
@@ -701,6 +729,19 @@ function goLive(){
 </script>
 <style>
 /* ---- 2026-12 介面整理 ---- */
+body.inres header.top{display:none}
+.appbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px 8px}
+.ab1{display:flex;gap:8px;max-width:960px;margin:0 auto}.qbox2{flex:1;margin:0}.qbox2 input{width:100%;height:44px;border:0;border-radius:12px;background:var(--card);padding:0 14px 0 38px;font:inherit;font-size:15px;color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23998' stroke-width='2.5'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center}
+.locb{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}.locb .pinico{background:#fff!important;box-shadow:none!important}.locb .pe{font-size:20px;line-height:1}.locb.unset{background:var(--card)}.locb:not(.unset){background:#1a73e8}
+.ab2{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px auto 0;max-width:960px}.ab2::-webkit-scrollbar{display:none}
+.fc{flex:none;min-height:36px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 12px;font:inherit;font-size:14px;white-space:nowrap;cursor:pointer}.fc.on{border-color:var(--ink);font-weight:700}
+.info{display:flex;flex-direction:column;gap:2px;padding:12px 0 4px;font-size:16px}.info .hot{color:var(--acc)}.info #rUpd{font-size:12px}
+#results .mfil{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;padding:6px 0 10px;border-bottom:2px solid var(--ink)}
+.fab[hidden]{display:none}.fab{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:12px 22px;font:inherit;font-weight:700;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+.pbody{padding:8px 16px 24px;overflow:auto}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 14px;margin:8px 0 0;font:inherit;cursor:pointer}.opt small{color:var(--mute);font-size:13px}.opt[aria-pressed=true]{border:2px solid var(--acc)}.opt[aria-pressed=true] b{color:var(--acc)}
+#listView{padding-bottom:80px}
+
 .catc{gap:8px}.catc .chip{font-size:15px}.sub2{margin:10px 0 8px;font-weight:700;color:var(--ink)}
 #moreCats{margin-top:14px}
 .rhead h1{font-size:clamp(26px,7vw,34px);line-height:1.2;margin:18px 0 4px}
