@@ -39,9 +39,11 @@ footer{font-size:12.5px;color:var(--soft);padding:14px 0 30px;border-top:1px sol
 #set h2{font-size:18px;margin:16px 0 3px}.n{font-size:13.5px;color:var(--soft)}
 .src{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.src label{display:grid;place-items:center;min-height:50px;border:1.5px solid var(--ink);font-weight:700;cursor:pointer;position:relative}.src input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .src label:focus-within{outline:2px solid var(--red)}
-textarea{width:100%;min-height:140px;padding:10px;border:1px solid var(--ink);background:var(--bg);font-size:16px;border-radius:0}
+textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--ink);background:var(--bg);font-size:16px;border-radius:0}
 #prev{max-width:100%;max-height:300px;display:block;margin:8px 0;border:1px solid var(--line)}
 .f{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px 10px;align-items:center;margin:10px 0}.f select,.f input{min-height:42px;font-size:16px;border:1px solid var(--line);background:var(--bg);padding:0 8px;width:100%;border-radius:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin:8px 0}.two label{font-size:13.5px;color:var(--soft)}.two .all{grid-column:1/-1}.two select,.two input{display:block;width:100%;min-height:42px;font-size:16px;color:var(--ink);border:1px solid var(--line);background:var(--bg);padding:0 8px;border-radius:0}
+[aria-invalid=true]{border-color:var(--red)!important}.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:8px 0 max(10px,env(safe-area-inset-bottom))}.bar .act{margin:0}.bar .p{flex:1}.act a.q{background:transparent;color:var(--ink)}
 .pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pick button{min-height:36px;padding:0 11px;border:1px solid var(--line);background:transparent;font-size:14px}.pick [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .msg{font-size:14px;padding:9px 11px;background:var(--fill);margin:8px 0}
 </style>
@@ -57,7 +59,7 @@ textarea{width:100%;min-height:140px;padding:10px;border:1px solid var(--ink);ba
   <div class="tabs" role="tablist"><button id="t-rec" role="tab" aria-selected="true" type="button">推薦</button><button id="t-fav" role="tab" aria-selected="false" type="button">收藏</button><select id="sort" aria-label="排序"><option value="fit">最符合</option><option value="date">快截止</option><option value="pay">薪資高</option><option value="near">離家近</option></select></div>
   <div id="list"></div>
   <div class="more"><button class="big" id="more" type="button" hidden>再看 20 筆</button><button class="big" id="wide" type="button" hidden>也找一般公司</button></div>
-  <footer><p id="upd"></p><p>符合程度由程式依公告文字比對，投遞前請看原公告。距離是行政區之間的直線距離。履歷、條件和收藏只存在這台裝置；只有你同意用 AI 讀手寫時，那張照片才會傳到 Cloudflare。</p><p>學校、機關的約聘職缺也可以查<a href="https://web3.dgpa.gov.tw/want03front/AP/WANTF00001.aspx" target="_blank" rel="noopener">事求人</a>。</p></footer>
+  <footer><p id="upd"></p><p>符合程度由程式依公告文字比對，投遞前請看原公告。距離是行政區之間的直線距離。地址、履歷、條件和收藏只存在這台裝置；按「查通勤路線」時，地址會帶到 Google 地圖；只有你同意用 AI 讀手寫時，那張照片才會傳到 Cloudflare。</p><p>學校、機關的約聘職缺也可以查<a href="https://web3.dgpa.gov.tw/want03front/AP/WANTF00001.aspx" target="_blank" rel="noopener">事求人</a>。</p></footer>
 </main>
 <main class="w" id="set" hidden>
   <h2>更新履歷</h2><p class="n">選一種方式放進來，會自動整理出條件。確認後按儲存。手寫照片會先問過你，才送去 AI 辨識。</p>
@@ -65,13 +67,19 @@ textarea{width:100%;min-height:140px;padding:10px;border:1px solid var(--ink);ba
   <p class="msg" id="fmsg" role="status" hidden></p><button class="big" id="ai" type="button" style="background:var(--red);color:light-dark(#fff,#15181b);border-color:var(--red)" hidden>同意，用 AI 讀手寫</button><img id="prev" alt="你上傳的履歷" hidden>
   <label class="n" for="txt">或直接貼上文字</label>
   <textarea id="txt" placeholder="把履歷或自傳貼在這裡"></textarea>
-  <h2>我的條件</h2><p class="n">讀錯的地方可以直接改。</p>
-  <div class="f"><label for="pdeg">學歷</label><select id="pdeg"><option value="0">高中職</option><option value="1">專科、大學</option><option value="2">碩士</option><option value="3">博士</option></select>
-  <label for="pmaj">科系</label><input id="pmaj" type="text" autocomplete="off" placeholder="例如：統計"><label for="pyr">年資</label><input id="pyr" type="number" min="0" max="60" inputmode="numeric">
-  <label for="peng">英文</label><select id="peng"><option value="-1">履歷沒寫</option><option value="0">不太行</option><option value="1">普通</option><option value="2">流利</option></select>
-  <label for="pdrv">開車</label><select id="pdrv"><option value="0">不會或沒寫</option><option value="1">會，有駕照</option></select></div>
+  <h2>住家和期待</h2>
+  <div class="f"><label for="paddr">住家地址</label><input id="paddr" type="text" autocomplete="street-address" maxlength="60" placeholder="台北市松山區…" aria-describedby="pwhere"></div><p class="n" id="pwhere" role="status"></p>
+  <div class="two"><label>通勤距離<select id="pnear"><option value="0">不限</option><option value="3">3 公里內</option><option value="5">5 公里內</option><option value="8">8 公里內</option><option value="12">12 公里內</option><option value="20">20 公里內</option></select></label>
+  <label>最低月薪<select id="ppay"><option value="0">不限</option><option value="35000">35,000 以上</option><option value="38000">38,000 以上</option><option value="40000">40,000 以上</option><option value="45000">45,000 以上</option><option value="50000">50,000 以上</option></select></label></div>
+  <div class="pick" id="pwish" role="group" aria-label="不想要的工作型態"></div>
+  <h2>學經歷</h2><p class="n">從履歷整理出來的，讀錯可以直接改。</p>
+  <div class="two"><label>學歷<select id="pdeg"><option value="0">高中職</option><option value="1">專科、大學</option><option value="2">碩士</option><option value="3">博士</option></select></label>
+  <label>科系<input id="pmaj" type="text" autocomplete="off" placeholder="例如：統計"></label><label>年資（年）<input id="pyr" type="number" min="0" max="60" inputmode="numeric"></label>
+  <label>英文<select id="peng"><option value="-1">履歷沒寫</option><option value="0">不太行</option><option value="1">普通</option><option value="2">流利</option></select></label>
+  <label class="all">開車<select id="pdrv"><option value="0">不會或沒寫</option><option value="1">會，有駕照</option></select></label></div>
   <p class="n">做過或擅長的工作</p><div class="pick" id="pfd"></div>
-  <div class="act"><button class="p" id="psave" type="button">儲存，更新推薦</button><button id="pcancel" type="button">不改了</button><button id="pdef" type="button">用回預設履歷</button></div><p style="height:30px"></p>
+  <p class="more"><button class="big" id="pdef" type="button">履歷用回預設</button></p>
+  <div class="bar"><p class="msg" id="pwarn" role="alert" hidden>請至少點選一項做過或擅長的工作。</p><div class="act"><button class="p" id="psave" type="button">儲存，更新推薦</button><button id="pcancel" type="button">不改了</button></div></div>
 </main>
 <script id="nlu">
 /* 口語條件解析：全部在瀏覽器裡執行，不會把你說的話傳出去 */
@@ -206,9 +214,15 @@ const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){re
 /* 預設履歷：只放條件，不放姓名與個人資料 */
 const DEF={def:1,deg:2,maj:'統計',yr:26,eng:-1,drv:0,sch:1,fd:['admin','stat'],text:''};
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-let base=[],wide=[],J=[],P=LS.get('jobs.me',null)||DEF,S=LS.get('jobs.cond',null)||{},H=LS.get('jobs.hist',[]),home=LS.get('jobs.home',''),fav=LS.get('jobs.fav',{}),done=LS.get('job-done',{}),tab='rec',open='',shown=20,wst=0;
+let base=[],wide=[],J=[],P=LS.get('jobs.me',null)||DEF,S=LS.get('jobs.cond',null)||{},H=LS.get('jobs.hist',[]),addr=LS.get('jobs.addr',null),home=LS.get('jobs.home',''),fav=LS.get('jobs.fav',{}),done=LS.get('job-done',{}),tab='rec',open='',shown=20,wst=0;
 S={conds:S.conds||{},sort:S.sort||'fit',wide:S.wide};
 for(const k in S.conds)if(k.startsWith('w-')&&FK[k.slice(2)]&&k!=='w-stat')delete S.conds[k];
+/* 地址：公開頁面只放行政區；完整地址由使用者自己存在裝置上，或用專屬連結帶入（# 後面的內容不會送到伺服器） */
+const ADDR='台北市松山區',tidy=s=>String(s||'').replace(/臺/g,'台').replace(/^\d{3,6}\s*/,'').replace(/\s+/g,'').slice(0,60);
+function dist(s){s=tidy(s);const o=s.match(/^(..[縣市])/);if(o&&!/^(台北|新北)市/.test(s))return'';const c=(s.match(/^(台北|新北)/)||[])[1]||'',K=Object.keys(GEO).filter(k=>k.startsWith(c)),t=s.replace(/^(台北|新北)市?/,'');return K.find(k=>t.startsWith(k.slice(2)))||K.find(k=>t.includes(k.slice(2)+'區'))||''}
+const hk=k=>k?k.slice(0,2)+'市'+k.slice(2)+'區':'';
+{const m=location.hash.match(/^#home=(.+)/);if(m){let v='';try{v=tidy(decodeURIComponent(m[1]))}catch(e){}if(dist(v)){addr=v;LS.set('jobs.addr',v)}history.replaceState(null,'',location.pathname+location.search)}}
+if(addr===null)addr=home?hk(home):ADDR;home=dist(addr);
 const km=j=>{const a=GEO[home],b=GEO[(j.area||'').replace(/^(台北|新北)市/,'$1').replace(/區$/,'')];if(!a||!b)return null;return Math.hypot((a[0]-b[0])*100.8,(a[1]-b[1])*110.9)};
 const FN=Object.fromEntries(FEAT.map(x=>[x.f,x.n])),DG=['高中職','大學','碩士','博士'];
 const text=j=>j._t??(j._t=[j.n,j.u,j.w,j.r,j.area,j.cat,...(j.y||[]),...(j.q||[])].join(' '));
@@ -244,14 +258,14 @@ function fits(j,id,c){
  const v=(j.tg||{})[c.f]||0;return c.min?v>=c.min:v<=c.max}
 const pass=(j,cs=S.conds)=>Object.entries(cs).every(([id,c])=>fits(j,id,c)),count=cs=>J.filter(j=>pass(j,cs)).length;
 const bot=t=>{$('bot').textContent=t;$('bot').hidden=!t};
-const save=()=>{LS.set('jobs.cond',S);LS.set('jobs.hist',H);LS.set('jobs.home',home)},push=x=>{H.push(x||JSON.stringify(S));if(H.length>30)H.shift()};
+const save=()=>{LS.set('jobs.cond',S);LS.set('jobs.hist',H);LS.set('jobs.home',home);LS.set('jobs.addr',addr)},push=x=>{H.push(x||JSON.stringify(S));if(H.length>30)H.shift()};
 function undo(){if(!H.length)return bot('已經是最原本的樣子了。');S=JSON.parse(H.pop());shown=20;save();build();draw();bot(`退回上一步，現在 ${count(S.conds)} 筆。`)}
 function reset(){if(Object.keys(S.conds).length||S.sort!=='fit'||S.wide){push();S={conds:{},sort:'fit'}}shown=20;save();build();draw();bot(`全部還原了，依履歷推薦 ${J.length} 筆。`)}
 async function handle(q){
  tab='rec';const ops=parse(q,{near:S.conds.near?.km,pay:S.conds.pay?.v});if(ops[0]?.op==='reset')return reset();if(ops[0]?.op==='undo')return undo();
  const before=count(S.conds),snap=JSON.stringify(S),did=[],msg=[];let ask=false,want=false;
  for(const o of ops){
-  if(o.op==='home'){home=o.v;did.push('家設在'+o.v.slice(2)+'區')}
+  if(o.op==='home'){if(home!==o.v)addr=hk(o.v);home=o.v;did.push('家設在'+o.v.slice(2)+'區')}
   else if(o.op==='set'){const{op,id,add,note,...c}=o;if(c.list&&add&&S.conds[id])c.list=[...new Set([...S.conds[id].list,...c.list])];S.conds[id]=c;
    const opp={area:'noarea',noarea:'area',org:'noorg',noorg:'org'}[id];if(opp&&S.conds[opp]){S.conds[opp].list=S.conds[opp].list.filter(x=>!c.list.includes(x));if(!S.conds[opp].list.length)delete S.conds[opp]}
    if(note)msg.push(note);if(id==='near'){S.sort='near';if(!home)ask=true}if(id==='fd')want=true;did.push(label(id,c))}
@@ -271,16 +285,16 @@ const dl=j=>!j.d?(j.wide||j.src==='就業通'?'徵到為止':'額滿為止'):j.d
 const isNew=j=>j.first&&(today-new Date(j.first.replace(/-/g,'/')))/864e5<=3;
 const li=a=>'<ul>'+(a||[]).map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
 function row(j){const d=km(j),o=open===j.id,gone=tab==='fav'&&(j.day<0||j.gone);
- return`<article class="job" id="j-${esc(j.id)}"><button class="hd" type="button" data-o="${esc(j.id)}" aria-expanded="${o}"><span class="t">${esc(j.n)}</span><span class="s">${esc(j.u)}．${esc((j.area||'').replace(/^台北市(?=.)/,''))}${d!==null?`．約 ${Math.max(1,Math.round(d))} 公里`:''}</span><span class="k"><span class="g g${j.g}">${gone?(j.day<0?'已截止':'已下架'):G[j.g]||''}</span><span>${esc(j.pay)}</span>${gone?'':`<span class="${j.day<=5?'hot':''}">${dl(j)}</span>`}${isNew(j)?'<span class="new">新</span>':''}${done[j.id]?'<span>已投遞</span>':''}</span></button><button class="star" type="button" data-s="${esc(j.id)}" aria-pressed="${!!fav[j.id]}" aria-label="${fav[j.id]?'取消收藏':'收藏'}">${fav[j.id]?'★':'☆'}</button>${o?`<div class="d"><p>${esc(j.w)}</p><h3>為什麼推薦</h3>${li(j.why)}<h3>要確認</h3>${li(j.warn)}${j.tip&&P.def?`<h3>自傳怎麼調整</h3><p>${esc(j.tip)}</p>`:''}${j.doc?`<h3>應備文件</h3><p>${esc(j.doc)}</p>`:''}${j.m||j.s?`<h3>投遞方式</h3><p>${esc(j.m)}${j.m&&j.s?'<br>主旨：':''}${esc(j.s)}</p>`:''}<div class="act">${/^https:/.test(j.url)?`<a href="${esc(j.url)}" target="_blank" rel="noopener">看原公告</a>`:''}<button type="button" data-d="${esc(j.id)}">${done[j.id]?'取消已投遞':'標記已投遞'}</button></div></div>`:''}</article>`}
+ return`<article class="job" id="j-${esc(j.id)}"><button class="hd" type="button" data-o="${esc(j.id)}" aria-expanded="${o}"><span class="t">${esc(j.n)}</span><span class="s">${esc(j.u)}．${esc((j.area||'').replace(/^台北市(?=.)/,''))}${d!==null?`．約 ${Math.max(1,Math.round(d))} 公里`:''}</span><span class="k"><span class="g g${j.g}">${gone?(j.day<0?'已截止':'已下架'):G[j.g]||''}</span><span>${esc(j.pay)}</span>${gone?'':`<span class="${j.day<=5?'hot':''}">${dl(j)}</span>`}${isNew(j)?'<span class="new">新</span>':''}${done[j.id]?'<span>已投遞</span>':''}</span></button><button class="star" type="button" data-s="${esc(j.id)}" aria-pressed="${!!fav[j.id]}" aria-label="${fav[j.id]?'取消收藏':'收藏'}">${fav[j.id]?'★':'☆'}</button>${o?`<div class="d"><p>${esc(j.w)}</p><h3>為什麼推薦</h3>${li(j.why)}<h3>要確認</h3>${li(j.warn)}${j.tip&&P.def?`<h3>自傳怎麼調整</h3><p>${esc(j.tip)}</p>`:''}${j.doc?`<h3>應備文件</h3><p>${esc(j.doc)}</p>`:''}${j.m||j.s?`<h3>投遞方式</h3><p>${esc(j.m)}${j.m&&j.s?'<br>主旨：':''}${esc(j.s)}</p>`:''}<div class="act">${/^https:/.test(j.url)?`<a href="${esc(j.url)}" target="_blank" rel="noopener">看原公告</a>`:''}${addr?`<a class="q" href="https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=${encodeURIComponent(addr)}&destination=${encodeURIComponent((j.area||'')+' '+j.u)}" target="_blank" rel="noopener">查通勤路線</a>`:''}<button type="button" data-d="${esc(j.id)}">${done[j.id]?'取消已投遞':'標記已投遞'}</button></div></div>`:''}</article>`}
 const EG=['離家近一點','不要那麼多統計','我不會開車','英文不好','薪水 4 萬以上','只要學校','不要假日上班','不要短期的'];
 function draw(){
- $('me').innerHTML=`<b>${P.def?'預設履歷':'我的履歷'}</b>　${esc([(P.maj?P.maj.split('、')[0]:'')+DG[P.deg],P.fd.slice(0,3).map(k=>FK[k]).join('、'),P.yr?P.yr+' 年經歷':''].filter(Boolean).join('．'))}`;
+ $('me').innerHTML=`<b>${P.def?'預設履歷':'我的履歷'}</b>　${esc([(P.maj?P.maj.split('、')[0]:'')+DG[P.deg],P.fd.slice(0,3).map(k=>FK[k]).join('、'),P.yr?P.yr+' 年經歷':'',home?'住'+home.slice(2):''].filter(Boolean).join('．'))}`;
  const cs=Object.entries(S.conds),ok=J.filter(j=>pass(j)),F=Object.values(fav);
  $('chips').innerHTML=cs.map(([id,c])=>`<button class="c" type="button" data-c="${esc(id)}" aria-label="拿掉條件：${esc(label(id,c))}">${esc(label(id,c))}</button>`).join('')+(H.length?'<button class="u" type="button" data-x="undo">上一步</button>':'')+(cs.length||S.sort!=='fit'||S.wide?'<button class="u" type="button" data-x="reset">還原</button>':'')+(cs.length?'':EG.map(x=>`<button type="button" data-q="${x}">${x}</button>`).join(''));
  $('t-rec').textContent='推薦 '+(base.length?ok.length:'');$('t-fav').textContent='收藏 '+(F.length||'');
  $('t-rec').setAttribute('aria-selected',tab==='rec');$('t-fav').setAttribute('aria-selected',tab==='fav');$('sort').value=S.sort;
  let r=ok;if(tab==='fav'){const by=new Map([...base,...wide].map(j=>[j.id,j]));r=F.map(s=>{const l=by.get(s.id),day=s.d?Math.round((new Date(s.d.replace(/-/g,'/'))-today)/864e5):1e6,x=l||{...s,day,gone:base.length&&!s.wide};if(!l)score(x);return x})}
- const fit=(a,b)=>a.g-b.g||b.sc2-a.sc2||a.day-b.day;r=[...r].sort({fit,date:(a,b)=>a.day-b.day||fit(a,b),pay:(a,b)=>b.p-a.p||fit(a,b),near:(a,b)=>(km(a)??999)-(km(b)??999)||fit(a,b)}[S.sort]||fit);
+ const fit=(a,b)=>a.g-b.g||b.sc2-a.sc2||(km(a)??99)-(km(b)??99)||a.day-b.day;r=[...r].sort({fit,date:(a,b)=>a.day-b.day||fit(a,b),pay:(a,b)=>b.p-a.p||fit(a,b),near:(a,b)=>(km(a)??999)-(km(b)??999)||fit(a,b)}[S.sort]||fit);
  $('list').innerHTML=r.slice(0,shown).map(row).join('')||`<p class="none">${tab==='fav'?'還沒有收藏。看到有興趣的工作，按右邊的 ☆ 就會留在這裡，截止或下架也會標示。':base.length?'沒有符合的職缺，可以按「上一步」或「還原」。':'正在讀取職缺…'}</p>`;
  $('more').hidden=r.length<=shown;$('wide').hidden=tab!=='rec'||!!S.wide||!base.length;draw.r=r}
 /* 一般公司職缺：透過既有的轉接服務讀就業通與人力銀行 */
@@ -298,12 +312,17 @@ async function load(){draw();let d=null;const v='?t='+Math.floor(Date.now()/3e5)
  if(!P.fd.includes('admin')&&!P.def||S.conds.fd||S.wide)await loadWide();build();draw()}
 /* 履歷設定 */
 let E={...DEF};const fmsg=t=>{$('fmsg').textContent=t;$('fmsg').hidden=!t};
-function form(){$('pdeg').value=E.deg;$('pmaj').value=E.maj;$('pyr').value=E.yr||'';$('peng').value=E.eng;$('pdrv').value=E.drv;$('pfd').innerHTML=FIELD.map(x=>`<button type="button" data-f="${x[0]}" aria-pressed="${E.fd.includes(x[0])}">${x[1]}</button>`).join('')}
+const WISH=[['shift','不輪班、假日'],['short','不要短期'],['ot','不常加班'],['trip','不出差'],['sales','不做業務']];let D={},all=false;
+function form(){$('pwish').innerHTML=WISH.map(([k,n])=>`<button type="button" data-w="${k}" aria-pressed="${!!D[k]}">${n}</button>`).join('');$('pdeg').value=E.deg;$('pmaj').value=E.maj;$('pyr').value=E.yr||'';$('peng').value=E.eng;$('pdrv').value=E.drv;const top=['admin','acct','stat','hr','edu','cs','mkt','design'],L=[...FIELD].filter(x=>all||top.includes(x[0])||E.fd.includes(x[0]));$('pfd').innerHTML=L.map(x=>`<button type="button" data-f="${x[0]}" aria-pressed="${E.fd.includes(x[0])}">${x[1]}</button>`).join('')+`<button type="button" data-all="1">${all?'收起':'更多…'}</button>`}
+function where(){const v=tidy($('paddr').value),k=dist(v);$('paddr').setAttribute('aria-invalid',!!v&&!k);$('pwhere').textContent=!v?'沒填地址就不算距離。':k?`會從${k.slice(2)}區計算距離。`:'找不到行政區，請寫到「台北市○○區」或「新北市○○區」。';return !v||!!k}
+/* 選單沒有的數值（例如說過 7 公里）也要照樣顯示 */
+function pickv(i,v,t){const s=$(i);[...s.querySelectorAll('[data-x]')].forEach(o=>o.remove());if(v&&![...s.options].some(o=>+o.value===v)){const o=new Option(t,v);o.dataset.x=1;s.add(o)}s.value=v||0}
 function grab(){Object.assign(E,{deg:+$('pdeg').value,maj:$('pmaj').value.trim(),yr:+$('pyr').value||0,eng:+$('peng').value,drv:+$('pdrv').value})}
 function parsed(from){const t=$('txt').value.trim();if(t.length<8)return;const r=readResume(t);E={...r};form();if(from)fmsg(from)}
 function view(s){$('main').hidden=s;$('set').hidden=!s;$('toset').textContent=s?'回推薦':'履歷設定';scrollTo(0,0)}
-$('toset').onclick=()=>{if(!$('set').hidden)return view(false);E={...P,fd:[...P.fd]};$('txt').value=P.text||'';$('prev').hidden=true;$('ai').hidden=true;fmsg(P.def?'目前使用預設履歷：統計碩士、26 年大學系辦行政。':'');form();view(true)};
-$('pfd').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;grab();const k=b.dataset.f;E.fd=E.fd.includes(k)?E.fd.filter(x=>x!==k):[...E.fd,k];form()};
+$('toset').onclick=()=>{if(!$('set').hidden)return view(false);E={...P,fd:[...P.fd]};$('txt').value=P.text||'';const C=S.conds;all=false;D=Object.fromEntries(WISH.map(([k])=>[k,C[k]?.max===0]));$('paddr').value=addr;where();pickv('pnear',C.near?.km,C.near?.km+' 公里內');pickv('ppay',C.pay?.v,(C.pay?.v||0).toLocaleString()+' 以上');$('prev').hidden=true;$('ai').hidden=true;fmsg(P.def?'目前使用預設履歷：統計碩士、26 年大學系辦行政。':'');form();view(true)};
+$('paddr').oninput=where;$('pwish').onclick=e=>{const k=e.target.closest('[data-w]')?.dataset.w;if(!k)return;grab();D[k]=!D[k];form()};
+$('pfd').onclick=e=>{const b=e.target.closest('button');if(!b)return;grab();if(b.dataset.all){all=!all;return form()}const k=b.dataset.f;E.fd=E.fd.includes(k)?E.fd.filter(x=>x!==k):[...E.fd,k];form()};
 let tm;$('txt').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>parsed('已依文字整理出下面的條件，請確認。'),500)};
 $('fdoc').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('prev').hidden=true;if(/\.doc$/i.test(f.name))return fmsg('這是舊版 .doc，請在 Word 另存成 .docx 再上傳，或直接貼上文字。');
  try{fmsg('正在讀取…');$('txt').value=/\.txt$/i.test(f.name)?await f.text():await readDocx(await f.arrayBuffer());if($('txt').value.trim().length<8)throw 0;parsed('讀好了，已整理出下面的條件，請確認。')}catch(x){fmsg('這個檔案讀不出文字，請改用貼上文字。')}};
@@ -319,11 +338,17 @@ $('fimg').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
   if(!window.Tesseract)await js('https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js');const w=await Tesseract.createWorker('chi_tra',1,{logger:m=>{if(m.status==='recognizing text')fmsg(`正在辨識照片… ${Math.round(m.progress*100)}%`)}});const r=await w.recognize(c);w.terminate();
   const t=r.data.text.replace(/(?<=[\u4e00-\u9fff，。、；：（）])[ \t]+(?=[\u4e00-\u9fff，。、；：（）\d])/g,'').replace(/\n{2,}/g,'\n').trim();
   if(r.data.confidence<70||t.length<20)return askAI(c);$('txt').value=t;parsed('照片讀好了，可能有少數錯字，請檢查文字和下面的條件。')}catch(x){const i=$('prev');if(!i.naturalWidth)return fmsg('這張照片打不開，請改用截圖或 JPG。');const k=Math.min(1,2000/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=i.naturalWidth*k;c.height=i.naturalHeight*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);askAI(c)}};
-$('psave').onclick=async()=>{grab();if(!E.fd.length)return fmsg('請至少點選一項做過或擅長的工作。'),scrollTo(0,0);delete E.def;E.text=$('txt').value.trim();P={...E};const ok=LS.set('jobs.me',P);view(false);tab='rec';open='';shown=20;if(!P.fd.includes('admin')){bot('正在依新履歷尋找工作…');await loadWide()}build();draw();bot(`履歷更新了，依你的條件推薦 ${count(S.conds)} 筆。`+(ok?'':'這個瀏覽器不能儲存，關掉後會恢復預設。'))};
+$('psave').onclick=async()=>{grab();if(!where())return $('paddr').focus();if(!E.fd.length)return $('pwarn').hidden=false;$('pwarn').hidden=true;
+ const T=$('txt').value.trim(),same=P.def&&!T&&['deg','maj','yr','eng','drv'].every(k=>E[k]===DEF[k])&&[...E.fd].sort().join()===[...DEF.fd].sort().join();
+ let ok=true;if(!same){delete E.def;E.text=T;P={...E};ok=LS.set('jobs.me',P)}
+ const snap=JSON.stringify(S),C=S.conds,n=+$('pnear').value,v=+$('ppay').value;addr=tidy($('paddr').value);home=dist(addr);
+ if(n&&home)C.near={km:n};else{delete C.near;if(S.sort==='near')S.sort='fit'}if(v)C.pay={v};else delete C.pay;
+ for(const[k]of WISH){if(D[k]){C[k]={f:k,max:0};delete C['w-'+k]}else if(C[k]?.max===0)delete C[k]}
+ if(JSON.stringify(S)!==snap)push(snap);save();$('home').hidden=true;view(false);tab='rec';open='';shown=20;if(!P.fd.includes('admin')){bot('正在依新履歷尋找工作…');await loadWide()}build();draw();const c=count(S.conds);bot(`設定存好了，推薦 ${c} 筆。`+(c?'':'條件太嚴，可以按「上一步」。')+(ok?'':'這個瀏覽器不能儲存，關掉後會恢復預設。'))};
 $('pcancel').onclick=()=>view(false);$('pdef').onclick=()=>{P=DEF;try{localStorage.removeItem('jobs.me')}catch(e){}view(false);build();draw();bot('已用回預設履歷。')};
 /* 事件 */
 $('hsel').innerHTML=['台北','新北'].map(c=>`<optgroup label="${c}市">`+Object.keys(GEO).filter(k=>k.startsWith(c)).map(k=>`<option value="${k}">${k.slice(2)}區</option>`).join('')+'</optgroup>').join('');
-$('hok').onclick=()=>{home=$('hsel').value;$('home').hidden=true;S.sort='near';save();draw();bot(`好，從${home.slice(2)}區算，有 ${count(S.conds)} 筆，近的在前。可以說「再近一點」或「遠一點沒關係」。`)};
+$('hok').onclick=()=>{home=$('hsel').value;addr=hk(home);$('home').hidden=true;S.sort='near';save();draw();bot(`好，從${home.slice(2)}區算，有 ${count(S.conds)} 筆，近的在前。可以說「再近一點」或「遠一點沒關係」。`)};
 $('ask').onsubmit=e=>{e.preventDefault();const q=$('say').value.trim();if(!q)return;$('say').value='';$('say').blur();handle(q)};
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{c,x,q}=b.dataset;if(q)return handle(q);if(x)return x==='undo'?undo():reset();push();const l=label(c,S.conds[c]);delete S.conds[c];if(c==='near'&&S.sort==='near')S.sort='fit';shown=20;save();build();draw();bot(`拿掉「${l}」，現在 ${count(S.conds)} 筆。`)};
 $('t-rec').onclick=()=>{tab='rec';shown=20;draw()};$('t-fav').onclick=()=>{tab='fav';shown=20;draw()};
