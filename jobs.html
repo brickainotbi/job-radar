@@ -2,119 +2,77 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>行政職缺推薦</title>
+<title>履歷找工作</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="台北、新北的行政與計畫助理職缺，每天自動更新。用平常說話的方式就能調整條件，隨時可以還原。">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<meta name="description" content="依你的履歷推薦台北、新北的工作，每天更新。用說的調整期待條件，有興趣的可以收藏。">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#22272c);--ink:light-dark(#0d0f11,#f1f4f6);--soft:light-dark(#4a535b,#aeb8c0);--line:light-dark(#c3cbd2,#39424a);--red:light-dark(#d01c10,#ff6a5c);--track:light-dark(#e6eaed,#333b42)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15181b);--ink:light-dark(#0d0f11,#f1f4f6);--soft:light-dark(#57616a,#a9b4bd);--line:light-dark(#dde2e6,#333b42);--fill:light-dark(#eef1f3,#22282d);--red:light-dark(#d01c10,#ff6a5c)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
-.band{padding:clamp(20px,3.4vw,44px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
-h1,h2,h3,h4,p,ul{margin:0}h2{font-size:26px;line-height:1.25;font-weight:900}
-a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.num{font-family:"Inter Tight","Noto Sans TC",sans-serif;font-weight:700}
-
-.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px}
-.read{background:#0d0f11;color:#fff;padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
-.read h1{font-size:clamp(30px,4vw,44px);line-height:1.12;font-weight:900}
-.big{display:flex;align-items:flex-end;gap:14px}.big .num{font-size:clamp(72px,11vw,132px);line-height:.8;color:#ff4a3a}
-.big p{font-size:17px;line-height:1.45;font-weight:500}
-.read small{font-size:14px;color:#c6cdd3;line-height:1.6}
-.talk{background:var(--panel);padding:clamp(16px,2.2vw,26px);display:flex;flex-direction:column;gap:12px}
-.talk h2{font-size:21px}
-.log{display:flex;flex-direction:column;gap:8px;max-height:270px;overflow-y:auto;overscroll-behavior:contain}
-.log p{max-width:88%;padding:9px 14px;font-size:15.5px;line-height:1.55;overflow-wrap:anywhere}
-.log .me{align-self:flex-end;background:var(--ink);color:var(--panel)}.log .bot{align-self:flex-start;background:var(--track)}
-.ask{display:flex;gap:8px}.ask input{flex:1;min-height:48px;padding:0 14px;border:2px solid var(--ink);background:var(--panel);font-size:16px}
-.ask button{min-height:48px;padding:0 20px;border:0;background:var(--red);color:light-dark(#fff,#16191c);font-weight:700}
-.eg{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.eg button{flex:none;min-height:40px;padding:0 13px;border:1px solid var(--line);background:transparent;font-size:14.5px}
-.home{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}.home select{min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(--ink);background:var(--panel)}
-.home button{min-height:44px;padding:0 14px;border:1px solid var(--ink);background:transparent;font-size:15px}
-.conds{background:var(--panel);padding:14px clamp(16px,2.2vw,26px);margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
-.conds .c{min-height:40px;padding:0 12px;border:1px solid var(--ink);background:transparent;font-size:15px}.conds .c::after{content:"　×";color:var(--red);font-weight:700}
-.conds .u{min-height:40px;padding:0 14px;border:0;background:var(--ink);color:var(--panel);font-size:15px;font-weight:700}.conds .u:disabled{opacity:.35;cursor:default}
-.conds .sp{flex:1}
-@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.big .num{font-size:72px}.conds .sp{flex-basis:100%;height:0}}
-
-.strips{background:var(--panel);padding:clamp(14px,2vw,22px);margin-bottom:26px}
-.strips>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));column-gap:30px}
-.strips h2{font-size:19px;margin-bottom:8px}
-.strips a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;text-decoration:none;padding:7px 0;border-top:1px solid var(--line);min-height:44px}
-.strips b{font-weight:500;font-size:15px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.strips span{font-size:14px;white-space:nowrap}
-.strips i{grid-column:1/-1;height:6px;background:var(--track);display:block}.strips i::before{content:"";display:block;height:100%;width:var(--w);background:var(--ink)}
-.strips .hot span{color:var(--red);font-weight:700}.strips .hot i::before{background:var(--red)}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.bar button,.moreb{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;font-size:15px;font-weight:500}
-.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.list{display:grid;gap:12px}
-.job{background:var(--panel);padding:clamp(18px,2.6vw,30px);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px 34px}
-.job.done{opacity:.6}
-.head{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;align-items:flex-start}
-.head>div:first-child{flex:1 1 300px}
-.tier{font-size:14px;font-weight:700;display:inline-block;padding:2px 10px;border:1px solid var(--ink);margin:0 6px 8px 0}
-.nw{color:var(--red);border-color:var(--red)}.t1{background:var(--ink);color:var(--panel)}.src{border-color:var(--line);font-weight:500;color:var(--soft)}
-.job h3{font-size:21px;line-height:1.35;font-weight:900;overflow-wrap:anywhere}.job .unit{color:var(--soft);font-size:15px}
-.pay{font-size:24px;line-height:1.25}.dl{font-size:15px}.dl.hot{color:var(--red);font-weight:700}
-.job h4{margin:0 0 4px;font-size:15px;font-weight:700}
-.job ul{padding-left:1.2em;font-size:15.5px}.job li{margin:3px 0}
-.col{display:grid;gap:14px;align-content:start}.col p{font-size:15.5px;overflow-wrap:anywhere}
-.tip{background:var(--track);padding:12px 14px}
-.act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
-.act a,.act button{min-height:44px;padding:9px 18px;border:1px solid var(--ink);background:transparent;font-size:15px;font-weight:700;text-decoration:none}
-.act a{background:var(--ink);color:var(--panel)}
-.none{background:var(--panel);padding:24px}.moreb{display:block;margin:16px auto 0;font-weight:700}
-@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr)}}
-.foot{background:#0d0f11;color:#fff}.foot .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px}
-.foot h2{margin-bottom:10px;font-size:22px}.foot li,.foot p{font-size:15.5px}.foot ul{padding-left:1.2em}.foot li{margin:8px 0}
-@media(max-width:760px){.foot .in{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.w{max-width:820px;margin:auto;padding:0 14px}
+header{background:#0d0f11;color:#fff;position:sticky;top:0;z-index:5}
+header .w{display:flex;align-items:center;gap:10px;height:46px}h1{font-size:17px;font-weight:800;flex:1;white-space:nowrap}
+header button{min-height:34px;padding:0 12px;border:1px solid #6b757d;background:transparent;color:#fff;font-size:14px}
+.me{font-size:13px;color:var(--soft);padding:8px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.me b{color:var(--ink)}
+.ask{display:flex}.ask input{flex:1;min-height:42px;padding:0 12px;border:1.5px solid var(--ink);border-right:0;background:var(--bg);font-size:16px;border-radius:0}
+.ask button{min-height:42px;padding:0 16px;border:0;background:var(--red);color:light-dark(#fff,#15181b);font-weight:700}
+.say{font-size:13.5px;line-height:1.5;padding-top:6px}
+.row{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+.row button{flex:none;min-height:34px;padding:0 10px;border:1px solid var(--line);background:transparent;font-size:13.5px}
+.row .c{border-color:var(--ink);background:var(--fill)}.row .c::after{content:" ×";color:var(--red);font-weight:700}.row .u{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.home{display:flex;gap:6px;align-items:center;font-size:14px;padding-top:8px}.home select{flex:1;min-height:40px;font-size:16px;background:var(--bg);border:1px solid var(--ink)}.home button{min-height:40px;padding:0 14px;border:0;background:var(--ink);color:var(--bg)}
+.tabs{display:flex;align-items:center;border-bottom:2px solid var(--ink)}
+.tabs button{min-height:40px;padding:0 12px;border:0;background:transparent;font-weight:700;color:var(--soft)}.tabs [aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabs select{margin-left:auto;min-height:36px;border:0;background:var(--bg);font-size:14px}
+.job{border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 44px}
+.hd{border:0;background:transparent;text-align:left;padding:9px 0;width:100%}
+.t{font-size:16px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.s{display:block;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k{display:flex;flex-wrap:wrap;gap:0 10px;font-size:13.5px}.k .hot,.k .new,.g1{color:var(--red);font-weight:700}.g{font-weight:700}
+.star{border:0;background:transparent;font-size:25px;line-height:1;color:var(--soft);height:48px;width:44px;padding:0}.star[aria-pressed=true]{color:var(--red)}
+.d{padding:0 0 13px;font-size:14.5px;grid-column:1/-1}.d h3{font-size:13.5px;margin:9px 0 1px}.d ul{padding-left:1.15em}.d p{overflow-wrap:anywhere}
+.act{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.act a,.act button,.big{min-height:40px;padding:7px 14px;border:1px solid var(--ink);background:transparent;font-size:14.5px;font-weight:700;text-decoration:none}.act a,.act .p{background:var(--ink);color:var(--bg)}
+.none{padding:22px 0;color:var(--soft)}.more{display:flex;gap:8px;padding:14px 0;flex-wrap:wrap}
+footer{font-size:12.5px;color:var(--soft);padding:14px 0 30px;border-top:1px solid var(--line)}footer p+p{margin-top:5px}
+#set h2{font-size:18px;margin:16px 0 3px}.n{font-size:13.5px;color:var(--soft)}
+.src{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.src label{display:grid;place-items:center;min-height:50px;border:1.5px solid var(--ink);font-weight:700;cursor:pointer;position:relative}.src input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.src label:focus-within{outline:2px solid var(--red)}
+textarea{width:100%;min-height:140px;padding:10px;border:1px solid var(--ink);background:var(--bg);font-size:16px;border-radius:0}
+#prev{max-width:100%;max-height:300px;display:block;margin:8px 0;border:1px solid var(--line)}
+.f{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px 10px;align-items:center;margin:10px 0}.f select,.f input{min-height:42px;font-size:16px;border:1px solid var(--line);background:var(--bg);padding:0 8px;width:100%;border-radius:0}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pick button{min-height:36px;padding:0 11px;border:1px solid var(--line);background:transparent;font-size:14px}.pick [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.msg{font-size:14px;padding:9px 11px;background:var(--fill);margin:8px 0}
 </style>
 </head>
 <body>
-<header class="band" style="padding-bottom:0"><div class="in">
-  <div class="top">
-    <div class="read">
-      <h1>行政職缺推薦</h1>
-      <div class="big"><span class="num" id="cnt">–</span><p id="cntp">筆符合<br>你的條件</p></div>
-      <small id="upd">正在讀取今天的職缺…</small>
-    </div>
-    <section class="talk" aria-label="用說的調整條件">
-      <h2>想怎麼調整，直接說</h2>
-      <div class="log" id="log" role="log" aria-live="polite"></div>
-      <div class="home" id="home" hidden><label for="hsel">家在哪一區？</label><select id="hsel"></select><button id="hok" type="button">用這裡算距離</button></div>
-      <form class="ask" id="ask"><input id="say" type="text" autocomplete="off" enterkeyhint="send" placeholder="例如：離家近、不要那麼多統計" aria-label="輸入你的條件"><button type="submit">送出</button></form>
-      <div class="eg" id="eg" aria-label="可以這樣說"></div>
-    </section>
-  </div>
-  <div class="conds" aria-label="目前條件"><span id="clabel">目前沒有加條件</span><span id="chips" style="display:contents"></span><span class="sp"></span><button class="u" id="undo" type="button" disabled>上一步</button><button class="u" id="reset" type="button" disabled>全部還原</button></div>
-</div></header>
-
-<main class="band"><div class="in">
-  <section class="strips" id="sbox" hidden><h2>最快截止</h2><div id="strips"></div></section>
-  <h2 id="ltitle">推薦職缺</h2>
-  <div class="bar" role="group" aria-label="排序與篩選">
-    <button id="s-fit" data-s="fit" aria-pressed="true">適合度</button><button id="s-date" data-s="date" aria-pressed="false">最快截止</button><button id="s-pay" data-s="pay" aria-pressed="false">薪資高到低</button><button id="s-near" data-s="near" aria-pressed="false">離家近到遠</button><button id="f-new" data-f="fresh" aria-pressed="false">只看新增</button><button id="f-open" data-f="open" aria-pressed="false">只看未投遞</button><button id="f-hid" data-f="hid" aria-pressed="false" hidden>看被篩掉的</button>
-  </div>
-  <div class="list" id="list"></div><button class="moreb" id="more" type="button" hidden>再看 20 筆</button>
-</div></main>
-
-<footer class="band foot"><div class="in">
-  <section><h2>資料怎麼來的</h2><ul>
-    <li id="srcs">每天早上自動更新一次。</li>
-    <li>「精選」是人工核對過公告的職缺；其他由程式依公告文字自動整理，可能有誤判，投遞前請看原公告。</li>
-    <li>104、1111 等人力銀行請看<a href="./">行政職缺雷達</a>。學校與機關的約聘、專案助理，也請到<a href="https://web3.dgpa.gov.tw/want03front/AP/WANTF00001.aspx" target="_blank" rel="noopener">事求人</a>查詢，該網站不開放自動讀取。</li>
-  </ul></section>
-  <section><h2>條件怎麼判斷</h2><ul>
-    <li>只有公告提到的內容才會被篩掉。公告沒寫的，不代表沒有，面試時要再問。</li>
-    <li>距離以行政區中心的直線距離估算，不是通勤時間。</li>
-    <li>你說的條件、住的區域和已投遞標記，只存在這台裝置，不會傳出去。</li>
-    <li>年資能不能採計由各單位認定。離職證明和成績單請先申請。</li>
-  </ul></section>
-</div></footer>
-
+<header><div class="w"><h1>履歷找工作</h1><button id="toset" type="button">履歷設定</button></div></header>
+<main class="w" id="main">
+  <p class="me" id="me"></p>
+  <form class="ask" id="ask"><input id="say" type="text" autocomplete="off" enterkeyhint="send" placeholder="說你期待的工作，例如離家近" aria-label="說出期待的工作條件"><button type="submit">送出</button></form>
+  <p class="say" id="bot" role="status" hidden></p>
+  <div class="home" id="home" hidden><label for="hsel">住哪區</label><select id="hsel"></select><button id="hok" type="button">確定</button></div>
+  <div class="row" id="chips" aria-label="目前條件"></div>
+  <div class="tabs" role="tablist"><button id="t-rec" role="tab" aria-selected="true" type="button">推薦</button><button id="t-fav" role="tab" aria-selected="false" type="button">收藏</button><select id="sort" aria-label="排序"><option value="fit">最符合</option><option value="date">快截止</option><option value="pay">薪資高</option><option value="near">離家近</option></select></div>
+  <div id="list"></div>
+  <div class="more"><button class="big" id="more" type="button" hidden>再看 20 筆</button><button class="big" id="wide" type="button" hidden>也找一般公司</button></div>
+  <footer><p id="upd"></p><p>符合程度由程式依公告文字比對，投遞前請看原公告。距離是行政區之間的直線距離。履歷、條件和收藏只存在這台裝置。</p><p>學校、機關的約聘職缺也可以查<a href="https://web3.dgpa.gov.tw/want03front/AP/WANTF00001.aspx" target="_blank" rel="noopener">事求人</a>。</p></footer>
+</main>
+<main class="w" id="set" hidden>
+  <h2>更新履歷</h2><p class="n">選一種方式放進來，會自動整理出條件。確認後按儲存。</p>
+  <div class="src"><label>拍照或截圖<input id="fimg" type="file" accept="image/*"></label><label>上傳 Word<input id="fdoc" type="file" accept=".docx,.txt,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label></div>
+  <p class="msg" id="fmsg" role="status" hidden></p><img id="prev" alt="你上傳的履歷" hidden>
+  <label class="n" for="txt">或直接貼上文字</label>
+  <textarea id="txt" placeholder="把履歷或自傳貼在這裡"></textarea>
+  <h2>我的條件</h2><p class="n">讀錯的地方可以直接改。</p>
+  <div class="f"><label for="pdeg">學歷</label><select id="pdeg"><option value="0">高中職</option><option value="1">專科、大學</option><option value="2">碩士</option><option value="3">博士</option></select>
+  <label for="pmaj">科系</label><input id="pmaj" type="text" autocomplete="off" placeholder="例如：統計"><label for="pyr">年資</label><input id="pyr" type="number" min="0" max="60" inputmode="numeric">
+  <label for="peng">英文</label><select id="peng"><option value="-1">履歷沒寫</option><option value="0">不太行</option><option value="1">普通</option><option value="2">流利</option></select>
+  <label for="pdrv">開車</label><select id="pdrv"><option value="0">不會或沒寫</option><option value="1">會，有駕照</option></select></div>
+  <p class="n">做過或擅長的工作</p><div class="pick" id="pfd"></div>
+  <div class="act"><button class="p" id="psave" type="button">儲存，更新推薦</button><button id="pcancel" type="button">不改了</button><button id="pdef" type="button">用回預設履歷</button></div><p style="height:30px"></p>
+</main>
 <script id="nlu">
 /* 口語條件解析：全部在瀏覽器裡執行，不會把你說的話傳出去 */
 const GEO={"台北大安":[121.543,25.027],"台北文山":[121.574,24.989],"新北永和":[121.517,25.008],"新北新店":[121.532,24.96],"新北土城":[121.446,24.964],"新北蘆洲":[121.471,25.089],"新北五股":[121.433,25.096],"新北坪林":[121.724,24.911],"新北平溪":[121.758,25.026],"新北烏來":[121.541,24.788],"新北淡水":[121.463,25.189],"新北瑞芳":[121.824,25.099],"新北林口":[121.353,25.1],"新北三芝":[121.515,25.232],"新北八里":[121.413,25.138],"新北三峽":[121.416,24.882],"新北鶯歌":[121.347,24.957],"新北中和":[121.494,24.991],"新北樹林":[121.401,24.98],"新北深坑":[121.62,24.998],"新北板橋":[121.458,25.012],"新北石碇":[121.647,24.947],"新北新莊":[121.437,25.036],"新北泰山":[121.416,25.056],"新北三重":[121.487,25.063],"新北雙溪":[121.833,24.997],"新北貢寮":[121.919,25.026],"新北汐止":[121.655,25.073],"新北萬里":[121.644,25.176],"新北金山":[121.606,25.218],"新北石門":[121.569,25.266],"台北信義":[121.572,25.031],"台北萬華":[121.497,25.029],"台北中正":[121.52,25.032],"台北南港":[121.61,25.044],"台北松山":[121.558,25.055],"台北大同":[121.513,25.064],"台北中山":[121.538,25.064],"台北內湖":[121.592,25.078],"台北士林":[121.525,25.095],"台北北投":[121.501,25.125]};
@@ -136,6 +94,15 @@ const FEAT=[
  {f:'it',r:/資訊|程式|修電腦|網管|系統/,n:'資訊系統'},
  {f:'heavy',r:/搬|粗重|體力|勞力|打掃|清潔/,n:'體力工作'},
  {f:'care',r:/照顧|照護|帶小孩|顧小孩|輔導/,n:'照顧輔導'}];
+
+const FIELD=[
+ ['admin','行政',/行政|秘書|助教|總務|庶務|文書|公文|幹事|內勤|助理|事務|專員|組員/],['acct','會計出納',/會計|出納|審計|記帳|稅務|財務|帳務/],['stat','統計數據',/統計|數據|資料分析|市調|調查/],
+ ['hr','人資',/人資|人力資源|人事|招募/],['design','美術設計',/美術|設計|美編|美工|繪圖|插畫|視覺|藝術|photoshop|illustrator/i],['mkt','行銷企劃',/行銷|企劃|廣告|公關|社群|小編/],
+ ['sales','業務銷售',/業務(?!助理)|銷售|門市|店員|推銷/],['cs','客服櫃台',/客服|櫃[台檯臺]|接待|總機/],['it','資訊',/資訊|程式|軟體工程|工程師.*系統|網管|MIS|前端|後端/i],
+ ['edu','教學',/教師|老師|教學|家教|補習|講師|教育訓練/],['care','照顧社福',/照顧|照護|社工|保母|托育|長照|看護/],['med','醫療',/護理|醫師|藥師|醫療|診所|復健|牙醫/],
+ ['legal','法務',/法務|法律|律師|合約/],['log','倉管物流',/倉管|倉儲|物流|理貨|司機|送貨/],['food','餐飲',/餐飲|廚|烘焙|咖啡|外場|內場/],['proc','採購',/採購|請購/],
+ ['trans','語言翻譯',/翻譯|口譯|編譯/],['lib','圖書',/圖書|編目|館員/],['media','影音編輯',/影音|剪輯|攝影|編輯|記者/],['eng','工程技術',/機械|電機|土木|建築|水電|機電|技術員|製造/]];
+const FK=Object.fromEntries(FIELD.map(x=>[x[0],x[1]]));
 const ORG=[['sinica',/中研院|中央研究院/,'中研院'],['univ',/大學|大專/,'大學'],['school',/學校|國小|國中|高中|小學|中學|校園/,'學校'],['hosp',/醫院|診所/,'醫院'],['npo',/基金會|協會|學會|社福|ngo|npo/i,'基金會協會'],['gov',/公家|政府|機關|公部門|區公所|公所/,'政府機關']];
 const NEG=/不要|不想|不用|不會|不能|不敢|不喜歡|不擅長|不太|不行|不好|不熟|不懂|不碰|不做|不接受|不考慮|別|沒有|沒辦法|沒駕照|排除|討厭|怕|少一?點|少碰|太多|拿掉|去掉|避開|很差|很爛|很弱|太難|太遠|受不了|除了|以外/;
 const REL=/沒關係|都可以|也可以|也行|都行|無所謂|不介意|不限|隨便|不重要|不管|不用管|可以接受|沒差|取消|放寬|還可以|還行|不錯|沒問題/;
@@ -185,6 +152,8 @@ function parse(text,ctx){
   if(/週休二日|周休二日|正常上下班|準時下班|朝九晚五|固定休|見紅就休/.test(c)&&!neg){out.push({op:'set',id:'shift',f:'shift',max:0},...(/準時|正常/.test(c)?[{op:'set',id:'ot',f:'ot',max:0}]:[]));hit=true}
   if(/輕鬆|不要太累|太累|簡單一?點|單純/.test(c)){out.push({op:'set',id:'shift',f:'shift',max:0},{op:'set',id:'heavy',f:'heavy',max:0},{op:'set',id:'trip',f:'trip',max:0});hit=true;continue}
   if(/約聘|約僱/.test(c)&&neg){out.push({op:'set',id:'short',f:'short',max:0,note:'這類職缺大多是約聘，所以我只拿掉短期和職務代理'});hit=true}
+  /* 工作類別：說「想做、想找、…類」時，用職類找 */
+  if(!neg&&!rel&&!hit){const L=FIELD.filter(x=>x[2].test(c)&&!(x[0]==='admin'&&/研究助理/.test(c))).map(x=>x[0]);if(L.length&&!/(很|還|都|也)?會(?!計)|擅長|拿手/.test(c)){out.push({op:'set',id:'fd',list:L,add:/也|還|或/.test(c)||out.some(o=>o.id==='fd')});continue}}
   /* 工作內容 */
   for(const x of FEAT){if(!x.r.test(c))continue;if(x.f==='heavy'&&/搬家/.test(c))continue;hit=true;
    if(rel||(/^我?(很|還|都|也)?會|可以(做|接受)|擅長|拿手/.test(c)&&!neg))out.push({op:'del',id:x.f},{op:'del',id:'w-'+x.f});
@@ -201,116 +170,165 @@ function parse(text,ctx){
  }
  return out}
 if(typeof module!=='undefined')module.exports={parse,money};
+/* 履歷文字 → 條件 */
+function readResume(t){
+ t=t.replace(/[ \t]+/g,' ');const P={deg:1,maj:'',yr:0,eng:-1,drv:0,fd:[],sch:0,text:t},cnt={};
+ P.deg=/博士(?!後)/.test(t)?3:/碩士|研究所畢業|MBA/i.test(t)?2:/大學|學士|專科|科技大學|技術學院/.test(t)?1:/高中|高職|高商|高工|商工|家商/.test(t)?0:1;
+ const mj=[...t.matchAll(/([\u4e00-\u9fff]{2,8}?)(?:學系|系所|研究所|科系|[系科](?=畢業|碩|學士|，|,|。|\s|$))/g)].map(m=>m[1].replace(/^.*(大學|學院|畢業於|就讀|取得|商工|高中|高職|高商|家商|於)/,'').replace(/^(應用|國立|私立)/,'')).filter(x=>x.length>=2&&!/^(關|體|母|本|科)/.test(x));
+ P.maj=[...new Set(mj)].slice(0,3).join('、');
+ let m;const yrs=[...t.matchAll(/(\d{1,2})\s*年(?:以上)?[^\d。\n]{0,8}(?:經驗|年資|資歷)|(?:逾|超過|滿|共|年資|經驗)[^\d。\n]{0,6}(\d{1,2})\s*年/g)].map(x=>+(x[1]||x[2])).filter(n=>n<=50);
+ if(yrs.length)P.yr=Math.max(...yrs);
+ else{const Y=[...t.matchAll(/(?<!\d)((?:19|20)\d\d|\d{2,3})\s*年/g)].map(x=>+x[1]).map(y=>y<200?y+1911:y).filter(y=>y>1960&&y<=new Date().getFullYear());
+  const s=t.match(/(?:年資|工作|任職)[^。\n]{0,12}?((?:19|20)\d\d|\d{2,3})\s*年/);const a=s?(+s[1]<200?+s[1]+1911:+s[1]):0;if(a>1960&&Y.length)P.yr=Math.max(0,Math.max(...Y)-a)}
+ if(m=t.match(/(?:多益|TOEIC)\D{0,6}(\d{3})/i))P.eng=+m[1]>=785?2:1;else if(/(英文|英語)[^。\n]{0,8}(流利|精通|佳|良好)|中高級/.test(t))P.eng=2;else if(/(英文|英語)[^。\n]{0,6}(不好|不佳|不太|略懂)/.test(t))P.eng=0;else if(/英文|英語/.test(t))P.eng=1;
+ P.drv=/(沒有|無|不會)[^。\n]{0,4}(駕照|開車)/.test(t)?0:/駕照|會開車|可開車/.test(t)?1:0;
+ P.sch=+/助教|學校|系辦|教務|校內|大學.{0,12}(秘書|職員|行政|任職)/.test(t);
+ for(let[k,,r]of FIELD){if(k==='sales')r=/業務員|跑業務|業務(經驗|專員|代表|經理)|銷售|門市|店員/;const g=new RegExp(r.source,r.flags.replace('g','')+'g');let n=(t.match(g)||[]).length;if(k==='edu'&&/助教/.test(t))n-=(t.match(/老師|教師/g)||[]).length;if(n>0)cnt[k]=n}
+ P.fd=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]);return P}
+/* 舊版 Word 以外的 .docx：直接在瀏覽器解壓縮讀文字 */
+async function readDocx(buf){
+ const d=new DataView(buf),u=new Uint8Array(buf);let e=u.length-22;while(e>=0&&d.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('zip');
+ let p=d.getUint32(e+16,true),n=d.getUint16(e+10,true);const td=new TextDecoder();
+ for(;n--;){const nl=d.getUint16(p+28,true),name=td.decode(u.subarray(p+46,p+46+nl));
+  if(name==='word/document.xml'){const o=d.getUint32(p+42,true),me=d.getUint16(p+10,true),cs=d.getUint32(p+20,true),s=o+30+d.getUint16(o+26,true)+d.getUint16(o+28,true),raw=u.subarray(s,s+cs);
+   const x=me===0?td.decode(raw):await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+   return x.replace(/<w:tab\/>/g,' ').replace(/<w:br[^>]*>|<\/w:p>/g,'\n').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/\n{2,}/g,'\n').trim()}
+  p+=46+nl+d.getUint16(p+30,true)+d.getUint16(p+32,true)}
+ throw Error('no document')}
+if(typeof module!=='undefined')Object.assign(module.exports,{readResume,readDocx});
 </script>
 <script>
 {
-const RAW='https://raw.githubusercontent.com/brickainotbi/job-radar/main/jobs-data.json';
-const T={1:'最推薦',2:'適合',3:'可以考慮'},ON={sinica:'中研院',univ:'大學',school:'學校',hosp:'醫院',npo:'基金會協會',gov:'政府機關'};
+const RAW='https://raw.githubusercontent.com/brickainotbi/job-radar/main/jobs-data.json',WK='https://job-radar.brick-ainotbi.workers.dev';
+const ON={sinica:'中研院',univ:'大學',school:'學校',hosp:'醫院',npo:'基金會協會',gov:'政府機關'},G=['','很符合','符合','可以看看'];
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+/* 預設履歷：只放條件，不放姓名與個人資料 */
+const DEF={def:1,deg:2,maj:'統計',yr:26,eng:-1,drv:0,sch:1,fd:['admin','stat'],text:''};
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-let J=[],meta={},done=LS.get('job-done',{}),S=LS.get('jobs.cond',{conds:{},sort:'fit'}),H=LS.get('jobs.hist',[]),home=LS.get('jobs.home',''),flag={},shown=20;
-S.conds=S.conds||{};
-const dkey=a=>(a||'').replace(/^(台北|新北)市/,'$1').replace(/區$/,'');
-const km=j=>{const a=GEO[home],b=GEO[dkey(j.area)];if(!a||!b)return null;const x=(a[0]-b[0])*100.8,y=(a[1]-b[1])*110.9;return Math.sqrt(x*x+y*y)};
-const FN=Object.fromEntries(FEAT.map(x=>[x.f,x.n]));
+let base=[],wide=[],J=[],P=LS.get('jobs.me',null)||DEF,S=LS.get('jobs.cond',null)||{},H=LS.get('jobs.hist',[]),home=LS.get('jobs.home',''),fav=LS.get('jobs.fav',{}),done=LS.get('job-done',{}),tab='rec',open='',shown=20,wst=0;
+S={conds:S.conds||{},sort:S.sort||'fit',wide:S.wide};
+for(const k in S.conds)if(k.startsWith('w-')&&FK[k.slice(2)]&&k!=='w-stat')delete S.conds[k];
+const km=j=>{const a=GEO[home],b=GEO[(j.area||'').replace(/^(台北|新北)市/,'$1').replace(/區$/,'')];if(!a||!b)return null;return Math.hypot((a[0]-b[0])*100.8,(a[1]-b[1])*110.9)};
+const FN=Object.fromEntries(FEAT.map(x=>[x.f,x.n])),DG=['高中職','大學','碩士','博士'];
+const text=j=>j._t??(j._t=[j.n,j.u,j.w,j.r,j.area,j.cat,...(j.y||[]),...(j.q||[])].join(' '));
+const jf=j=>{if(j._f)return j._f;const t=[j.n,j.cat].join(' '),g=j.tg||{},f=FIELD.filter(x=>x[2].test(t)).map(x=>x[0]);if(g.stat===2)f.push('stat');if(g.acct===2)f.push('acct');if(g.social===2)f.push('mkt');if(!j.wide&&!f.length)f.push('admin');let z=[...new Set(f)];if(/機械|機構|電路|軟體|結構|韌體|水電|工務/.test(t))z=z.filter(k=>k!=='design');if(j.wide&&!/行政|秘書|總務|庶務|文書|內勤|事務|幹事/.test(j.n))z=z.filter(k=>k!=='admin');return j._f=z};
+/* 依履歷計分，順便寫出理由 */
+function score(j){
+ if(P.def&&j.cur){j.g=j.t;j.sc2=[0,30,20,10][j.t];j.why=j.y;j.warn=j.q;return}
+ const t=text(j),g=j.tg||{},f=jf(j),y=[],q=[];let s=0;const main=P.fd[0],hit=P.fd.filter(k=>f.includes(k));
+ if(hit.length){s+=(hit.includes(main)?4:2)+Math.min(3,hit.length-1)*2;y.push('工作性質對得上：'+hit.map(k=>FK[k]).join('、'))}else s-=4;
+ const mj=(P.maj||'').split(/[、,，\s]+/).filter(x=>x.length>1).find(x=>t.includes(x.replace(/學$/,'')));if(mj){s+=3;y.push(`公告提到「${mj}」，和你的科系有關`)}
+ const phd=/博士(?!後|生|論文)/.test(j.r||'')&&!/碩士|學士|大學/.test(j.r||''),ms=/碩士/.test(j.r||j.w||'')&&!/學士|大學(以上|畢業)/.test(j.r||'');
+ if(phd&&P.deg<3){s-=6;q.push('可能要求博士')}else if(ms){if(P.deg>=2){s+=2;y.push('要求碩士，你符合')}else{s-=6;q.push('要求碩士學歷')}}else if(P.deg>=2&&/碩士/.test(t)){s+=1;y.push('有碩士級起薪')}
+ if(P.yr>=2&&/經驗|經歷|年資/.test(t)&&hit.length){s+=2;y.push('看重相關經驗，你有 '+P.yr+' 年')}
+ const need=(t.match(/經歷(\d+)年/)||[])[1];if(need&&P.yr<+need){s-=3;q.push(`要求 ${need} 年以上經歷`)}
+ if(P.sch&&(j.org||[]).includes('school')){s+=2;y.push('學校環境，你熟悉')}
+ if(/公文|文書/.test(t)&&P.fd.includes('admin')){s+=1;y.push('需要公文或文書處理')}
+ if(g.eng===2){if(P.eng===2){s+=2;y.push('英文符合要求')}else{s-=P.eng===0?4:2;q.push(P.eng<0?'要求英文能力，你的履歷沒寫到':'要求英文能力')}}
+ if(g.stat===2&&!P.fd.includes('stat')){s-=2;q.push('會用到統計或資料分析')}
+ if(g.drive&&!P.drv){s-=3;q.push('提到駕照或開車')}
+ if(g.short){s-=2;q.push('短期或職務代理，先問聘期')}if(g.shift){s-=1;q.push('可能輪班或假日出勤')}if(g.trip)q.push('可能要出差');if(g.heavy&&!j.wide){s-=2;q.push('可能有體力工作')}if(g.it&&!P.fd.includes('it')){s-=2;q.push('要處理資訊系統')}if(g.sales&&!P.fd.includes('sales')){s-=2;q.push('有業績或募款性質')}if(g.care&&!P.fd.includes('care')){s-=1;q.push('包含照顧或輔導工作')}
+ if(j.p>=40000)s+=1;
+ j.sc2=s;j.g=s>=9?1:s>=5?2:3;j.why=y.length?y.slice(0,4):['條件較少，詳見公告'];j.warn=q.length?q.slice(0,4):['完整條件以原公告為準']}
+function build(){const seen=new Set(base.map(j=>j.n+j.u));const W=S.wide||!P.def&&!P.fd.includes('admin')||S.conds.fd||Object.keys(S.conds).some(k=>k.startsWith('k+'));J=[...base,...(W?wide.filter(j=>!seen.has(j.n+j.u)):[])];J.forEach(score);J=J.filter(j=>!j.wide||j.sc2>=2||(S.conds.fd&&S.conds.fd.list.some(k=>jf(j).includes(k)))||Object.keys(S.conds).some(k=>k.startsWith('k+')))}
 function label(id,c){
- if(id==='near')return`離${home?home.slice(2):'家'} ${c.km} 公里內`;if(id==='pay')return`月薪 ${c.v.toLocaleString()} 元以上`;
- if(id==='dl')return c.hi?`${c.hi} 天內截止`:`還有 ${c.lo} 天以上準備`;
- if(id==='area')return'只看'+c.list.join('、');if(id==='noarea')return'不看'+c.list.join('、');
- if(id==='org')return'只看'+c.list.map(o=>ON[o]).join('、');if(id==='noorg')return'不看'+c.list.map(o=>ON[o]).join('、');
- if(id.startsWith('k+'))return`要有「${c.v}」`;if(id.startsWith('k-'))return`不要「${c.v}」`;
- if(c.min)return'要有'+FN[c.f];return c.max?`不要太多${FN[c.f]}`:(c.f==='drive'?'不用開車':'不要'+FN[c.f])}
-const text=j=>[j.n,j.u,j.w,j.area,...(j.y||[]),...(j.q||[]),j.tip].join(' ');
+ if(id==='near')return`離${home?home.slice(2):'家'} ${c.km} 公里內`;if(id==='pay')return`月薪 ${c.v.toLocaleString()} 以上`;if(id==='dl')return c.hi?`${c.hi} 天內截止`:`還有 ${c.lo} 天以上`;
+ if(id==='area')return'只看'+c.list.join('、');if(id==='noarea')return'不看'+c.list.join('、');if(id==='org')return'只看'+c.list.map(o=>ON[o]).join('、');if(id==='noorg')return'不看'+c.list.map(o=>ON[o]).join('、');
+ if(id==='fd')return'想做'+c.list.map(k=>FK[k]).join('、');if(id.startsWith('k+'))return`要有「${c.v}」`;if(id.startsWith('k-'))return`不要「${c.v}」`;
+ if(c.min)return'要有'+FN[c.f];return c.max?`不要太多${FN[c.f]}`:c.f==='drive'?'不用開車':'不要'+FN[c.f]}
 function fits(j,id,c){
- if(id==='near'){const d=km(j);return!home||d===null||d<=c.km}
- if(id==='pay')return!j.p||j.p>=c.v;
- if(id==='dl')return c.hi?j.day<=c.hi:j.day>=c.lo;
- if(id==='area')return c.list.some(x=>j.area.includes(x));if(id==='noarea')return!c.list.some(x=>j.area.includes(x));
- if(id==='org')return c.list.some(x=>j.org.includes(x));if(id==='noorg')return!c.list.some(x=>j.org.includes(x));
- if(id.startsWith('k+'))return text(j).includes(c.v);if(id.startsWith('k-'))return!text(j).includes(c.v);
+ if(id==='near'){const d=km(j);return!home||d===null||d<=c.km}if(id==='pay')return!j.p||j.p>=c.v;if(id==='dl')return c.hi?j.day<=c.hi:j.day>=c.lo;
+ if(id==='area')return c.list.some(x=>j.area.includes(x));if(id==='noarea')return!c.list.some(x=>j.area.includes(x));if(id==='org')return c.list.some(x=>j.org.includes(x));if(id==='noorg')return!c.list.some(x=>j.org.includes(x));
+ if(id==='fd')return c.list.some(k=>jf(j).includes(k));if(id.startsWith('k+'))return text(j).includes(c.v);if(id.startsWith('k-'))return!text(j).includes(c.v);
  const v=(j.tg||{})[c.f]||0;return c.min?v>=c.min:v<=c.max}
-const pass=(j,cs=S.conds)=>Object.entries(cs).every(([id,c])=>fits(j,id,c));
-const count=cs=>J.filter(j=>pass(j,cs)).length;
-const say=(who,t)=>{const p=document.createElement('p');p.className=who;p.textContent=t;$('log').append(p);while($('log').children.length>14)$('log').firstChild.remove();$('log').scrollTop=1e6};
-const push=()=>{H.push(JSON.stringify(S));if(H.length>30)H.shift()};
-const save=()=>{LS.set('jobs.cond',S);LS.set('jobs.hist',H);LS.set('jobs.home',home)};
-function undo(){if(!H.length){say('bot','已經是最原本的樣子了。');return}S=JSON.parse(H.pop());shown=20;save();draw();say('bot',`退回上一步了，現在 ${count(S.conds)} 筆。`)}
-function reset(){if(!Object.keys(S.conds).length&&S.sort==='fit'){say('bot','目前沒有加條件，已經是原本的樣子。');flag={};draw();return}push();S={conds:{},sort:'fit'};flag={};shown=20;save();draw();say('bot',`全部還原了，現在 ${J.length} 筆。想拿回剛才的條件，按「上一步」。`)}
-function handle(q){
- say('me',q);const near=S.conds.near?.km,ops=parse(q,{near,pay:S.conds.pay?.v});
- if(ops[0]?.op==='reset')return reset();if(ops[0]?.op==='undo')return undo();
- const before=count(S.conds),snap=JSON.stringify(S),did=[],msg=[];let ask=false;
+const pass=(j,cs=S.conds)=>Object.entries(cs).every(([id,c])=>fits(j,id,c)),count=cs=>J.filter(j=>pass(j,cs)).length;
+const bot=t=>{$('bot').textContent=t;$('bot').hidden=!t};
+const save=()=>{LS.set('jobs.cond',S);LS.set('jobs.hist',H);LS.set('jobs.home',home)},push=x=>{H.push(x||JSON.stringify(S));if(H.length>30)H.shift()};
+function undo(){if(!H.length)return bot('已經是最原本的樣子了。');S=JSON.parse(H.pop());shown=20;save();build();draw();bot(`退回上一步，現在 ${count(S.conds)} 筆。`)}
+function reset(){if(Object.keys(S.conds).length||S.sort!=='fit'||S.wide){push();S={conds:{},sort:'fit'}}shown=20;save();build();draw();bot(`全部還原了，依履歷推薦 ${J.length} 筆。`)}
+async function handle(q){
+ tab='rec';const ops=parse(q,{near:S.conds.near?.km,pay:S.conds.pay?.v});if(ops[0]?.op==='reset')return reset();if(ops[0]?.op==='undo')return undo();
+ const before=count(S.conds),snap=JSON.stringify(S),did=[],msg=[];let ask=false,want=false;
  for(const o of ops){
-  if(o.op==='home'){home=o.v;did.push('家的位置設在'+o.v.slice(2)+'區');ask=false}
-  else if(o.op==='set'){const{op,id,add,note,...c}=o;if(c.list&&add&&S.conds[id])c.list=[...new Set([...S.conds[id].list,...c.list])];S.conds[id]=c;const opp={area:'noarea',noarea:'area',org:'noorg',noorg:'org'}[id];if(opp&&S.conds[opp]){S.conds[opp].list=S.conds[opp].list.filter(x=>!c.list.includes(x));if(!S.conds[opp].list.length)delete S.conds[opp]}if(note)msg.push(note);
-   if(id==='near'){S.sort='near';if(!home)ask=true}
-   did.push(label(id,c))}
-  else if(o.op==='allow'){const no='no'+o.id,nm=o.list.map(x=>ON[x]||x).join('、');if(S.conds[no]){S.conds[no].list=S.conds[no].list.filter(x=>!o.list.includes(x));if(!S.conds[no].list.length)delete S.conds[no]}
-   if(S.conds[o.id])S.conds[o.id].list=[...new Set([...S.conds[o.id].list,...o.list])];did.push(nm+'也列進來')}
-  else if(o.op==='del'){if(S.conds[o.id]){did.push('拿掉「'+label(o.id,S.conds[o.id])+'」');delete S.conds[o.id];if(o.id==='near'&&S.sort==='near')S.sort='fit'}else if(!o.id.startsWith('w-')&&ops.length<3)msg.push('這方面本來就沒有限制')}
-  else if(o.op==='sort'){S.sort=o.v;did.push(o.v==='pay'?'薪資高的排前面':'快截止的排前面')}
-  else if(o.op==='flag'){flag[o.v]=true;did.push('只看新增的')}
-  else if(o.op==='kw'){if(J.some(j=>text(j).includes(o.v))){const id=(o.neg?'k-':'k+')+o.v;S.conds[id]={v:o.v};did.push(label(id,S.conds[id]))}else msg.push(`「${o.v}」我找不到對應的職缺，這句先略過`)}
-  else msg.push(`「${o.v}」我聽不太懂，換個說法試試，例如「離家近」「不要會計」「薪水 4 萬以上」`)}
- if(ask){$('home').hidden=false}else if(home)$('home').hidden=true;
- if(snap!==JSON.stringify(S)){H.push(snap);if(H.length>30)H.shift()}
- shown=20;save();draw();const n=count(S.conds);
- let r=did.length?`好，${[...new Set(did)].join('、')}。`:'';
- if(did.length)r+=n===before?`還是 ${n} 筆。`:n<before?`剩 ${n} 筆，少了 ${before-n} 筆。`:`變成 ${n} 筆，多了 ${n-before} 筆。`;
- if(ask)r+='要算距離的話，請在下面選你住的區，只會存在這台裝置。';
- if(!n&&did.length){const cs=Object.entries(S.conds).map(([id])=>{const x={...S.conds};delete x[id];return[id,count(x)]}).sort((a,b)=>b[1]-a[1])[0];r+=cs&&cs[1]?`條件太嚴了，拿掉「${label(cs[0],S.conds[cs[0]])}」會有 ${cs[1]} 筆，或按「上一步」。`:'條件太嚴了，可以按「上一步」。'}
- if(msg.length)r+=(r?' ':'')+[...new Set(msg)].join('；')+'。';
- say('bot',r||'我沒聽懂，換個說法試試，例如「離家近」「不要會計」。')}
-const left=j=>!j.d?(j.src==='就業通'?'徵到為止':'額滿為止'):j.day===0?'今天截止':`剩 ${j.day} 天`;
-const isNew=j=>j.first&&(today-new Date(...j.first.split('-').map((x,i)=>i===1?x-1:+x)))/864e5<=3;
-const li=a=>'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
-function card(j,why){const d=km(j);return`<article class="job ${done[j.id]?'done':''}" id="${esc(j.id)}">
- <div class="head"><div>${why?`<span class="tier nw">${esc('不符：'+why)}</span>`:`<span class="tier t${j.t}">${T[j.t]}</span>`}${isNew(j)?'<span class="tier nw">新增</span>':''}<span class="tier src">${esc(j.src)}</span><h3>${esc(j.n)}</h3><p class="unit">${esc(j.u)}．${esc(j.area)}${d!==null?`，離家約 ${d<1.5?'2 公里內':Math.round(d)+' 公里'}`:''}</p></div>
- <div><p class="pay num">${esc(j.pay)}</p>${j.pn?`<p class="unit">${esc(j.pn)}</p>`:''}<p class="dl ${j.day<=5?'hot':''}">${j.md?j.md+' 截止，':''}${left(j)}</p></div></div>
- <div class="col"><p>${esc(j.w)}</p><div><h4>符合的地方</h4>${li(j.y||[])}</div><div><h4>要留意或確認</h4>${li(j.q||[])}</div></div>
- <div class="col">${j.tip?`<div class="tip"><h4>自傳怎麼調整</h4><p>${esc(j.tip)}</p></div>`:''}${j.doc?`<div><h4>應備文件</h4><p>${esc(j.doc)}</p></div>`:''}${j.m||j.s?`<div><h4>投遞方式</h4><p>${esc(j.m)}${j.m&&j.s?'<br>信件主旨：':''}${esc(j.s)}</p></div>`:''}</div>
- <div class="act">${/^https:/.test(j.url)?`<a href="${esc(j.url)}" target="_blank" rel="noopener">看原公告</a>`:''}<button id="b-${esc(j.id)}" data-id="${esc(j.id)}" aria-pressed="${!!done[j.id]}">${done[j.id]?'已投遞，取消標記':'標記為已投遞'}</button></div></article>`}
+  if(o.op==='home'){home=o.v;did.push('家設在'+o.v.slice(2)+'區')}
+  else if(o.op==='set'){const{op,id,add,note,...c}=o;if(c.list&&add&&S.conds[id])c.list=[...new Set([...S.conds[id].list,...c.list])];S.conds[id]=c;
+   const opp={area:'noarea',noarea:'area',org:'noorg',noorg:'org'}[id];if(opp&&S.conds[opp]){S.conds[opp].list=S.conds[opp].list.filter(x=>!c.list.includes(x));if(!S.conds[opp].list.length)delete S.conds[opp]}
+   if(note)msg.push(note);if(id==='near'){S.sort='near';if(!home)ask=true}if(id==='fd')want=true;did.push(label(id,c))}
+  else if(o.op==='allow'){const no='no'+o.id;if(S.conds[no]){S.conds[no].list=S.conds[no].list.filter(x=>!o.list.includes(x));if(!S.conds[no].list.length)delete S.conds[no]}if(S.conds[o.id])S.conds[o.id].list=[...new Set([...S.conds[o.id].list,...o.list])];did.push(o.list.map(x=>ON[x]||x).join('、')+'也列進來')}
+  else if(o.op==='del'){if(S.conds[o.id]){did.push('拿掉「'+label(o.id,S.conds[o.id])+'」');delete S.conds[o.id];if(o.id==='near'&&S.sort==='near')S.sort='fit'}}
+  else if(o.op==='sort'){S.sort=o.v;did.push(o.v==='pay'?'薪資高的在前':'快截止的在前')}
+  else if(o.op==='kw'){if(!o.neg&&!J.some(j=>text(j).includes(o.v))&&wst<2){bot('這類工作比較少見，正在擴大尋找…');await loadWide()}
+   if([...base,...wide].some(j=>text(j).includes(o.v))){const id=(o.neg?'k-':'k+')+o.v;S.conds[id]={v:o.v};did.push(label(id,S.conds[id]))}else msg.push(`目前沒有提到「${o.v}」的職缺，先略過`)}
+  else if(o.op==='huh')msg.push(`「${o.v}」我聽不太懂，試試「離家近」「不要會計」「想做美術設計」`)}
+ $('home').hidden=!ask;if(snap!==JSON.stringify(S))push(snap);shown=20;build();
+ if(want&&count(S.conds)<8&&wst<2){bot('正在擴大尋找這類工作…');await loadWide();build()}
+ save();draw();const n=count(S.conds);let r=did.length?`好，${[...new Set(did)].join('、')}。`+(n===before?`共 ${n} 筆。`:n<before?`剩 ${n} 筆，少了 ${before-n} 筆。`:`現在 ${n} 筆。`):'';
+ if(ask)r+='請選你住的區，才能算距離。';
+ if(!n&&did.length){const b=Object.keys(S.conds).map(id=>{const x={...S.conds};delete x[id];return[id,count(x)]}).sort((a,b)=>b[1]-a[1])[0];r+=b&&b[1]?`條件太嚴，拿掉「${label(b[0],S.conds[b[0]])}」會有 ${b[1]} 筆。`:'可以按「上一步」。'}
+ bot((r+' '+[...new Set(msg)].map(x=>x+'。').join('')).trim()||'我沒聽懂，試試「離家近」「不要會計」。')}
+const dl=j=>!j.d?(j.wide||j.src==='就業通'?'徵到為止':'額滿為止'):j.day<0?'已截止':j.md+' 截止';
+const isNew=j=>j.first&&(today-new Date(j.first.replace(/-/g,'/')))/864e5<=3;
+const li=a=>'<ul>'+(a||[]).map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+function row(j){const d=km(j),o=open===j.id,gone=tab==='fav'&&(j.day<0||j.gone);
+ return`<article class="job" id="j-${esc(j.id)}"><button class="hd" type="button" data-o="${esc(j.id)}" aria-expanded="${o}"><span class="t">${esc(j.n)}</span><span class="s">${esc(j.u)}．${esc((j.area||'').replace(/^台北市(?=.)/,''))}${d!==null?`．約 ${Math.max(1,Math.round(d))} 公里`:''}</span><span class="k"><span class="g g${j.g}">${gone?(j.day<0?'已截止':'已下架'):G[j.g]||''}</span><span>${esc(j.pay)}</span>${gone?'':`<span class="${j.day<=5?'hot':''}">${dl(j)}</span>`}${isNew(j)?'<span class="new">新</span>':''}${done[j.id]?'<span>已投遞</span>':''}</span></button><button class="star" type="button" data-s="${esc(j.id)}" aria-pressed="${!!fav[j.id]}" aria-label="${fav[j.id]?'取消收藏':'收藏'}">${fav[j.id]?'★':'☆'}</button>${o?`<div class="d"><p>${esc(j.w)}</p><h3>為什麼推薦</h3>${li(j.why)}<h3>要確認</h3>${li(j.warn)}${j.tip&&P.def?`<h3>自傳怎麼調整</h3><p>${esc(j.tip)}</p>`:''}${j.doc?`<h3>應備文件</h3><p>${esc(j.doc)}</p>`:''}${j.m||j.s?`<h3>投遞方式</h3><p>${esc(j.m)}${j.m&&j.s?'<br>主旨：':''}${esc(j.s)}</p>`:''}<div class="act">${/^https:/.test(j.url)?`<a href="${esc(j.url)}" target="_blank" rel="noopener">看原公告</a>`:''}<button type="button" data-d="${esc(j.id)}">${done[j.id]?'取消已投遞':'標記已投遞'}</button></div></div>`:''}</article>`}
+const EG=['離家近一點','不要那麼多統計','我不會開車','英文不好','薪水 4 萬以上','只要學校','不要假日上班','不要短期的'];
 function draw(){
- const ok=J.filter(j=>pass(j)),cs=Object.entries(S.conds),hid=J.length-ok.length;
- $('cnt').textContent=J.length?ok.length:'–';$('cntp').innerHTML=cs.length?'筆符合<br>你的條件':'筆職缺<br>正在徵才';
- $('clabel').textContent=cs.length?'目前條件':'目前沒有加條件';
- $('chips').innerHTML=cs.map(([id,c])=>`<button class="c" type="button" data-c="${esc(id)}" aria-label="拿掉條件：${esc(label(id,c))}">${esc(label(id,c))}</button>`).join('');
- $('undo').disabled=!H.length;$('reset').disabled=!cs.length&&S.sort==='fit';
- $('f-hid').hidden=!hid;if(!hid)flag.hid=false;$('f-hid').textContent=`看被篩掉的 ${hid} 筆`;
- for(const b of document.querySelectorAll('[data-f]'))b.setAttribute('aria-pressed',!!flag[b.dataset.f]);
- for(const b of document.querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',b.dataset.s===S.sort);
- const near=[...ok].filter(j=>j.d).sort((a,b)=>a.day-b.day).slice(0,8);$('sbox').hidden=!near.length;
- $('strips').innerHTML=near.map(j=>`<a href="#${esc(j.id)}" data-go="${esc(j.id)}" class="${j.day<=5?'hot':''}"><b>${esc(j.u)}　${esc(j.n)}</b><span>${j.md}　${left(j)}</span><i style="--w:${Math.max(2,Math.min(100,j.day/30*100))}%"></i></a>`).join('');
- let r=flag.hid?J.filter(j=>!pass(j)):ok;if(flag.open)r=r.filter(j=>!done[j.id]);if(flag.fresh)r=r.filter(isNew);
- const fit=(a,b)=>a.t-b.t||(b.sc??99)-(a.sc??99)||a.day-b.day;
- r=[...r].sort({fit,date:(a,b)=>a.day-b.day||fit(a,b),pay:(a,b)=>b.p-a.p||fit(a,b),near:(a,b)=>(km(a)??999)-(km(b)??999)||fit(a,b)}[S.sort]||fit);
- $('ltitle').textContent=flag.hid?`被篩掉的職缺`:'推薦職缺';
- $('list').innerHTML=r.slice(0,shown).map(j=>card(j,flag.hid&&cs.filter(([id,c])=>!fits(j,id,c)).map(([id,c])=>label(id,c)).join('、'))).join('')||`<p class="none">${J.length?(flag.fresh?'最近三天沒有新增的職缺。':'沒有符合的職缺。可以按「上一步」或「全部還原」。'):'還沒讀到職缺資料。'}</p>`;
- $('more').hidden=r.length<=shown;draw.r=r}
-async function load(){
- let d=null;for(const u of[RAW+'?t='+Math.floor(Date.now()/3e5),'jobs-data.json?t='+Math.floor(Date.now()/3e5)]){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){d=await r.json();break}}catch(e){}}
- if(!d)d=LS.get('jobs.last',null);
- if(!d){$('upd').textContent='現在讀不到職缺資料，請檢查網路後重新整理。';draw();return}
- LS.set('jobs.last',d);meta=d;
- J=d.jobs.map(j=>{const o={...j,org:j.org||[]};if(j.d){const[a,b,c]=j.d.split('-').map(Number);o.day=Math.round((new Date(a,b-1,c)-today)/864e5);o.md=b+'/'+c}else{o.day=1e6;o.md=''}return o}).filter(j=>j.day>=0);
- const u=new Date(d.updatedAt),h=(Date.now()-u)/36e5;
- $('upd').textContent=`資料更新：${u.getMonth()+1} 月 ${u.getDate()} 日 ${String(u.getHours()).padStart(2,'0')}:${String(u.getMinutes()).padStart(2,'0')}${h>50?'（超過兩天沒更新，請以原公告為準）':'，每天早上自動更新'}`;
- $('srcs').textContent='每天早上自動更新一次。目前來源：'+d.sources.map(s=>`${s.n} ${s.c} 筆${s.ok?'':`（今天沒抓到，沿用 ${s.at||'上次'} 的資料）`}`).join('、')+'。';
- if(S.conds.near&&!home)$('home').hidden=false;draw()}
-$('hsel').innerHTML='<optgroup label="台北市">'+Object.keys(GEO).filter(k=>k[0]==='台').map(k=>`<option value="${k}">${k.slice(2)}區</option>`).join('')+'</optgroup><optgroup label="新北市">'+Object.keys(GEO).filter(k=>k[0]==='新').map(k=>`<option value="${k}">${k.slice(2)}區</option>`).join('')+'</optgroup>';
-$('hok').onclick=()=>{home=$('hsel').value;$('home').hidden=true;if(!S.conds.near){push();S.conds.near={km:8}}S.sort='near';save();draw();say('bot',`好，用${home.slice(2)}區來算，${S.conds.near.km} 公里內有 ${count(S.conds)} 筆，近的排前面。太多或太少可以說「再近一點」或「遠一點沒關係」。`)};
-$('ask').onsubmit=e=>{e.preventDefault();const q=$('say').value.trim();if(!q)return;$('say').value='';handle(q)};
-const EG=['離家近一點','不要那麼多統計','我不會開車','英文不好','薪水 4 萬以上','不要短期的','只要學校','不要假日上班','想要輕鬆一點'];
-$('eg').innerHTML=EG.map(x=>`<button type="button">${x}</button>`).join('');$('eg').onclick=e=>{if(e.target.tagName==='BUTTON')handle(e.target.textContent)};
-$('chips').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;push();const id=b.dataset.c,l=label(id,S.conds[id]);delete S.conds[id];if(id==='near'&&S.sort==='near')S.sort='fit';shown=20;save();draw();say('bot',`拿掉「${l}」了，現在 ${count(S.conds)} 筆。`)};
-$('undo').onclick=undo;$('reset').onclick=reset;$('more').onclick=()=>{shown+=20;draw()};
-document.querySelector('.bar').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f)flag[b.dataset.f]=!flag[b.dataset.f];else{if(b.dataset.s==='near'&&!home){$('home').hidden=false;$('hsel').focus();say('bot','要照距離排，請先選你住的區。');return}S.sort=b.dataset.s;save()}shown=20;draw()};
-$('strips').onclick=e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();flag={};const i=(draw(),draw.r.findIndex(j=>j.id===a.dataset.go));if(i>=shown){shown=i+1;draw()}document.getElementById(a.dataset.go)?.scrollIntoView({block:'start'})};
-$('list').onclick=e=>{const b=e.target.closest('button[data-id]');if(!b)return;const i=b.dataset.id;done[i]?delete done[i]:done[i]=1;LS.set('job-done',done);draw();$('b-'+i)?.focus({preventScroll:true})};
-say('bot',Object.keys(S.conds).length?'上次的條件還留著。想重來就說「還原」。':'用平常說話的方式告訴我就好，例如「離家近、不要那麼多統計、我不會開車」。想回到原本，隨時說「還原」。');
-draw();load();
+ $('me').innerHTML=`<b>${P.def?'預設履歷':'我的履歷'}</b>　${esc([(P.maj?P.maj.split('、')[0]:'')+DG[P.deg],P.fd.slice(0,3).map(k=>FK[k]).join('、'),P.yr?P.yr+' 年經歷':''].filter(Boolean).join('．'))}`;
+ const cs=Object.entries(S.conds),ok=J.filter(j=>pass(j)),F=Object.values(fav);
+ $('chips').innerHTML=cs.map(([id,c])=>`<button class="c" type="button" data-c="${esc(id)}" aria-label="拿掉條件：${esc(label(id,c))}">${esc(label(id,c))}</button>`).join('')+(H.length?'<button class="u" type="button" data-x="undo">上一步</button>':'')+(cs.length||S.sort!=='fit'||S.wide?'<button class="u" type="button" data-x="reset">還原</button>':'')+(cs.length?'':EG.map(x=>`<button type="button" data-q="${x}">${x}</button>`).join(''));
+ $('t-rec').textContent='推薦 '+(base.length?ok.length:'');$('t-fav').textContent='收藏 '+(F.length||'');
+ $('t-rec').setAttribute('aria-selected',tab==='rec');$('t-fav').setAttribute('aria-selected',tab==='fav');$('sort').value=S.sort;
+ let r=ok;if(tab==='fav'){const by=new Map([...base,...wide].map(j=>[j.id,j]));r=F.map(s=>{const l=by.get(s.id),day=s.d?Math.round((new Date(s.d.replace(/-/g,'/'))-today)/864e5):1e6,x=l||{...s,day,gone:base.length&&!s.wide};if(!l)score(x);return x})}
+ const fit=(a,b)=>a.g-b.g||b.sc2-a.sc2||a.day-b.day;r=[...r].sort({fit,date:(a,b)=>a.day-b.day||fit(a,b),pay:(a,b)=>b.p-a.p||fit(a,b),near:(a,b)=>(km(a)??999)-(km(b)??999)||fit(a,b)}[S.sort]||fit);
+ $('list').innerHTML=r.slice(0,shown).map(row).join('')||`<p class="none">${tab==='fav'?'還沒有收藏。看到有興趣的工作，按右邊的 ☆ 就會留在這裡，截止或下架也會標示。':base.length?'沒有符合的職缺，可以按「上一步」或「還原」。':'正在讀取職缺…'}</p>`;
+ $('more').hidden=r.length<=shown;$('wide').hidden=tab!=='rec'||!!S.wide||!base.length;draw.r=r}
+/* 一般公司職缺：透過既有的轉接服務讀就業通與人力銀行 */
+const ZIP=['100','103','104','105','106','108','110','111','112','114','115','116','220','221','231','234','235','236','241','242','247'];
+function norm(x){const o=[];const u=x.company||'';if(/大學|學院|專科/.test(u)&&!/醫院/.test(u))o.push('school','univ');else if(/國小|國中|高中|學校|中學|小學/.test(u))o.push('school');if(/醫院|診所/.test(u))o.push('hosp');if(/基金會|協會|學會/.test(u))o.push('npo');
+ const t=x.title+' '+(x.note||''),tg={};for(const[k,r]of[['shift',/輪班|夜班|晚班|大夜|排班|假日/],['drive',/司機|駕駛|駕照/],['short',/短期|代理|臨時/],['sales',/業務|銷售|門市/],['phone',/客服|櫃[台檯]|接待|總機/],['heavy',/倉|搬|清潔|作業員/]])if(r.test(t))tg[k]=1;if(/英文|英語|外語|日文/.test(t))tg.eng=2;if(/會計|出納|稅務/.test(t))tg.acct=2;if(/設計|美編|社群|剪輯/.test(t))tg.social=2;
+ return{id:'w'+(x.url||x.title+u).replace(/\W/g,'').slice(-22),src:x.source,wide:1,n:x.title,u,area:(x.area||'').replace(/臺/g,'台'),p:x.min||0,pay:x.min?x.min.toLocaleString()+(x.max>x.min?'–'+x.max.toLocaleString()+' 元':' 元起'):'薪資看公告',d:'',day:1e6,md:'',url:x.url,w:[x.note,x.c2].filter(Boolean).join('；'),cat:[x.c1,x.c2].filter(Boolean).join(' '),r:'',doc:'',m:'',org:o,tg}}
+async function loadWide(){if(wst===2)return;wst=1;const got=[],q=['/banks',...ZIP.map(z=>`/ws?zip=${z}&all=1`)];
+ await Promise.all([0,1,2,3,4].map(async()=>{while(q.length){const u=q.shift();try{const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);const r=await fetch(WK+u,{signal:c.signal});clearTimeout(t);if(r.ok)got.push(...((await r.json()).jobs||[]))}catch(e){}}}));
+ const m=new Map();for(const x of got){if(!/^(台北市|新北市|臺北市)/.test(x.area||'')||!x.title)continue;const j=norm(x);if(!m.has(j.n+j.u))m.set(j.n+j.u,j)}wide=[...m.values()];wst=wide.length?2:0}
+async function load(){draw();let d=null;const v='?t='+Math.floor(Date.now()/3e5);for(const u of[RAW+v,'jobs-data.json'+v]){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){d=await r.json();break}}catch(e){}}
+ d=d||LS.get('jobs.last',null);if(!d){$('upd').textContent='讀不到職缺資料，請檢查網路後重新整理。';$('list').innerHTML='<p class="none">讀不到職缺資料，請重新整理。</p>';return}LS.set('jobs.last',d);
+ base=d.jobs.map(j=>{const o={...j,org:j.org||[]};if(j.d){const[a,b,c]=j.d.split('-').map(Number);o.day=Math.round((new Date(a,b-1,c)-today)/864e5);o.md=b+'/'+c}else{o.day=1e6;o.md=''}return o}).filter(j=>j.day>=0);
+ const u=new Date(d.updatedAt),p=n=>String(n).padStart(2,'0');$('upd').textContent=`職缺每天早上自動更新，上次 ${u.getMonth()+1}/${u.getDate()} ${p(u.getHours())}:${p(u.getMinutes())}。`+((Date.now()-u)/36e5>50?'已超過兩天沒更新，請以原公告為準。':'');
+ if(!P.fd.includes('admin')&&!P.def||S.conds.fd||S.wide)await loadWide();build();draw()}
+/* 履歷設定 */
+let E={...DEF};const fmsg=t=>{$('fmsg').textContent=t;$('fmsg').hidden=!t};
+function form(){$('pdeg').value=E.deg;$('pmaj').value=E.maj;$('pyr').value=E.yr||'';$('peng').value=E.eng;$('pdrv').value=E.drv;$('pfd').innerHTML=FIELD.map(x=>`<button type="button" data-f="${x[0]}" aria-pressed="${E.fd.includes(x[0])}">${x[1]}</button>`).join('')}
+function grab(){Object.assign(E,{deg:+$('pdeg').value,maj:$('pmaj').value.trim(),yr:+$('pyr').value||0,eng:+$('peng').value,drv:+$('pdrv').value})}
+function parsed(from){const t=$('txt').value.trim();if(t.length<8)return;const r=readResume(t);E={...r};form();if(from)fmsg(from)}
+function view(s){$('main').hidden=s;$('set').hidden=!s;$('toset').textContent=s?'回推薦':'履歷設定';scrollTo(0,0)}
+$('toset').onclick=()=>{if(!$('set').hidden)return view(false);E={...P,fd:[...P.fd]};$('txt').value=P.text||'';$('prev').hidden=true;fmsg(P.def?'目前使用預設履歷：統計碩士、26 年大學系辦行政。':'');form();view(true)};
+$('pfd').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;grab();const k=b.dataset.f;E.fd=E.fd.includes(k)?E.fd.filter(x=>x!==k):[...E.fd,k];form()};
+let tm;$('txt').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>parsed('已依文字整理出下面的條件，請確認。'),500)};
+$('fdoc').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('prev').hidden=true;if(/\.doc$/i.test(f.name))return fmsg('這是舊版 .doc，請在 Word 另存成 .docx 再上傳，或直接貼上文字。');
+ try{fmsg('正在讀取…');$('txt').value=/\.txt$/i.test(f.name)?await f.text():await readDocx(await f.arrayBuffer());if($('txt').value.trim().length<8)throw 0;parsed('讀好了，已整理出下面的條件，請確認。')}catch(x){fmsg('這個檔案讀不出文字，請改用貼上文字。')}};
+const js=u=>new Promise((a,b)=>{const s=document.createElement('script');s.src=u;s.onload=a;s.onerror=b;document.head.append(s)});
+$('fimg').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const url=URL.createObjectURL(f);$('prev').src=url;$('prev').hidden=false;fmsg('正在辨識照片，第一次大約要 20 到 60 秒…');
+ const hand='這張看起來是手寫，自動辨識讀不準。請在手機上長按照片選「轉為文字」（LINE、iPhone 照片、Google 智慧鏡頭都有），複製後貼到下面。';
+ try{await $('prev').decode();const i=$('prev'),k=Math.min(2,2200/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=i.naturalWidth*k;c.height=i.naturalHeight*k;const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.25)';x.drawImage(i,0,0,c.width,c.height);
+  if(!window.Tesseract)await js('https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js');const w=await Tesseract.createWorker('chi_tra',1,{logger:m=>{if(m.status==='recognizing text')fmsg(`正在辨識照片… ${Math.round(m.progress*100)}%`)}});const r=await w.recognize(c);w.terminate();
+  const t=r.data.text.replace(/(?<=[\u4e00-\u9fff，。、；：（）])[ \t]+(?=[\u4e00-\u9fff，。、；：（）\d])/g,'').replace(/\n{2,}/g,'\n').trim();
+  if(r.data.confidence<60||t.length<20)return fmsg(hand);$('txt').value=t;parsed('照片讀好了，可能有少數錯字，請檢查文字和下面的條件。')}catch(x){fmsg('照片辨識沒有成功。'+hand.replace('這張看起來是手寫，自動辨識讀不準。',''))}};
+$('psave').onclick=async()=>{grab();if(!E.fd.length)return fmsg('請至少點選一項做過或擅長的工作。'),scrollTo(0,0);delete E.def;E.text=$('txt').value.trim();P={...E};const ok=LS.set('jobs.me',P);view(false);tab='rec';open='';shown=20;if(!P.fd.includes('admin')){bot('正在依新履歷尋找工作…');await loadWide()}build();draw();bot(`履歷更新了，依你的條件推薦 ${count(S.conds)} 筆。`+(ok?'':'這個瀏覽器不能儲存，關掉後會恢復預設。'))};
+$('pcancel').onclick=()=>view(false);$('pdef').onclick=()=>{P=DEF;try{localStorage.removeItem('jobs.me')}catch(e){}view(false);build();draw();bot('已用回預設履歷。')};
+/* 事件 */
+$('hsel').innerHTML=['台北','新北'].map(c=>`<optgroup label="${c}市">`+Object.keys(GEO).filter(k=>k.startsWith(c)).map(k=>`<option value="${k}">${k.slice(2)}區</option>`).join('')+'</optgroup>').join('');
+$('hok').onclick=()=>{home=$('hsel').value;$('home').hidden=true;S.sort='near';save();draw();bot(`好，從${home.slice(2)}區算，有 ${count(S.conds)} 筆，近的在前。可以說「再近一點」或「遠一點沒關係」。`)};
+$('ask').onsubmit=e=>{e.preventDefault();const q=$('say').value.trim();if(!q)return;$('say').value='';$('say').blur();handle(q)};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{c,x,q}=b.dataset;if(q)return handle(q);if(x)return x==='undo'?undo():reset();push();const l=label(c,S.conds[c]);delete S.conds[c];if(c==='near'&&S.sort==='near')S.sort='fit';shown=20;save();build();draw();bot(`拿掉「${l}」，現在 ${count(S.conds)} 筆。`)};
+$('t-rec').onclick=()=>{tab='rec';shown=20;draw()};$('t-fav').onclick=()=>{tab='fav';shown=20;draw()};
+$('sort').onchange=e=>{const v=e.target.value;if(v==='near'&&!home)$('home').hidden=false;S.sort=v;save();draw()};
+$('more').onclick=()=>{shown+=20;draw()};$('wide').onclick=async()=>{$('wide').textContent='正在尋找…';const n=J.length;await loadWide();if(wst===2){push();S.wide=1;save()}build();draw();$('wide').textContent='也找一般公司';bot(wst===2?`加入一般公司職缺，多了 ${J.length-n} 筆。`:'現在連不上一般公司的職缺來源，請稍後再試。')};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{o,s,d}=b.dataset;if(o){open=open===o?'':o;draw()}
+ if(s){if(fav[s])delete fav[s];else{const{_t,_f,...j}=draw.r.find(j=>j.id===s);fav[s]={...j,at:Date.now()}}LS.set('jobs.fav',fav);draw()}if(d){done[d]?delete done[d]:done[d]=1;LS.set('job-done',done);draw()}};
+load();
 }
+
 </script>
 </body>
 </html>

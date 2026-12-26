@@ -146,6 +146,7 @@ def judge(j, title, work, qual, extra):
     dept = re.search(r'([^\s，。、；\n]{2,10}(?:、[^\s，。；\n]{2,10}){0,4})(?:等)?(?:相關)?(?:科系|系所)', qual)
     if dept and not re.search(r'統計|管理|商|不限|不拘|社會', dept[0]): Q(True, '有指定科系，請確認是否符合', 2)
     j['y'] = y[:4] or ['行政性質，詳見公告']; j['q'] = q[:4] or ['完整條件以原公告為準']
+    j['r'] = short(qual, 240)
     j['sc'] = s; j['t'] = 2 if s >= 6 else 3
     return j
 
