@@ -1,7 +1,7 @@
 # 行政職缺推薦（jobs.html）每日更新：
 #   中研院人才招募網 + 事求人開放資料 + 台灣就業通開放資料 → 篩選、標註條件 → jobs-data.json
 # 任何一個來源失敗時，保留上一次該來源還沒截止的職缺，不會讓網頁變空白。
-import html, json, re, time, urllib.parse, urllib.request
+import html, json, re, socket, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
@@ -12,6 +12,10 @@ UA = {'User-Agent': 'Mozilla/5.0 (compatible; job-radar; +https://brickainotbi.g
 SINICA = 'https://www.sinica.edu.tw'
 DGPA = 'https://web3.dgpa.gov.tw/WANT03FRONT/AP/WANTF00003.aspx'
 DISTRICTS = '中正 大同 中山 松山 大安 萬華 信義 士林 北投 內湖 南港 文山'.split()
+
+
+_gai = socket.getaddrinfo
+socket.getaddrinfo = lambda h, p, f=0, *a, **k: _gai(h, p, socket.AF_INET, *a, **k)   # GitHub 執行環境沒有 IPv6
 
 
 def get(url, data=None, tries=3, timeout=90):
@@ -75,7 +79,7 @@ def tags(title, work, qual, extra=''):
         'heavy': int(bool(re.search(r'搬運|體力|粗重|清潔|環境整理|園藝|修繕', wq))),
         'care': int(bool(re.search(r'照顧|照護|學生輔導|個案|教保|特教', wq))),
     }
-    st = bool(re.search(r'職務代理|代理人|職代|留職停薪|育嬰|娩假|產假|延長病假|臨時人員|短期', a))
+    st = bool(re.search(r'職務代理|代理人|職代|短聘|留職停薪|育嬰|娩假|產假|延長病假|臨時人員|短期', a))
     t['short'] = int(st)
     return {k: v for k, v in t.items() if v}
 
@@ -145,7 +149,7 @@ def judge(j, title, work, qual, extra):
     return j
 
 
-BAD_TITLE = r'教師|老師|教授|講師|護理|護士|醫師|醫事|藥師|藥劑|治療師|心理師|社工|社會工作|督導|營養|廚|司機|駕駛|清潔|保全|警衛|管理員|工友|技工|技士|工程|資訊|資安|程式|系統|網路|獸醫|教練|救生|教保|保育|托育|特教|助理員\(身|照顧|照服|學生事務創新|軍訓|校安|測量|法務|律師|土木|建築|機電|水電|實習|工讀|兼任|兼職|時薪|鐘點|博士後|研究員|稽查|巡查|隊員|消防|警察|約聘僱獸|外語|翻譯|編譯|audi|司儀|攝影'
+BAD_TITLE = r'教師|老師|教授|講師|護理|護士|醫師|醫事|藥師|藥劑|治療師|心理師|社工|社會工作|督導|營養|廚|司機|駕駛|清潔|保全|警衛|管理員|工友|技工|技士|工程|資訊|資安|程式|系統|網路|獸醫|教練|救生|教保|保育|托育|特教|助理員\(身|照顧|照服|學生事務創新|軍訓|校安|測量|法務|律師|土木|建築|機電|水電|實習|工讀|兼任|兼職|時薪|鐘點|博士後|研究員|稽查|巡查|隊員|消防|警察|約聘僱獸|外語|翻譯|編譯|audi|司儀|攝影|專業技術人員|行銷|公關|文創|餐飲|餐包|工務|經理$'
 GOOD_TITLE = r'行政|助理|幹事|秘書|專員|組員|辦事|書記|文書|專案|計畫|事務|約僱|約聘|聘用|業務員|業務助理|佐理|臨時人員|管理師|庶務|總務|人事|出納|會計|採購'
 RESERVED = r'(限|須具|需具|領有|持有|進用|保障)[^。\n]{0,14}(身心障礙|原住民)|(身心障礙|原住民)[^。\n]{0,10}(手冊|證明|身分|身份)?[^。\n]{0,6}(者?為限|專用|名額|職缺|進用|保障法)'
 
@@ -156,6 +160,7 @@ def sinica():
     rows, n = {}, 1
     while n <= 30:
         page = get(base.format(n)).decode('utf-8', 'replace')
+        if n == 1: print('sinica page1 len', len(page), 'cards', page.count('recruitment_content'), 'title', clean((re.search('<title>(.*?)</title>', page, re.S) or ['', ''])[1]), '|', re.sub(r'\s+', ' ', page[:300]), flush=True)
         got = 0
         for c in re.split(r'<div class="recruiting">', page)[1:]:
             m = re.search(r'href="/recruitment_content/53/(\d+)"[^>]*>(.*?)</a>', c, re.S)
@@ -290,7 +295,7 @@ def twjobs():
         j['tg'] = tags(title, work, '', extra)
         judge(j, title, work, work, extra)
         if exp and exp not in ('無', '不拘'): j['q'] = ([f'要求經歷{exp}'] + [x for x in j['q'] if '原公告' not in x])[:4]
-        out.append(j)
+        if j['sc'] >= -1: out.append(j)
     return out
 
 
