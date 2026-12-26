@@ -22,6 +22,13 @@ header button{min-height:34px;padding:0 12px;border:1px solid #6b757d;background
 .row{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
 .row button{flex:none;min-height:34px;padding:0 10px;border:1px solid var(--line);background:transparent;font-size:13.5px}
 .row .c{border-color:var(--ink);background:var(--fill)}.row .c::after{content:" ×";color:var(--red);font-weight:700}.row .u{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar2{display:flex;gap:6px;align-items:center}.bar2 .row{flex:1}#pick{flex:none;min-height:40px;padding:0 14px;border:0;background:var(--ink);color:var(--bg);font-weight:700}.bar2 .row button{min-height:40px}.bar2 .row .u{background:transparent;color:var(--ink);font-weight:700}
+#sheet{width:100%;max-width:620px;height:min(730px,88dvh);max-height:none;margin:auto auto 0;padding:0;border:0;background:var(--bg);color:var(--ink);flex-direction:column}#sheet[open]{display:flex}#sheet::backdrop{background:rgb(13 15 17/.55)}
+.sh{flex:none;display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 14px;border-bottom:1px solid var(--line)}.sh h2{font-size:18px}.sh button{height:44px;border:0;padding:0 0 0 14px;background:transparent;font-weight:700}
+.sb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 14px 16px}.sb h3{font-size:15px;padding:13px 0 6px}.sb h3 span{font-weight:400;font-size:13px;color:var(--soft);padding-left:8px}
+.op{display:flex;flex-wrap:wrap;gap:6px}.op button{min-height:44px;padding:0 12px 0 10px;border:1px solid var(--line);background:var(--bg);font-size:14.5px;display:flex;align-items:center;gap:7px}.op .o1{border-radius:22px}.op i{width:16px;height:16px;flex:none;border:1.5px solid var(--soft);font:700 12px/13px sans-serif;text-align:center}.op .o1 i{border-radius:50%}
+.op [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.op [aria-pressed=true] i{border-color:var(--bg)}.op [aria-pressed=true] i::before{content:"✓"}
+.sf{flex:none;display:flex;gap:8px;padding:10px 14px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}.sf button{min-height:48px}#sho{flex:1;border:0;background:var(--red);color:light-dark(#fff,#15181b);font-size:16px;font-weight:700}#sho:disabled{background:var(--fill);color:var(--soft)}
 .home{display:flex;gap:6px;align-items:center;font-size:14px;padding-top:8px}.home select{flex:1;min-height:40px;font-size:16px;background:var(--bg);border:1px solid var(--ink)}.home button{min-height:40px;padding:0 14px;border:0;background:var(--ink);color:var(--bg)}
 .tabs{display:flex;align-items:center;border-bottom:2px solid var(--ink)}
 .tabs button{min-height:40px;padding:0 12px;border:0;background:transparent;font-weight:700;color:var(--soft)}.tabs [aria-selected=true]{background:var(--ink);color:var(--bg)}
@@ -55,7 +62,7 @@ textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--ink);bac
   <form class="ask" id="ask"><input id="say" type="text" autocomplete="off" enterkeyhint="send" placeholder="說你期待的工作，例如離家近" aria-label="說出期待的工作條件"><button type="submit">送出</button></form>
   <p class="say" id="bot" role="status" hidden></p>
   <div class="home" id="home" hidden><label for="hsel">住哪區</label><select id="hsel"></select><button id="hok" type="button">確定</button></div>
-  <div class="row" id="chips" aria-label="目前條件"></div>
+  <div class="bar2"><button id="pick" type="button" aria-haspopup="dialog">選條件</button><div class="row" id="chips" aria-label="目前條件"></div></div>
   <div class="tabs" role="tablist"><button id="t-rec" role="tab" aria-selected="true" type="button">推薦</button><button id="t-fav" role="tab" aria-selected="false" type="button">收藏</button><select id="sort" aria-label="排序"><option value="fit">最符合</option><option value="date">快截止</option><option value="pay">薪資高</option><option value="near">離家近</option></select></div>
   <div id="list"></div>
   <div class="more"><button class="big" id="more" type="button" hidden>再看 20 筆</button><button class="big" id="wide" type="button" hidden>也找一般公司</button></div>
@@ -81,6 +88,7 @@ textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--ink);bac
   <p class="more"><button class="big" id="pdef" type="button">履歷用回預設</button></p>
   <div class="bar"><p class="msg" id="pwarn" role="alert" hidden>請至少點選一項做過或擅長的工作。</p><div class="act"><button class="p" id="psave" type="button">儲存，更新推薦</button><button id="pcancel" type="button">不改了</button></div></div>
 </main>
+<dialog id="sheet" aria-labelledby="sht"><div class="sh"><h2 id="sht">期待的條件</h2><button id="shx" type="button">關閉</button></div><div class="sb" id="sb"></div><div class="sf"><button class="big" id="shr" type="button">全部還原</button><button id="sho" type="button"></button></div></dialog>
 <script id="nlu">
 /* 口語條件解析：全部在瀏覽器裡執行，不會把你說的話傳出去 */
 const GEO={"台北大安":[121.543,25.027],"台北文山":[121.574,24.989],"新北永和":[121.517,25.008],"新北新店":[121.532,24.96],"新北土城":[121.446,24.964],"新北蘆洲":[121.471,25.089],"新北五股":[121.433,25.096],"新北坪林":[121.724,24.911],"新北平溪":[121.758,25.026],"新北烏來":[121.541,24.788],"新北淡水":[121.463,25.189],"新北瑞芳":[121.824,25.099],"新北林口":[121.353,25.1],"新北三芝":[121.515,25.232],"新北八里":[121.413,25.138],"新北三峽":[121.416,24.882],"新北鶯歌":[121.347,24.957],"新北中和":[121.494,24.991],"新北樹林":[121.401,24.98],"新北深坑":[121.62,24.998],"新北板橋":[121.458,25.012],"新北石碇":[121.647,24.947],"新北新莊":[121.437,25.036],"新北泰山":[121.416,25.056],"新北三重":[121.487,25.063],"新北雙溪":[121.833,24.997],"新北貢寮":[121.919,25.026],"新北汐止":[121.655,25.073],"新北萬里":[121.644,25.176],"新北金山":[121.606,25.218],"新北石門":[121.569,25.266],"台北信義":[121.572,25.031],"台北萬華":[121.497,25.029],"台北中正":[121.52,25.032],"台北南港":[121.61,25.044],"台北松山":[121.558,25.055],"台北大同":[121.513,25.064],"台北中山":[121.538,25.064],"台北內湖":[121.592,25.078],"台北士林":[121.525,25.095],"台北北投":[121.501,25.125]};
@@ -290,7 +298,7 @@ const EG=['離家近一點','不要那麼多統計','我不會開車','英文不
 function draw(){
  $('me').innerHTML=`<b>${P.def?'預設履歷':'我的履歷'}</b>　${esc([(P.maj?P.maj.split('、')[0]:'')+DG[P.deg],P.fd.slice(0,3).map(k=>FK[k]).join('、'),P.yr?P.yr+' 年經歷':'',home?'住'+home.slice(2):''].filter(Boolean).join('．'))}`;
  const cs=Object.entries(S.conds),ok=J.filter(j=>pass(j)),F=Object.values(fav);
- $('chips').innerHTML=cs.map(([id,c])=>`<button class="c" type="button" data-c="${esc(id)}" aria-label="拿掉條件：${esc(label(id,c))}">${esc(label(id,c))}</button>`).join('')+(H.length?'<button class="u" type="button" data-x="undo">上一步</button>':'')+(cs.length||S.sort!=='fit'||S.wide?'<button class="u" type="button" data-x="reset">還原</button>':'')+(cs.length?'':EG.map(x=>`<button type="button" data-q="${x}">${x}</button>`).join(''));
+ $('chips').innerHTML=(H.length?'<button class="u" type="button" data-x="undo">上一步</button>':'')+(cs.length||S.sort!=='fit'||S.wide?'<button class="u" type="button" data-x="reset">還原</button>':'')+cs.map(([id,c])=>`<button class="c" type="button" data-c="${esc(id)}" aria-label="拿掉條件：${esc(label(id,c))}">${esc(label(id,c))}</button>`).join('')+(cs.length?'':EG.map(x=>`<button type="button" data-q="${x}">${x}</button>`).join(''));
  $('t-rec').textContent='推薦 '+(base.length?ok.length:'');$('t-fav').textContent='收藏 '+(F.length||'');
  $('t-rec').setAttribute('aria-selected',tab==='rec');$('t-fav').setAttribute('aria-selected',tab==='fav');$('sort').value=S.sort;
  let r=ok;if(tab==='fav'){const by=new Map([...base,...wide].map(j=>[j.id,j]));r=F.map(s=>{const l=by.get(s.id),day=s.d?Math.round((new Date(s.d.replace(/-/g,'/'))-today)/864e5):1e6,x=l||{...s,day,gone:base.length&&!s.wide};if(!l)score(x);return x})}
@@ -310,6 +318,29 @@ async function load(){draw();let d=null;const v='?t='+Math.floor(Date.now()/3e5)
  base=d.jobs.map(j=>{const o={...j,org:j.org||[]};if(j.d){const[a,b,c]=j.d.split('-').map(Number);o.day=Math.round((new Date(a,b-1,c)-today)/864e5);o.md=b+'/'+c}else{o.day=1e6;o.md=''}return o}).filter(j=>j.day>=0);
  const u=new Date(d.updatedAt),p=n=>String(n).padStart(2,'0');$('upd').textContent=`職缺每天早上自動更新，上次 ${u.getMonth()+1}/${u.getDate()} ${p(u.getHours())}:${p(u.getMinutes())}。`+((Date.now()-u)/36e5>50?'已超過兩天沒更新，請以原公告為準。':'');
  if(!P.fd.includes('admin')&&!P.def||S.conds.fd||S.wide)await loadWide();build();draw()}
+/* 選條件面板：先改草稿 C2，按套用才生效；和口語輸入共用同一份條件 */
+let C2={},more2=false;
+const NO=[['shift','輪班假日'],['short','短期'],['ot','常加班'],['trip','出差'],['sales','跑業務'],['drive','要開車'],['stat','太多統計',1],['acct','太多會計報帳',1],['eng','太多英文',1],['phone','客服櫃台']];
+const TOP=['admin','acct','stat','hr','edu','cs','mkt','design'];
+function sheet(){
+ const one=(k,v,list,un)=>{const L=[...list];if(v&&!L.includes(v))L.push(v),L.sort((x,y)=>x-y);return L.map(x=>[k+':'+x,x?un(x):'不限',v===x,1])};
+ const dv=C2.dl?(C2.dl.hi?'h'+C2.dl.hi:'l'+C2.dl.lo):'',DL=['','h7','l14'];if(dv&&!DL.includes(dv))DL.push(dv);
+ const G=[['通勤距離',one('near',C2.near?.km||0,[0,3,5,8,12,20],x=>x+' 公里內')],['最低月薪',one('pay',C2.pay?.v||0,[0,35000,38000,40000,45000,50000],x=>x.toLocaleString())],
+  ['截止時間',DL.map(x=>['dl:'+x,!x?'不限':x[0]==='h'?x.slice(1)+' 天內截止':'還有 '+x.slice(1)+' 天以上',dv===x,1])],
+  ['不想要',NO.map(([k,n])=>['no:'+k,n,C2[k]?.max!=null])],['單位',Object.entries(ON).map(([k,n])=>['org:'+k,n,!!C2.org?.list.includes(k)])],
+  ['想做',[...FIELD.filter(x=>more2||TOP.includes(x[0])||C2.fd?.list.includes(x[0])).map(x=>['fd:'+x[0],x[1],!!C2.fd?.list.includes(x[0])]),['more:',more2?'收起':'更多…',null]]]];
+ $('sb').innerHTML=G.map(([n,L])=>`<h3>${n}<span>${L[0][3]?'選一個':'可以選很多個'}</span></h3><div class="op" role="group" aria-label="${n}">`+L.map(([v,t,on,o])=>on===null?`<button type="button" data-v="${v}">${t}</button>`:`<button type="button" class="${o?'o1':''}" data-v="${v}" aria-pressed="${on}"><i aria-hidden="true"></i>${t}</button>`).join('')+'</div>').join('');
+ const keep=S.conds;S.conds=C2;build();const n=count(C2);S.conds=keep;build();const far=C2.fd&&wst<2;
+ $('sho').disabled=!n&&!far;$('sho').textContent=far?'套用條件':n?`看 ${n} 筆工作`:'沒有符合的，請少選一些'}
+$('pick').onclick=()=>{C2=JSON.parse(JSON.stringify(S.conds));more2=false;sheet();$('sheet').showModal();$('sb').scrollTop=0};
+$('shx').onclick=()=>$('sheet').close();$('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').close()};$('shr').onclick=()=>{C2={};sheet()};
+$('sb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[k,v]=b.dataset.v.split(':'),tog=(id,x)=>{const L=C2[id]?.list||[],N=L.includes(x)?L.filter(y=>y!==x):[...L,x];if(N.length)C2[id]={list:N};else delete C2[id]};
+ if(k==='more')more2=!more2;else if(k==='near')+v?C2.near={km:+v}:delete C2.near;else if(k==='pay')+v?C2.pay={v:+v}:delete C2.pay;else if(k==='dl')v?C2.dl=v[0]==='h'?{hi:+v.slice(1)}:{lo:+v.slice(1)}:delete C2.dl;
+ else if(k==='no'){if(C2[v]?.max!=null)delete C2[v];else{C2[v]={f:v,max:NO.find(x=>x[0]===v)[2]||0};delete C2['w-'+v]}}
+ else{tog(k,v);if(k==='org'&&C2.noorg){C2.noorg.list=C2.noorg.list.filter(x=>x!==v);if(!C2.noorg.list.length)delete C2.noorg}}
+ sheet();$('sb').querySelector(`[data-v="${b.dataset.v}"]`)?.focus({preventScroll:true})};
+$('sho').onclick=async()=>{$('sheet').close();const snap=JSON.stringify(S),was=S.conds.near?.km;S.conds=C2;if(C2.near&&C2.near.km!==was)S.sort='near';if(!C2.near&&S.sort==='near')S.sort='fit';if(JSON.stringify(S)!==snap)push(snap);tab='rec';shown=20;open='';$('home').hidden=!(C2.near&&!home);build();
+ if(C2.fd&&count(S.conds)<8&&wst<2){bot('正在擴大尋找這類工作…');await loadWide();build()}save();draw();const n=count(S.conds);bot(`條件更新了，現在 ${n} 筆。`+(n?'':'條件太嚴，可以按「上一步」。')+(C2.near&&!home?'請選你住的區，才能算距離。':''))};
 /* 履歷設定 */
 let E={...DEF};const fmsg=t=>{$('fmsg').textContent=t;$('fmsg').hidden=!t};
 const WISH=[['shift','不輪班、假日'],['short','不要短期'],['ot','不常加班'],['trip','不出差'],['sales','不做業務']];let D={},all=false;
